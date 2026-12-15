@@ -7,7 +7,7 @@ class ReaderSettings extends ChangeNotifier {
   double _scale = 1.0;
   bool _showMeal = true;
   bool _showInfo = true;
-  bool _dark = true;
+  bool _dark = false;
 
   bool get dark => _dark;
   set dark(bool v) {
@@ -38,7 +38,7 @@ class ReaderSettings extends ChangeNotifier {
     _scale = 1.0;
     _showMeal = true;
     _showInfo = true;
-    _dark = true;
+    _dark = false;
     notifyListeners();
   }
 }

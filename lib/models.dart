@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
-enum BlockType { title, info, arabic, okunus, meal }
+enum BlockType { title, source, info, arabic, okunus, meal }
 
 BlockType _blockTypeOf(String name) =>
     BlockType.values.firstWhere((t) => t.name == name, orElse: () => BlockType.info);
@@ -55,6 +55,13 @@ class DuaCard {
     return null;
   }
 
+  String? get source {
+    for (final b in blocks) {
+      if (b.type == BlockType.source) return b.plainText;
+    }
+    return null;
+  }
+
   /// Panoya kopyalanacak metin (başlık + Arapça + okunuş + meal).
   String get copyText => blocks.map((b) => b.plainText).join('\n\n');
 
@@ -76,6 +83,13 @@ class DuaSection {
       );
 }
 
+class DailyPick {
+  const DailyPick(this.section, this.card);
+
+  final DuaSection section;
+  final DuaCard card;
+}
+
 class DuaLibrary {
   const DuaLibrary(this.sections);
 
@@ -84,6 +98,24 @@ class DuaLibrary {
   final List<DuaSection> sections;
 
   int get cardCount => sections.fold(0, (a, s) => a + s.cards.length);
+
+  /// Günün duâsı: tarihe göre sabit seçilir (aynı gün hep aynı duâ).
+  DailyPick? dailyPick(DateTime now) {
+    final pool = <DailyPick>[];
+    for (final s in sections) {
+      if (s.id == 'okunus-rehberi') continue;
+      for (final c in s.cards) {
+        final ok = c.blocks.where((b) => b.type == BlockType.okunus);
+        final hasMeal = c.blocks.any((b) => b.type == BlockType.meal);
+        if (c.title != null && ok.isNotEmpty && hasMeal && ok.first.plainText.length <= 200) {
+          pool.add(DailyPick(s, c));
+        }
+      }
+    }
+    if (pool.isEmpty) return null;
+    final day = now.difference(DateTime(now.year, 1, 1)).inDays;
+    return pool[(day + now.year) % pool.length];
+  }
 
   factory DuaLibrary.parse(String raw) {
     final map = jsonDecode(raw) as Map<String, dynamic>;

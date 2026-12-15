@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'screens/home_screen.dart';
 import 'theme.dart';
 import 'zikir_dua.dart';
 
@@ -11,7 +12,7 @@ class ZikirDuaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Zikir · İstiğfar · Duâ',
+      title: appTitle,
       debugShowCheckedModeBanner: false,
       theme: ZikirTheme.build(),
       home: const ZikirDuaEntry(),

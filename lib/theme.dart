@@ -1,80 +1,107 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Tema paleti (açık = mushaf kâğıdı, koyu = Word koyu modundaki görünüm).
+/// Tema paleti. Gündüz: sıcak fildişi + nane yeşili. Gece: simsiyah değil, derin petrol yeşili.
 ///
-/// RENK KURALI (değişmez): Okunuştaki iki vurgu rengi HER ZAMAN ayrı kalır:
+/// RENK KURALI (değişmez): Okunuştaki iki vurgu rengi HER temada ayrı kalır:
 ///  * kırmızı  -> kalın harf (veride FF0000)
 ///  * turuncu  -> ince harf  (veride C00000)
-/// Tasarım serbesttir; yalnızca bu iki rengin birbirinden net ayrışması korunur.
 @immutable
 class ZikirPalette extends ThemeExtension<ZikirPalette> {
   const ZikirPalette({
     required this.dark,
     required this.paper,
-    required this.paperDeep,
     required this.card,
     required this.border,
+    required this.arabicBg,
     required this.gold,
     required this.goldSoft,
     required this.medalInner,
     required this.ink,
     required this.title,
     required this.okunus,
+    required this.okunusBg,
     required this.meal,
+    required this.mealBg,
     required this.aside,
     required this.info,
+    required this.dailyBg,
+    required this.heroA,
+    required this.heroB,
+    required this.heroText,
+    required this.heroMuted,
     required this.thick,
     required this.thin,
   });
 
   final bool dark;
-  final Color paper, paperDeep, card, border, gold, goldSoft, medalInner;
-  final Color ink, title, okunus, meal, aside, info;
+  final Color paper, card, border, arabicBg, gold, goldSoft, medalInner;
+  final Color ink, title, okunus, okunusBg, meal, mealBg, aside, info;
+  final Color dailyBg, heroA, heroB, heroText, heroMuted;
 
-  /// Kalın harf (kırmızı) ve ince harf (turuncu) renkleri.
+  /// Kalın harf (kırmızı) ve ince harf (turuncu).
   final Color thick, thin;
 
   static const light = ZikirPalette(
     dark: false,
-    paper: Color(0xFFFBF4D6),
-    paperDeep: Color(0xFFF4E9BC),
-    card: Color(0xFFFFFCEF),
-    border: Color(0xFFE3D69B),
-    gold: Color(0xFF9C8A2E),
-    goldSoft: Color(0xFFD9C97F),
-    medalInner: Color(0xFFE4F0F6),
-    ink: Color(0xFF1F2A22),
-    title: Color(0xFF4A3F12),
-    okunus: Color(0xFF1B6B3A),
-    meal: Color(0xFF2F4A66),
+    paper: Color(0xFFFFF8EC),
+    card: Color(0xFFFFFFFF),
+    border: Color(0xFFF1E4C8),
+    arabicBg: Color(0xFFFFF3DA),
+    gold: Color(0xFFC8902E),
+    goldSoft: Color(0xFFF0D9A0),
+    medalInner: Color(0xFFFFF3D9),
+    ink: Color(0xFF2B2A26),
+    title: Color(0xFF1D4B43),
+    okunus: Color(0xFF1F7A52),
+    okunusBg: Color(0xFFEEF8F0),
+    meal: Color(0xFF36587A),
+    mealBg: Color(0xFFEFF4FA),
     aside: Color(0xFF2A7AB0),
-    info: Color(0xFF6E6445),
-    thick: Color(0xFFD90F0F), // kırmızı  = kalın harf
-    thin: Color(0xFFE8710A), // turuncu  = ince harf
+    info: Color(0xFF7A6E55),
+    dailyBg: Color(0xFFFFEFC9),
+    heroA: Color(0xFF1F8A70),
+    heroB: Color(0xFF17695A),
+    heroText: Color(0xFFFFF8EC),
+    heroMuted: Color(0xFFD3F0E6),
+    thick: Color(0xFFD62828),
+    thin: Color(0xFFE8710A),
   );
 
   static const night = ZikirPalette(
     dark: true,
-    paper: Color(0xFF141414),
-    paperDeep: Color(0xFF26231B),
-    card: Color(0xFF1E1E1E),
-    border: Color(0xFF34322A),
-    gold: Color(0xFFC9B458),
-    goldSoft: Color(0xFF5E5427),
-    medalInner: Color(0xFF22313A),
-    ink: Color(0xFFEDEDED),
-    title: Color(0xFFE6D58A),
-    okunus: Color(0xFF20A040), // Word koyu modundaki yeşille aynı
-    meal: Color(0xFF9DB8D6),
-    aside: Color(0xFF5FB0E6),
-    info: Color(0xFFA39B7E),
-    thick: Color(0xFFF54B4B), // kırmızı = kalın harf
-    thin: Color(0xFFF08888), // açık somon/turuncu = ince harf
+    paper: Color(0xFF10292C),
+    card: Color(0xFF17383C),
+    border: Color(0xFF2A5A5E),
+    arabicBg: Color(0xFF1D4448),
+    gold: Color(0xFFE8C170),
+    goldSoft: Color(0xFF8A7440),
+    medalInner: Color(0xFF214A4E),
+    ink: Color(0xFFFFF3D6),
+    title: Color(0xFFF6DD9A),
+    okunus: Color(0xFF8EE0A8),
+    okunusBg: Color(0xFF1B4547),
+    meal: Color(0xFFBAD6F2),
+    mealBg: Color(0xFF1B3F52),
+    aside: Color(0xFF7CC4FF),
+    info: Color(0xFFB3C7C0),
+    dailyBg: Color(0xFF244B44),
+    heroA: Color(0xFF1E6B62),
+    heroB: Color(0xFF134A47),
+    heroText: Color(0xFFFFF3D6),
+    heroMuted: Color(0xFFBFE3D8),
+    thick: Color(0xFFFF6B6B),
+    thin: Color(0xFFFFA630),
   );
 
   static ZikirPalette of(BuildContext context) =>
       Theme.of(context).extension<ZikirPalette>() ?? light;
+
+  /// Bölüm kartları için: bir vurgu rengini kart rengiyle harmanlar.
+  Color tint(int seed, {double strength = 0.16}) {
+    final a = (strength * 255).round() << 24;
+    return Color.alphaBlend(Color(a | (seed & 0xFFFFFF)), card);
+  }
 
   /// Veriden gelen vurgu kodunu (FF0000 = kalın, C00000 = ince) temanın renklerine çevirir.
   Color emphasis(Color c) {
@@ -93,14 +120,16 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
 
 class ZikirFonts {
   /// Kendi Arapça fontunu pubspec.yaml'a ekledikten sonra ailesinin adını yaz.
-  /// null ise Google Fonts "Amiri Quran" kullanılır (mushaf tarzı Nesih).
+  /// null ise "Scheherazade New" kullanılır: harekeli Arapçayı (şedde, sükûn, Kur'an
+  /// işaretleri) doğru konumlandıran, renkli olmayan bir Nesih fontudur.
   static const String? customArabicFamily = null;
 
   static TextStyle arabic(double size, {Color? color}) {
     if (customArabicFamily != null) {
-      return TextStyle(fontFamily: customArabicFamily, fontSize: size, height: 2.1, color: color);
+      return TextStyle(
+          fontFamily: customArabicFamily, fontSize: size, height: 2.0, color: color, letterSpacing: 0);
     }
-    return GoogleFonts.amiriQuran(fontSize: size, height: 2.1, color: color);
+    return GoogleFonts.scheherazadeNew(fontSize: size, height: 2.0, color: color, letterSpacing: 0);
   }
 
   static TextStyle serif(double size,
@@ -116,15 +145,15 @@ class ZikirFonts {
           FontWeight weight = FontWeight.w400,
           FontStyle style = FontStyle.normal,
           double height = 1.5}) =>
-      GoogleFonts.notoSans(
+      GoogleFonts.nunito(
           fontSize: size, color: color, fontWeight: weight, fontStyle: style, height: height);
 }
 
 class ZikirTheme {
-  static ThemeData build({bool dark = true}) {
+  static ThemeData build({bool dark = false}) {
     final p = dark ? ZikirPalette.night : ZikirPalette.light;
     final scheme = ColorScheme.fromSeed(
-      seedColor: p.okunus,
+      seedColor: p.heroA,
       brightness: dark ? Brightness.dark : Brightness.light,
     ).copyWith(surface: p.paper);
     return ThemeData(
@@ -138,10 +167,10 @@ class ZikirTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: ZikirFonts.serif(18, weight: FontWeight.w700, color: p.title),
+        titleTextStyle: ZikirFonts.sans(19, weight: FontWeight.w800, color: p.title),
       ),
-      textTheme: GoogleFonts.notoSansTextTheme(
-          dark ? ThemeData.dark().textTheme : ThemeData.light().textTheme),
+      textTheme:
+          GoogleFonts.nunitoTextTheme(dark ? ThemeData.dark().textTheme : ThemeData.light().textTheme),
       dividerColor: p.border,
     );
   }
