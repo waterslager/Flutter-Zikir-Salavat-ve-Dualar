@@ -1,5 +1,5 @@
 name: zikir_dua
-description: Zikir, İstiğfar ve Duâ içeriklerini (Arapça / okunuş / meal) gösteren Flutter modülü.
+description: Zikir Salavat ve Dualar - Arapça, okunuş ve meal ile duâ uygulaması.
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -36,8 +36,9 @@ flutter:
 #   dart run flutter_launcher_icons
 flutter_launcher_icons:
   android: true
-  ios: false
+  ios: false   # ios/ klasörü oluşturulunca true yapın (yoksa simge aracı hata verir)
   image_path: assets/icon/app_icon.png
   remove_alpha_ios: true
-  adaptive_icon_background: '#280000'
+  adaptive_icon_background: '#270100'
+  adaptive_icon_foreground_inset: 0   # varsayılan 16 simgeyi küçültür; görsel zaten güvenli alana göre hazır
   adaptive_icon_foreground: assets/icon/app_icon_foreground.png
