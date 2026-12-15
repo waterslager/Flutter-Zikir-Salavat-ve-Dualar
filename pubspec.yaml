@@ -1,0 +1,43 @@
+name: zikir_dua
+description: Zikir, İstiğfar ve Duâ içeriklerini (Arapça / okunuş / meal) gösteren Flutter modülü.
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: '>=3.19.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/duas.json
+
+  # Kendi Arapça (mushaf) fontunu eklemek için:
+  # 1) .ttf dosyasını assets/fonts/ altına koy
+  # 2) aşağıdaki bloğun yorumunu kaldır
+  # 3) lib/theme.dart içinde ZikirFonts.customArabicFamily = 'MushafArabic' yap
+  # fonts:
+  #   - family: MushafArabic
+  #     fonts:
+  #       - asset: assets/fonts/MushafArabic.ttf
+
+# Uygulama simgesi (APK): assets/icon/app_icon.png (1024x1024) koyduktan sonra
+#   dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/icon/app_icon.png
+  remove_alpha_ios: true
+  adaptive_icon_background: '#280000'
+  adaptive_icon_foreground: assets/icon/app_icon_foreground.png
