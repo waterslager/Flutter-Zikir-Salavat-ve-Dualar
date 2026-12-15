@@ -100,6 +100,31 @@ def is_arabic(runs):
     return sum(1 for ch in letters if AR.match(ch)) / len(letters) > 0.5
 
 
+SRC_KW = re.compile(r'(Sahîh|Sahih|Buhârî|Müslim|Tirmizî|Nesâî|Ebû|Ebu |İbn|Hadis|hasen|Hasen)')
+SRC_START = re.compile(r'^(Sahîh|Sahih|Peygamber Efendimiz|Enes bin)')
+
+
+def clean_source(t):
+    t = t.strip()
+    if t.startswith('('): t = t[1:]
+    if t.count(')') > t.count('('): t = t[:t.rindex(')')] + t[t.rindex(')') + 1:]
+    return t.strip()
+
+
+def short(t): return len(t) <= 70 and ':' not in t and '!' not in t
+
+
+def classify_note(text):
+    """Notu [(tür, metin)] parçalarına ayırır: title / source / info.
+    Ayet numarası gibi başlığa ait parantezler korunur; yalnızca kaynak (hadis) parantezi ayrılır."""
+    if text.startswith('(') or SRC_START.match(text): return [('source', clean_source(text))]
+    m = re.match(r'^(.{3,}?)\s+\((.+)$', text)
+    if m and SRC_KW.match(m.group(2)):
+        head = m.group(1).strip()
+        return [('title' if short(head) else 'info', head), ('source', clean_source(m.group(2)))]
+    return [('title' if short(text) else 'info', text)]
+
+
 def main():
     paras = read_paragraphs(SRC)
     tail = next(i for i, r in enumerate(paras) if '❁' in ''.join(t for t, _, _ in r))
@@ -142,9 +167,11 @@ def main():
         if kind == 'note':
             has_content = any(b['t'] in ('arabic', 'okunus', 'meal') for b in cur_card['blocks'])
             if has_content: new_card()
-            first = not cur_card['blocks']
-            t = 'title' if first and len(text) <= 90 else 'info'
-            cur_card['blocks'].append({'t': t, 'runs': [{'x': text}]})
+            has_title = any(b['t'] == 'title' for b in cur_card['blocks'])
+            for t, part in classify_note(text):
+                if t == 'title' and (has_title or len(text) > 120): t = 'info'
+                if t == 'title': has_title = True
+                cur_card['blocks'].append({'t': t, 'runs': [{'x': part}]})
         elif kind == 'arabic':
             cur_card['blocks'].append({'t': 'arabic', 'runs': [{'x': text}]})
         else:
