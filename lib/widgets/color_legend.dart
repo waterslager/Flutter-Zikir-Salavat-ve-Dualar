@@ -40,7 +40,7 @@ class _LegendItem extends StatelessWidget {
     return Row(
       children: [
         Text(sample,
-            style: ZikirFonts.serif(18, color: color, weight: FontWeight.w800, height: 1.2)),
+            style: ZikirFonts.sans(18, color: color, weight: FontWeight.w800, height: 1.2)),
         const SizedBox(width: 10),
         Flexible(child: Text(label, style: ZikirFonts.sans(13, color: p.info))),
       ],

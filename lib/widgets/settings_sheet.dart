@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../settings.dart';
 import '../theme.dart';
+import 'color_legend.dart';
 
 void showReaderSettings(BuildContext context) {
   final settings = ReaderScope.read(context);
@@ -37,7 +38,7 @@ class _SettingsBody extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('Okuma ayarları',
-                  style: ZikirFonts.serif(18, weight: FontWeight.w700, color: p.title)),
+                  style: ZikirFonts.sans(18, weight: FontWeight.w700, color: p.title)),
               const SizedBox(height: 14),
               SizedBox(
                 width: double.infinity,
@@ -81,6 +82,11 @@ class _SettingsBody extends StatelessWidget {
                 value: settings.showInfo,
                 onChanged: (v) => settings.showInfo = v,
               ),
+              const SizedBox(height: 6),
+              Text('Renk rehberi',
+                  style: ZikirFonts.sans(14, weight: FontWeight.w800, color: p.title)),
+              const SizedBox(height: 8),
+              const ColorLegend(),
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(onPressed: settings.reset, child: const Text('Varsayılana dön')),

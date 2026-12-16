@@ -19,32 +19,32 @@ class DailyDuaCard extends StatelessWidget {
     return Material(
       color: p.dailyBg,
       clipBehavior: Clip.antiAlias,
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: () => pushZikirPage(context, (_) => SectionScreen(section: pick.section)),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          padding: const EdgeInsets.fromLTRB(16, 10, 14, 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Icon(Icons.wb_sunny_rounded, size: 18, color: p.gold),
-                  const SizedBox(width: 8),
+                  Icon(Icons.wb_sunny_rounded, size: 17, color: p.gold),
+                  const SizedBox(width: 7),
                   Text('Günün duâsı',
-                      style: ZikirFonts.sans(13, color: p.gold, weight: FontWeight.w800)),
+                      style: ZikirFonts.sans(13.5, color: p.gold, weight: FontWeight.w800)),
                   const Spacer(),
-                  Icon(Icons.arrow_forward_rounded, size: 18, color: p.gold),
+                  Icon(Icons.arrow_forward_rounded, size: 17, color: p.gold),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 4),
               Text(pick.card.title ?? pick.section.title,
-                  style: ZikirFonts.serif(15.5, weight: FontWeight.w700, color: p.title)),
-              const SizedBox(height: 6),
+                  style: ZikirFonts.sans(17, weight: FontWeight.w800, color: p.title, height: 1.25)),
+              const SizedBox(height: 3),
               RunsText(
                 runs: ok.runs,
                 maxLines: 3,
-                style: ZikirFonts.serif(15.5, color: p.okunus, height: 1.6),
+                style: ZikirFonts.sans(17, color: p.okunus, weight: FontWeight.w600, height: 1.35),
               ),
             ],
           ),
