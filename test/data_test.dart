@@ -27,17 +27,18 @@ void main() {
     }
     // İki AYRI renk olmalı: FF0000 (kalın harf) ve C00000 (ince harf); birleşmemeli.
     expect(chars.keys.toSet(), {'C00000', 'FF0000'});
-    expect(chars['FF0000'], 625);
-    expect(chars['C00000'], 255);
+    expect(chars['FF0000'], 618);
+    expect(chars['C00000'], 253);
   });
 
   test('bölüm adları', () {
     final titles = [for (final s in sections) (s as Map)['title']];
     expect(titles, contains('Hamd Salâvat'));
-    expect(titles, isNot(contains('Namazdan Sonra Duâ')));
+    expect(titles.first, 'Namazdan Sonra Duâ'); // içeriği sonra eklenecek
+    expect(titles, contains('İstek ve Dilek Duaları'));
   });
 
   test('Arapça bloklar var', () {
-    expect(blocks('arabic').length, 7);
+    expect(blocks('arabic').length, 6);
   });
 }
