@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
-enum BlockType { title, source, info, arabic, okunus, meal }
+enum BlockType { title, source, info, arabic, okunus, meal, divider }
 
 BlockType _blockTypeOf(String name) =>
     BlockType.values.firstWhere((t) => t.name == name, orElse: () => BlockType.info);
@@ -39,7 +39,7 @@ class DuaBlock {
 
   factory DuaBlock.fromJson(Map<String, dynamic> j) => DuaBlock(
         _blockTypeOf(j['t'] as String),
-        [for (final r in j['runs'] as List) RunSpan.fromJson(r as Map<String, dynamic>)],
+        [for (final r in (j['runs'] as List? ?? const [])) RunSpan.fromJson(r as Map<String, dynamic>)],
       );
 }
 
@@ -63,23 +63,29 @@ class DuaCard {
   }
 
   /// Panoya kopyalanacak metin (başlık + Arapça + okunuş + meal).
-  String get copyText => blocks.map((b) => b.plainText).join('\n\n');
+  String get copyText =>
+      blocks.where((b) => b.type != BlockType.divider).map((b) => b.plainText).join('\n\n');
 
   factory DuaCard.fromJson(Map<String, dynamic> j) =>
       DuaCard([for (final b in j['blocks'] as List) DuaBlock.fromJson(b as Map<String, dynamic>)]);
 }
 
 class DuaSection {
-  const DuaSection({required this.id, required this.title, required this.cards});
+  const DuaSection(
+      {required this.id, required this.title, required this.cards, this.placeholder = false});
 
   final String id;
   final String title;
   final List<DuaCard> cards;
 
+  /// İçeriği henüz eklenmemiş bölüm (ana ekranda görünür, içi "yakında" der).
+  final bool placeholder;
+
   factory DuaSection.fromJson(Map<String, dynamic> j) => DuaSection(
         id: j['id'] as String,
         title: j['title'] as String,
         cards: [for (final c in j['cards'] as List) DuaCard.fromJson(c as Map<String, dynamic>)],
+        placeholder: j['placeholder'] == true,
       );
 }
 

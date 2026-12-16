@@ -127,18 +127,10 @@ class ZikirFonts {
   static TextStyle arabic(double size, {Color? color}) {
     if (customArabicFamily != null) {
       return TextStyle(
-          fontFamily: customArabicFamily, fontSize: size, height: 2.0, color: color, letterSpacing: 0);
+          fontFamily: customArabicFamily, fontSize: size, height: 1.75, color: color, letterSpacing: 0);
     }
-    return GoogleFonts.scheherazadeNew(fontSize: size, height: 2.0, color: color, letterSpacing: 0);
+    return GoogleFonts.scheherazadeNew(fontSize: size, height: 1.75, color: color, letterSpacing: 0);
   }
-
-  static TextStyle serif(double size,
-          {Color? color,
-          FontWeight weight = FontWeight.w500,
-          FontStyle style = FontStyle.normal,
-          double height = 1.5}) =>
-      GoogleFonts.notoSerif(
-          fontSize: size, color: color, fontWeight: weight, fontStyle: style, height: height);
 
   static TextStyle sans(double size,
           {Color? color,
