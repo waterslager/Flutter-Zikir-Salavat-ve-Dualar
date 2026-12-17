@@ -60,9 +60,9 @@ class _SettingsBody extends StatelessWidget {
                   Expanded(
                     child: Slider(
                       value: settings.scale,
-                      min: 0.85,
-                      max: 1.5,
-                      divisions: 13,
+                      min: 0.7,
+                      max: 1.8,
+                      divisions: 22,
                       label: '%${(settings.scale * 100).round()}',
                       onChanged: (v) => settings.scale = v,
                     ),

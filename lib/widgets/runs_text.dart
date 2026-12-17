@@ -7,12 +7,18 @@ import '../theme.dart';
 /// [ZikirPalette.emphasis] ile (koyu modda açarak) uyarlar. İki renk hiçbir zaman birleşmez.
 class RunsText extends StatelessWidget {
   const RunsText(
-      {super.key, required this.runs, required this.style, this.textAlign, this.maxLines});
+      {super.key,
+      required this.runs,
+      required this.style,
+      this.textAlign,
+      this.maxLines,
+      this.locale});
 
   final List<RunSpan> runs;
   final TextStyle style;
   final TextAlign? textAlign;
   final int? maxLines;
+  final Locale? locale;
 
   @override
   Widget build(BuildContext context) {
@@ -22,6 +28,8 @@ class RunsText extends StatelessWidget {
         return TextStyle(color: p.emphasis(r.color!), fontWeight: FontWeight.w800);
       }
       if (r.aside) return TextStyle(color: p.aside, fontStyle: FontStyle.italic);
+      if (r.plain) return TextStyle(color: p.ink);
+      if (r.green) return TextStyle(color: p.okunus);
       return null;
     }
 
@@ -32,6 +40,7 @@ class RunsText extends StatelessWidget {
       ),
       textAlign: textAlign,
       maxLines: maxLines,
+      locale: locale,
       overflow: maxLines == null ? TextOverflow.clip : TextOverflow.ellipsis,
     );
   }

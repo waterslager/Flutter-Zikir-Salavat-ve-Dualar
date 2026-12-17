@@ -41,7 +41,7 @@ class DuaCardView extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(b.plainText,
-                    style: ZikirFonts.sans(14 * k, weight: FontWeight.w800, color: p.thick, height: 1.25)),
+                    style: ZikirFonts.sans(12 * k, weight: FontWeight.w400, color: p.thick, height: 1.25)),
               ),
               GestureDetector(
                 onTap: () => _copy(context),
@@ -56,27 +56,15 @@ class DuaCardView extends StatelessWidget {
         case BlockType.source:
           if (s.showInfo) {
             add(Text(b.plainText,
-                style: ZikirFonts.sans(14 * k, color: p.info, style: FontStyle.italic, height: 1.25)),
+                style: ZikirFonts.sans(12 * k, color: p.info, style: FontStyle.italic, height: 1.25)),
                 gap: 3);
           }
         case BlockType.info:
           if (s.showInfo) {
-            add(Text(b.plainText, style: ZikirFonts.sans(14 * k, color: p.info, height: 1.25)));
+            add(Text(b.plainText, style: ZikirFonts.sans(12 * k, color: p.info, height: 1.25)));
           }
         case BlockType.arabic:
           final text = b.plainText;
-          final ar = Directionality(
-            textDirection: TextDirection.rtl,
-            child: SizedBox(
-              width: double.infinity,
-              child: Text(
-                text,
-                locale: const Locale('ar'),
-                textAlign: text.length < 45 ? TextAlign.center : TextAlign.right,
-                style: ZikirFonts.arabic(25 * k, color: p.ink),
-              ),
-            ),
-          );
           add(Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
@@ -85,19 +73,31 @@ class DuaCardView extends StatelessWidget {
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: p.goldSoft),
             ),
-            child: ar,
+            // Arapça: sağdan sola, Arapça dil kodu, iki tonlu parçalar RunsText ile renklenir.
+            child: Directionality(
+              textDirection: TextDirection.rtl,
+              child: SizedBox(
+                width: double.infinity,
+                child: RunsText(
+                  runs: b.runs,
+                  locale: const Locale('ar'),
+                  textAlign: (text.contains('\n') || text.length < 45) ? TextAlign.center : TextAlign.right,
+                  style: ZikirFonts.arabic(22 * k, color: p.ink),
+                ),
+              ),
+            ),
           ));
         case BlockType.okunus:
           add(RunsText(
             runs: b.runs,
-            style: ZikirFonts.sans(14 * k,
+            style: ZikirFonts.sans(12 * k,
                 color: p.okunus, weight: FontWeight.w500, style: FontStyle.italic, height: 1.25),
           ));
         case BlockType.meal:
           if (s.showMeal) {
             add(RunsText(
               runs: b.runs,
-              style: ZikirFonts.sans(14 * k, color: p.meal, weight: FontWeight.w500, height: 1.25),
+              style: ZikirFonts.sans(12 * k, color: p.meal, weight: FontWeight.w500, height: 1.25),
             ));
           }
         case BlockType.divider:
