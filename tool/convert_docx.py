@@ -136,6 +136,21 @@ def classify_note(text, allow_title):
     return [('info', text)]
 
 
+CONTENT = ('arabic', 'okunus', 'meal')
+
+
+def reorder(blocks):
+    """Görüntüleme düzeni: duâ ismi, Arapça, okunuş, meal, en sonda kaynak ve açıklama.
+    Arapça/okunuş/meal sırası Word'deki gibi korunur; yalnızca içerikten ÖNCE gelen
+    kaynak/açıklama notları sona alınır (kaynaklar önce, açıklamalar sonra)."""
+    first = next((i for i, b in enumerate(blocks) if b['t'] in CONTENT), None)
+    if first is None: return blocks
+    head = [b for b in blocks[:first] if b['t'] == 'title']
+    lead = [b for b in blocks[:first] if b['t'] in ('source', 'info')]
+    lead = [b for b in lead if b['t'] == 'source'] + [b for b in lead if b['t'] == 'info']
+    return head + blocks[first:] + lead
+
+
 def main():
     paras = read_paragraphs(SRC)
     tail = next((i for i, (r, _) in enumerate(paras) if '❁' in ''.join(t for t, _, _ in r)), len(paras))
@@ -200,7 +215,7 @@ def main():
                 else: merged.append(b)
             while merged and merged[-1]['t'] == 'divider': merged.pop()
             while merged and merged[0]['t'] == 'divider': merged.pop(0)
-            c['blocks'] = merged
+            c['blocks'] = reorder(merged)
         sec['cards'] = [c for c in sec['cards'] if c['blocks']]
     sections = [s for s in sections if s['cards'] or s.get('placeholder')]
     data = {'version': 2, 'source': SRC.split('/')[-1], 'sections': sections}
