@@ -181,7 +181,7 @@ class ZikirTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: ZikirFonts.sans(19, weight: FontWeight.w800, color: p.title),
+        titleTextStyle: ZikirFonts.sans(17, weight: FontWeight.w600, color: p.title),
       ),
       textTheme:
           GoogleFonts.openSansTextTheme(dark ? ThemeData.dark().textTheme : ThemeData.light().textTheme),
