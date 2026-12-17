@@ -132,13 +132,35 @@ class ZikirFonts {
     return GoogleFonts.scheherazadeNew(fontSize: size, height: 1.75, color: color, letterSpacing: 0);
   }
 
+  /// Latin metin fontu. Verdana lisanslı ve Android'de yüklü olmadığı için uygulamaya
+  /// gömülemez; en yakın ücretsiz karşılığı Open Sans kullanılır (aynı geniş, açık harf yapısı).
+  /// Lisansınız varsa Verdana .ttf dosyasını ekleyip adını buraya yazabilirsiniz.
+  static const String? customLatinFamily = null;
+
   static TextStyle sans(double size,
-          {Color? color,
-          FontWeight weight = FontWeight.w400,
-          FontStyle style = FontStyle.normal,
-          double height = 1.5}) =>
-      GoogleFonts.nunito(
-          fontSize: size, color: color, fontWeight: weight, fontStyle: style, height: height);
+      {Color? color,
+      FontWeight weight = FontWeight.w400,
+      FontStyle style = FontStyle.normal,
+      double height = 1.5,
+      double wordSpacing = -1.0}) {
+    if (customLatinFamily != null) {
+      return TextStyle(
+          fontFamily: customLatinFamily,
+          fontSize: size,
+          color: color,
+          fontWeight: weight,
+          fontStyle: style,
+          height: height,
+          wordSpacing: wordSpacing);
+    }
+    return GoogleFonts.openSans(
+        fontSize: size,
+        color: color,
+        fontWeight: weight,
+        fontStyle: style,
+        height: height,
+        wordSpacing: wordSpacing);
+  }
 }
 
 class ZikirTheme {
@@ -162,7 +184,7 @@ class ZikirTheme {
         titleTextStyle: ZikirFonts.sans(19, weight: FontWeight.w800, color: p.title),
       ),
       textTheme:
-          GoogleFonts.nunitoTextTheme(dark ? ThemeData.dark().textTheme : ThemeData.light().textTheme),
+          GoogleFonts.openSansTextTheme(dark ? ThemeData.dark().textTheme : ThemeData.light().textTheme),
       dividerColor: p.border,
     );
   }
