@@ -41,7 +41,7 @@ class DuaCardView extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(b.plainText,
-                    style: ZikirFonts.sans(16 * k, weight: FontWeight.w800, color: p.title, height: 1.3)),
+                    style: ZikirFonts.sans(14 * k, weight: FontWeight.w800, color: p.thick, height: 1.25)),
               ),
               GestureDetector(
                 onTap: () => _copy(context),
@@ -56,12 +56,12 @@ class DuaCardView extends StatelessWidget {
         case BlockType.source:
           if (s.showInfo) {
             add(Text(b.plainText,
-                style: ZikirFonts.sans(16 * k, color: p.info, style: FontStyle.italic, height: 1.35)),
+                style: ZikirFonts.sans(14 * k, color: p.info, style: FontStyle.italic, height: 1.25)),
                 gap: 3);
           }
         case BlockType.info:
           if (s.showInfo) {
-            add(Text(b.plainText, style: ZikirFonts.sans(16 * k, color: p.info, height: 1.4)));
+            add(Text(b.plainText, style: ZikirFonts.sans(14 * k, color: p.info, height: 1.25)));
           }
         case BlockType.arabic:
           final text = b.plainText;
@@ -73,7 +73,7 @@ class DuaCardView extends StatelessWidget {
                 text,
                 locale: const Locale('ar'),
                 textAlign: text.length < 45 ? TextAlign.center : TextAlign.right,
-                style: ZikirFonts.arabic(28 * k, color: p.ink),
+                style: ZikirFonts.arabic(25 * k, color: p.ink),
               ),
             ),
           );
@@ -90,13 +90,14 @@ class DuaCardView extends StatelessWidget {
         case BlockType.okunus:
           add(RunsText(
             runs: b.runs,
-            style: ZikirFonts.sans(16 * k, color: p.okunus, weight: FontWeight.w600, height: 1.4),
+            style: ZikirFonts.sans(14 * k,
+                color: p.okunus, weight: FontWeight.w500, style: FontStyle.italic, height: 1.25),
           ));
         case BlockType.meal:
           if (s.showMeal) {
             add(RunsText(
               runs: b.runs,
-              style: ZikirFonts.sans(16 * k, color: p.meal, weight: FontWeight.w500, height: 1.4),
+              style: ZikirFonts.sans(14 * k, color: p.meal, weight: FontWeight.w500, height: 1.25),
             ));
           }
         case BlockType.divider:
