@@ -19,11 +19,18 @@ class HomeScreen extends StatelessWidget {
     final settings = ReaderScope.of(context);
     final pick = library.dailyPick(DateTime.now());
     return Scaffold(
-      body: CustomScrollView(
+      // Yan çevirmede çentik ve alt gezinme çubuğu alanına taşmamak için güvenli alan.
+      body: SafeArea(
+        top: false,
+        child: CustomScrollView(
         slivers: [
           SliverAppBar(
             pinned: true,
-            title: const Text(appTitle),
+            title: const FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(appTitle),
+            ),
             actions: [
               IconButton(
                 tooltip: settings.dark ? 'Gündüz teması' : 'Gece teması',
@@ -54,6 +61,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
+      ),
     );
   }
 }
@@ -82,9 +90,7 @@ class _SectionTile extends StatelessWidget {
                 Expanded(
                   child: Text(
                     section.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: ZikirFonts.sans(15, weight: FontWeight.w800, color: p.title, height: 1.2),
+                    style: ZikirFonts.sans(14, weight: FontWeight.w400, color: p.title, height: 1.2),
                   ),
                 ),
                 Icon(Icons.chevron_right_rounded, size: 20, color: p.info),
