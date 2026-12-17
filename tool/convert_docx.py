@@ -15,6 +15,7 @@ Duâ sınırları (referans Word dosyasındaki çizgilere göre)
 - Aynı kart içindeki ardışık Arapça paragraflar tek Arapça metin olarak birleştirilir.
 """
 import json, re, sys, zipfile, xml.etree.ElementTree as ET
+import manual_content as mc
 from collections import Counter
 
 W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
@@ -151,6 +152,21 @@ def reorder(blocks):
     return head + blocks[first:] + lead
 
 
+def apply_manual(sections):
+    """Elle verilen duâlar: Gece Uyanınca (iki tonlu Arapça) ve Namazdan Sonra Duâ (Arapçalı)."""
+    by = {s['id']: s for s in sections}
+    g = by['gece-uyanma']
+    g['title'] = mc.GECE_TITLE
+    g['cards'] = [mc.gece_card()]
+    n = by['namazdan-sonra-dua']
+    n['cards'] = [mc.namazdan_card()]
+    n.pop('placeholder', None)
+    h = by['hamd-salavat']       # aynı duâ artık "Namazdan Sonra Duâ" bölümünde (Arapçasıyla)
+    h['cards'] = [c for c in h['cards']
+                  if not (c['blocks'] and c['blocks'][0]['t'] == 'okunus'
+                          and c['blocks'][0]['runs'][0]['x'].startswith('Eʿ'))]
+
+
 def main():
     paras = read_paragraphs(SRC)
     tail = next((i for i, (r, _) in enumerate(paras) if '❁' in ''.join(t for t, _, _ in r)), len(paras))
@@ -217,6 +233,7 @@ def main():
             while merged and merged[0]['t'] == 'divider': merged.pop(0)
             c['blocks'] = reorder(merged)
         sec['cards'] = [c for c in sec['cards'] if c['blocks']]
+    apply_manual(sections)
     sections = [s for s in sections if s['cards'] or s.get('placeholder')]
     data = {'version': 2, 'source': SRC.split('/')[-1], 'sections': sections}
     with open(OUT, 'w', encoding='utf8') as f:
