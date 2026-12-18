@@ -15,11 +15,11 @@ Duâ sınırları (referans Word dosyasındaki çizgilere göre)
 - Aynı kart içindeki ardışık Arapça paragraflar tek Arapça metin olarak birleştirilir.
 """
 import json, re, sys, zipfile, xml.etree.ElementTree as ET
-import manual_content as mc
 from collections import Counter
 
 W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'tool/source/zikir_istigfar_dua.docx'
+OVERLAY = 'tool/source/guncel_dualar.docx'   # güncellenen duâlar (varsa ana dosyanın üzerine yazar)
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'assets/data/duas.json'
 
 GREENS = {'00B050', '196B24', '47D459', '4EA72E'}
@@ -58,11 +58,12 @@ def read_paragraphs(path):
                 bold = b is not None and (b.get(W + 'val') or '1') not in ('0', 'false')
             runs.append((t, col or '-', bold))
         ppr = p.find(W + 'pPr')
-        bottom = None
+        sig = None   # alt kenarlık varsa tanımının imzası (aynı kenarlıklı ardışık paragraflar tek grup)
         if ppr is not None:
             bd = ppr.find(W + 'pBdr')
-            if bd is not None and bd.find(W + 'bottom') is not None: bottom = True
-        paras.append((runs, bool(bottom)))
+            if bd is not None and bd.find(W + 'bottom') is not None:
+                sig = re.sub(r'\s+', ' ', ET.tostring(bd, encoding='unicode'))
+        paras.append((runs, sig))
     return paras
 
 
@@ -152,16 +153,119 @@ def reorder(blocks):
     return head + blocks[first:] + lead
 
 
-def apply_manual(sections):
-    """Elle verilen duâlar: Gece Uyanınca (iki tonlu Arapça) ve Namazdan Sonra Duâ (Arapçalı)."""
+def group_ends(paras):
+    """Her paragraf için: düz çizgi (alt kenarlık) burada mı çiziliyor? Word'de aynı kenarlığa sahip
+    ardışık paragraflar tek grup olur ve çizgi yalnızca grubun son paragrafının altına çizilir."""
+    n = len(paras)
+    return [paras[i][1] is not None and (i + 1 >= n or paras[i + 1][1] != paras[i][1]) for i in range(n)]
+
+
+TONE_BASE = {'000000', '0D0D0D', '-'}          # "otomatik" (siyah/beyaz) metin rengi
+OVERLAY_HEADINGS = {'NAMAZDANSONRADUÂ': ('namazdan-sonra-dua', 'Namazdan Sonra Duâ')}
+FIRST_OVERLAY_SECTION = 'gece-uyanma'            # ilk başlıktan önceki duâ (başlığı kendi adı olur)
+
+
+def tone_runs(kind, runs):
+    """İki tonlu metin: yeşil -> 'g'; otomatik (siyah/beyaz) -> okunuş ve mealde 'p' (düz ton),
+    Arapçada işaretsiz; turuncu/kırmızı harfler özgün kodlarıyla ('c'); mealde açık mavi -> 'a'."""
+    items, prev, last_tone = [], None, ('p', None)
+    for t, col, _ in runs:
+        if not t: continue
+        if not re.search(r'\w', t) and prev is not None:       # boşluk / tire / kesme işareti öncekinin tonunu alır
+            key = prev if prev[0] != 'c' else last_tone
+        elif col in ('C00000', 'FF0000'): key = ('c', col)
+        elif col in GREENS: key = ('g', None)
+        elif col in MEAL_ASIDE and kind == 'meal': key = ('a', None)
+        elif kind == 'arabic': key = (None, None)
+        else: key = ('p', None)
+        items.append([re.sub(r'\s+', ' ', t), key]); prev = key
+        if key[0] != 'c': last_tone = key
+    merged = []
+    for t, key in items:
+        if merged and merged[-1][1] == key:
+            merged[-1][0] = merged[-1][0] + (t[1:] if merged[-1][0].endswith(' ') and t.startswith(' ') else t)
+        else: merged.append([t, key])
+    if merged:
+        merged[0][0] = merged[0][0].lstrip(); merged[-1][0] = merged[-1][0].rstrip()
+    out = []
+    for t, (k, v) in merged:
+        if not t: continue
+        r = {'x': t}
+        if k == 'c': r['c'] = v
+        elif k in ('g', 'p', 'a'): r[{'g': 'g', 'p': 'p', 'a': 'a'}[k]] = 1
+        out.append(r)
+    return out
+
+
+def parse_overlay(path):
+    """Güncel duâlar dosyası -> {bölüm_id: (başlık, [kartlar])}. Kurallar ana dosyayla aynı (çizgiler,
+    Arapça/okunuş/meal/açıklama sırası); fark: otomatik renkli (siyah/beyaz) metin de tanınır.
+    Okunuş = Arapçadan hemen sonra gelen veya turuncu/kırmızı harf içeren paragraf; ondan sonraki
+    paragraflar meal; meal'den sonra boş satırdan gelenler açıklama."""
+    paras = read_paragraphs(path)
+    ends = group_ends(paras)
+    result, sec, card = {}, None, None
+    st = {'phase': 'pre', 'blank': False}
+
+    def start_section(sid, title):
+        nonlocal sec, card
+        sec = sid; card = None
+        result.setdefault(sid, [title, []])
+        st.update(phase='pre', blank=False)
+
+    def get_card():
+        nonlocal card
+        if card is None:
+            card = {'blocks': []}; result[sec][1].append(card)
+        return card
+
+    def close():
+        nonlocal card
+        card = None; st.update(phase='pre', blank=False)
+
+    start_section(FIRST_OVERLAY_SECTION, None)
+    for idx, (runs, _sig) in enumerate(paras):
+        text = plain(runs)
+        if not text:
+            if st['phase'] == 'meal': st['blank'] = True
+            if ends[idx]: close()
+            continue
+        nospace = re.sub(r'\s+', '', text)
+        if nospace in OVERLAY_HEADINGS:
+            sid, title = OVERLAY_HEADINGS[nospace]; close(); start_section(sid, title); continue
+        c = get_card()
+        has_emph = any(col in ('C00000', 'FF0000') and t.strip() for t, col, _ in runs)
+        if is_arabic(runs):
+            r = tone_runs('arabic', runs)
+            if st['phase'] == 'arabic' and c['blocks'] and c['blocks'][-1]['t'] == 'arabic':
+                c['blocks'][-1]['runs'].append({'x': '\n'}); c['blocks'][-1]['runs'].extend(r)   # ayrı paragraf = yeni satır
+            else: c['blocks'].append({'t': 'arabic', 'runs': r})
+            st['phase'] = 'arabic'
+        elif st['phase'] == 'pre':
+            for t, part in classify_note(text, allow_title=not any(b['t'] == 'title' for b in c['blocks'])):
+                c['blocks'].append({'t': t, 'runs': [{'x': part}]})
+                if t == 'title' and result[sec][0] is None: result[sec][0] = part
+        elif st['phase'] in ('arabic', 'okunus') and (has_emph or st['phase'] == 'arabic'):
+            c['blocks'].append({'t': 'okunus', 'runs': tone_runs('okunus', runs)}); st['phase'] = 'okunus'
+        elif st['phase'] in ('okunus', 'meal') and not st['blank']:
+            c['blocks'].append({'t': 'meal', 'runs': tone_runs('meal', runs)}); st['phase'] = 'meal'
+        else:
+            c['blocks'].append({'t': 'info', 'runs': [{'x': text}]})
+        if ends[idx]: close()
+    return result
+
+
+def apply_overlay(sections):
+    """Güncel duâlar dosyasındaki bölümler ana dosyadakilerin yerine geçer."""
+    import os
+    if not os.path.exists(OVERLAY): return
     by = {s['id']: s for s in sections}
-    g = by['gece-uyanma']
-    g['title'] = mc.GECE_TITLE
-    g['cards'] = [mc.gece_card()]
-    n = by['namazdan-sonra-dua']
-    n['cards'] = [mc.namazdan_card()]
-    n.pop('placeholder', None)
-    h = by['hamd-salavat']       # aynı duâ artık "Namazdan Sonra Duâ" bölümünde (Arapçasıyla)
+    for sid, (title, cards) in parse_overlay(OVERLAY).items():
+        if sid not in by or not cards: continue
+        by[sid]['cards'] = cards
+        by[sid].pop('placeholder', None)
+        if title and sid == FIRST_OVERLAY_SECTION: by[sid]['title'] = title
+    h = by['hamd-salavat']       # aynı duânın eski kopyası artık "Namazdan Sonra Duâ" bölümünde
     h['cards'] = [c for c in h['cards']
                   if not (c['blocks'] and c['blocks'][0]['t'] == 'okunus'
                           and c['blocks'][0]['runs'][0]['x'].startswith('Eʿ'))]
@@ -186,7 +290,9 @@ def main():
 
     def close(): state['card'] = None
 
-    for idx, (runs, border) in enumerate(paras):
+    ends = group_ends(paras)
+    for idx, (runs, _sig) in enumerate(paras):
+        border = ends[idx]
         if idx >= tail: break                     # "✔ → ❁" süs satırı ve sonrası alınmaz
         text = plain(runs)
         if not text:
@@ -233,7 +339,7 @@ def main():
             while merged and merged[0]['t'] == 'divider': merged.pop(0)
             c['blocks'] = reorder(merged)
         sec['cards'] = [c for c in sec['cards'] if c['blocks']]
-    apply_manual(sections)
+    apply_overlay(sections)
     sections = [s for s in sections if s['cards'] or s.get('placeholder')]
     data = {'version': 2, 'source': SRC.split('/')[-1], 'sections': sections}
     with open(OUT, 'w', encoding='utf8') as f:
