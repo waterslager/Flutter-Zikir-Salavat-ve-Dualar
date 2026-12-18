@@ -90,7 +90,7 @@ class _SectionTile extends StatelessWidget {
                 Expanded(
                   child: Text(
                     section.title,
-                    style: ZikirFonts.sans(14, weight: FontWeight.w400, color: p.title, height: 1.2),
+                    style: ZikirFonts.sans(13.5, weight: FontWeight.w400, color: p.title, height: 1.2),
                   ),
                 ),
                 Icon(Icons.chevron_right_rounded, size: 20, color: p.info),

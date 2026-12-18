@@ -42,7 +42,7 @@ class SectionScreen extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
                 child: Text(
                   section.title,
-                  style: ZikirFonts.sans(16, weight: FontWeight.w500, color: p.title, height: 1.25),
+                  style: ZikirFonts.sans(14, weight: FontWeight.w500, color: p.title, height: 1.25),
                 ),
               ),
             ),
