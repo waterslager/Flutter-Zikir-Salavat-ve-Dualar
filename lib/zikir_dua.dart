@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'models.dart';
 import 'screens/home_screen.dart';
 import 'settings.dart';
+import 'widgets/immersive.dart';
 
 export 'models.dart';
 export 'screens/home_screen.dart';
@@ -36,7 +37,8 @@ class _ZikirDuaEntryState extends State<ZikirDuaEntry> {
 
   @override
   Widget build(BuildContext context) {
-    return ZikirScope(
+    return ImmersiveInLandscape(
+      child: ZikirScope(
       settings: _settings,
       child: FutureBuilder<DuaLibrary>(
         future: _future,
@@ -49,6 +51,7 @@ class _ZikirDuaEntryState extends State<ZikirDuaEntry> {
           }
           return HomeScreen(library: snap.data!);
         },
+      ),
       ),
     );
   }
