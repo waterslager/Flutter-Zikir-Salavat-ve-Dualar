@@ -11,7 +11,8 @@ BlockType _blockTypeOf(String name) =>
 /// Metnin bir parçası. [color] doluysa Word'deki vurgulu harfin ÖZGÜN rengidir
 /// (kırmızı / koyu kırmızı) ve hiçbir koşulda değiştirilmez.
 class RunSpan {
-  const RunSpan(this.text, {this.color, this.aside = false, this.plain = false, this.green = false});
+  const RunSpan(this.text,
+      {this.color, this.aside = false, this.plain = false, this.green = false, this.italic = false});
 
   final String text;
   final Color? color;
@@ -22,8 +23,11 @@ class RunSpan {
   /// İki tonlu metinlerde "düz" ton (okunuşta yeşil yerine normal yazı rengi).
   final bool plain;
 
-  /// İki tonlu Arapça metinde yeşil ton.
+  /// İki tonlu metinde yeşil ton.
   final bool green;
+
+  /// Word'de italik olan parça (italik bilgisi Word'den aynen gelir).
+  final bool italic;
 
   factory RunSpan.fromJson(Map<String, dynamic> j) {
     final hex = j['c'] as String?;
@@ -33,6 +37,7 @@ class RunSpan {
       aside: j['a'] == 1,
       plain: j['p'] == 1,
       green: j['g'] == 1,
+      italic: j['i'] == 1,
     );
   }
 }
