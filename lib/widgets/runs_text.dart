@@ -12,13 +12,15 @@ class RunsText extends StatelessWidget {
       required this.style,
       this.textAlign,
       this.maxLines,
-      this.locale});
+      this.locale,
+      this.strutStyle});
 
   final List<RunSpan> runs;
   final TextStyle style;
   final TextAlign? textAlign;
   final int? maxLines;
   final Locale? locale;
+  final StrutStyle? strutStyle;
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +44,7 @@ class RunsText extends StatelessWidget {
       textAlign: textAlign,
       maxLines: maxLines,
       locale: locale,
+      strutStyle: strutStyle,
       overflow: maxLines == null ? TextOverflow.clip : TextOverflow.ellipsis,
     );
   }

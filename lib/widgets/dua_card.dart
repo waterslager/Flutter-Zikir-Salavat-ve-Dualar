@@ -81,6 +81,9 @@ class DuaCardView extends StatelessWidget {
             );
           }
         case BlockType.arabic:
+          // Harekeli Arapçada satır aralığı yazı boyutunun ~2 katıdır (mushaf/kitap standardı);
+          // strut tüm satırları eşit yükseklikte tutar, harekeler alt/üst satıra değmez.
+          final arStyle = ZikirFonts.arabic(18 * k, color: p.ink);
           add(
             b.type,
             Container(
@@ -100,7 +103,8 @@ class DuaCardView extends StatelessWidget {
                     runs: b.runs,
                     locale: const Locale('ar'),
                     textAlign: TextAlign.right,
-                    style: ZikirFonts.arabic(18 * k, color: p.ink),
+                    style: arStyle,
+                    strutStyle: StrutStyle.fromTextStyle(arStyle, forceStrutHeight: true),
                   ),
                 ),
               ),
