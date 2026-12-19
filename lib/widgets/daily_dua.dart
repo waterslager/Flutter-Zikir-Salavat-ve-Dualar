@@ -45,7 +45,7 @@ class DailyDuaCard extends StatelessWidget {
                 runs: ok.runs,
                 maxLines: 3,
                 style: ZikirFonts.sans(12,
-                    color: p.okunus, weight: FontWeight.w500, style: FontStyle.italic, height: 1.25),
+                    color: p.okunus, weight: FontWeight.w500, height: 1.25),
               ),
             ],
           ),

@@ -23,16 +23,17 @@ class RunsText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = ZikirPalette.of(context);
-    TextStyle? styleFor(RunSpan r) {
+    TextStyle styleFor(RunSpan r) {
+      // İtalik, Word'deki parçadan gelir; taban stil italik dayatmaz.
+      final fs = r.italic ? FontStyle.italic : FontStyle.normal;
       if (r.color != null) {
-        return TextStyle(color: p.emphasis(r.color!), fontWeight: FontWeight.w800);
+        return TextStyle(color: p.emphasis(r.color!), fontWeight: FontWeight.w800, fontStyle: fs);
       }
-      if (r.aside) return TextStyle(color: p.aside, fontStyle: FontStyle.italic);
-      if (r.plain) return TextStyle(color: p.ink);
-      if (r.green) return TextStyle(color: p.okunus);
-      return null;
+      if (r.aside) return TextStyle(color: p.aside, fontStyle: fs);
+      if (r.plain) return TextStyle(color: p.ink, fontStyle: fs);
+      if (r.green) return TextStyle(color: p.okunus, fontStyle: fs);
+      return TextStyle(fontStyle: fs);
     }
-
     return Text.rich(
       TextSpan(
         style: style,

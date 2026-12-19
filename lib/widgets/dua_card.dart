@@ -56,8 +56,10 @@ class DuaCardView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
-                  child: Text(b.plainText,
-                      style: ZikirFonts.sans(12 * k, weight: FontWeight.w400, color: p.thick, height: 1.25)),
+                  child: RunsText(
+                    runs: b.runs,
+                    style: ZikirFonts.sans(12 * k, weight: FontWeight.w400, color: p.thick, height: 1.25),
+                  ),
                 ),
                 GestureDetector(
                   onTap: () => _copy(context),
@@ -75,8 +77,7 @@ class DuaCardView extends StatelessWidget {
           if (s.showInfo) {
             add(
               b.type,
-              Text(b.plainText,
-                  style: ZikirFonts.sans(10.5 * k, color: p.info, style: FontStyle.italic, height: 1.25)),
+              RunsText(runs: b.runs, style: ZikirFonts.sans(10.5 * k, color: p.info, height: 1.25)),
             );
           }
         case BlockType.arabic:
@@ -99,7 +100,7 @@ class DuaCardView extends StatelessWidget {
                     runs: b.runs,
                     locale: const Locale('ar'),
                     textAlign: TextAlign.right,
-                    style: ZikirFonts.arabic(20 * k, color: p.ink),
+                    style: ZikirFonts.arabic(18 * k, color: p.ink),
                   ),
                 ),
               ),
@@ -111,7 +112,7 @@ class DuaCardView extends StatelessWidget {
             RunsText(
               runs: b.runs,
               style: ZikirFonts.sans(12 * k,
-                  color: p.okunus, weight: FontWeight.w500, style: FontStyle.italic, height: 1.25),
+                  color: p.okunus, weight: FontWeight.w500, height: 1.25),
             ),
           );
         case BlockType.meal:

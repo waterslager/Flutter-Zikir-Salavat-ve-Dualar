@@ -32,7 +32,7 @@ class _ImmersiveInLandscapeState extends State<ImmersiveInLandscape> {
 
   @override
   Widget build(BuildContext context) {
-    final landscape = MediaQuery.of(context).orientation == Orientation.landscape;
+    final landscape = MediaQuery.orientationOf(context) == Orientation.landscape;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _apply(landscape);
     });
