@@ -127,9 +127,9 @@ class ZikirFonts {
   static TextStyle arabic(double size, {Color? color}) {
     if (customArabicFamily != null) {
       return TextStyle(
-          fontFamily: customArabicFamily, fontSize: size, height: 1.75, color: color, letterSpacing: 0);
+          fontFamily: customArabicFamily, fontSize: size, height: 2.1, color: color, letterSpacing: 0);
     }
-    return GoogleFonts.scheherazadeNew(fontSize: size, height: 1.75, color: color, letterSpacing: 0);
+    return GoogleFonts.scheherazadeNew(fontSize: size, height: 2.1, color: color, letterSpacing: 0);
   }
 
   /// Latin metin fontu. Verdana lisanslı ve Android'de yüklü olmadığı için uygulamaya
