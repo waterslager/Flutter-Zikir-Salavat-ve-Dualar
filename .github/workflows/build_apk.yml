@@ -4,16 +4,20 @@ name: APK Oluştur
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - uses: subosito/flutter-action@v2
         with:
@@ -28,6 +32,10 @@ jobs:
 
       - name: Uygulama adı ve internet izni
         run: python3 tool/set_app_name.py "Zikir Salavat ve Dualar"
+
+      # Word dosyaları ile uygulama verisi harf harf aynı değilse derleme durur.
+      - name: Veri doğrulama (Word ile birebir)
+        run: python3 tool/verify.py
 
       - run: flutter pub get
 
@@ -46,7 +54,12 @@ jobs:
       - name: APK derle
         run: flutter build apk --release
 
-      - uses: actions/upload-artifact@v4
+      - name: APK adını düzenle
+        run: cp build/app/outputs/flutter-apk/app-release.apk zikir-salavat-ve-dualar.apk
+
+      # archive: false -> APK zip içinde değil, doğrudan indirilebilir tek dosya olur.
+      - uses: actions/upload-artifact@v7
         with:
-          name: zikir-salavat-ve-dualar-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: zikir-salavat-ve-dualar.apk
+          archive: false
+          if-no-files-found: error
