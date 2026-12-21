@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 
 W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 MAIN, OVERLAY, DATA = 'tool/source/zikir_istigfar_dua.docx', 'tool/source/guncel_dualar.docx', 'assets/data/duas.json'
+EXTRAS = 'tool/source/ekler/*.docx'
 EMPH = {'C00000': 'N', 'FF0000': 'T'}
 GREEN = {'00B050', '196B24', '47D459', '4EA72E'}
 AR = re.compile('[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDF9\uFE70-\uFEFF]')
@@ -112,6 +113,10 @@ def main():
     # güncel duâlar: tüm paragraflar (bölüm başlığı hariç), ton dahil
     ok, bad = check(OVERLAY, data, True, lambda i, runs, t: t == 'NAMAZDANSONRADUÂ')
     print(f'güncel_dualar.docx : {ok} paragraf birebir aynı, {bad} hata'); total_bad += bad
+    import glob
+    for path in sorted(glob.glob(EXTRAS)):
+        ok, bad = check(path, data, True, lambda i, runs, t: False)
+        print(f'{path.split("/")[-1]:<19}: {ok} paragraf birebir aynı, {bad} hata'); total_bad += bad
     # ana belge: güncel dosyayla değiştirilen kısım (Gece + Hamd Salâvat'ın ilk kartı) ve başlıklar hariç
     paras = read(MAIN); ends = group_ends(paras)
     first_head = next(i for i, (r, _) in enumerate(paras) if re.sub(r'\s+', '', ''.join(x[0] for x in r)) == 'NAMAZDANSONRADUÂ')

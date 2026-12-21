@@ -8,11 +8,13 @@ Doğrulama: python3 tool/verify.py                 (Word ile JSON'u harf harf ka
 boşluk/satır sonu karakterleri tek boşluğa indirilir. Her parçanın italik bilgisi, turuncu/kırmızı harf
 kodları (C00000 = ince, FF0000 = kalın) ve yeşil/otomatik ton ayrımı Word'den okunur.
 
-Duâ sınırları
-- DÜZ ÇİZGİ  : paragraf alt kenarlığı (veya ____ satırı) duâyı bitirir -> yeni kart. Word, aynı
-               kenarlığa sahip ardışık paragrafları tek grup sayar; çizgi grubun sonundadır.
-- KESİK ÇİZGİ: "-----" satırı, aynı duânın ilişkili parçalarını ayırır -> kart bölünmez.
-- Ardışık Arapça paragraflar tek kutuda birleşir.
+Duâ sınırları (iki gösterim desteklenir)
+YENİ kural (varsayılan): kesik kesik UZUN çizgi (en az 30 tire, önerilen 40) = duâlar arası -> yeni kart;
+                         kesik kesik KISA/yarım çizgi (5-29 tire, önerilen 20) = aynı duânın parçaları arası.
+ESKİ kural (belgede alt kenarlıklı paragraf varsa uygulanır): DÜZ ÇİZGİ (paragraf alt kenarlığı veya ____)
+                         = duâlar arası; 5+ tire satırı = aynı duânın parçaları arası.
+Word, aynı kenarlığa sahip ardışık paragrafları tek grup sayar; çizgi grubun sonundadır.
+Ardışık Arapça paragraflar tek kutuda birleşir.
 """
 import json, os, re, sys, zipfile
 import xml.etree.ElementTree as ET
@@ -31,6 +33,8 @@ EMPH = {'C00000': 'thin', 'FF0000': 'thick'}          # turuncu = ince harf, kı
 MEAL_BLUES = {'0070C0', '00B0F0', '0F9ED5'}
 MEAL_ASIDE = {'00B0F0', '0F9ED5'}
 AR = re.compile('[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDF9\uFE70-\uFEFF]')
+DASHES = re.compile(r'(?:[-–—]\s*){5,}')                  # yalnızca tireden oluşan satır
+DASH_LONG_MIN = 30                                     # bu kadar ve üzeri tire = duâlar arası (yeni kural)
 WS = re.compile(r'[ \t\r\n]+')                         # yalnızca bunlar tek boşluğa iner (NBSP vb. korunur)
 
 # Bölüm başlıkları, ana belgedeki sırayla.
@@ -81,6 +85,13 @@ def group_ends(paras):
     return [paras[i].sig is not None and (i + 1 >= n or paras[i + 1].sig != paras[i].sig) for i in range(n)]
 
 
+def dash_kind(text, legacy):
+    """'dua' = duâlar arası, 'part' = aynı duânın parçaları arası.
+    Eski kuralda (legacy) tire satırı her zaman 'part'tır; yeni kuralda uzunluğa bakılır."""
+    n = sum(text.count(c) for c in '-–—')
+    return 'part' if legacy or n < DASH_LONG_MIN else 'dua'
+
+
 def plain(runs): return WS.sub(' ', ''.join(r.text for r in runs)).strip(' ')
 
 
@@ -106,19 +117,21 @@ def make_runs(kind, runs, tone):
     """Word run'larını uygulama run'larına çevirir.
     kind: 'okunus' | 'meal' | 'arabic';  tone=True: iki tonlu metin (yeşil 'g', otomatik 'p').
     Parça anahtarı = (bayrak, renk, italik). Boşluk/noktalama öncekinin tonunu ve italiğini izler."""
-    items, prev, last_tone = [], None, ('p' if tone and kind != 'arabic' else None, None)
+    items, prev, last_tone = [], None, ('p' if tone and kind not in ('arabic', 'info') else None, None)
     for r in runs:
         t = r.text
         if not t: continue
         col = r.color
         if col in EMPH: key = ('c', col, r.italic)
+        elif tone and kind == 'arabic' and col not in GREENS and col not in ('000000', '0D0D0D', '-'):
+            key = ('c', col, r.italic)             # Arapça içindeki süs işareti (ör. ❁) rengiyle aynen
         elif not re.search(r'\w', t) and prev is not None:
             key = (last_tone[0], None, prev[2])
         else:
             if tone:
                 if col in GREENS: flag = 'g'
                 elif kind == 'meal' and col in MEAL_ASIDE: flag = 'a'
-                elif kind == 'arabic': flag = None
+                elif kind in ('arabic', 'info'): flag = None
                 else: flag = 'p'
             else:
                 flag = 'a' if (kind == 'meal' and col in MEAL_ASIDE) else None
@@ -211,6 +224,7 @@ def slug(t):
 def parse_main(path):
     paras = read_paragraphs(path)
     ends = group_ends(paras)
+    legacy = any(p.sig for p in paras)            # alt kenarlık varsa eski ayırıcı kuralı
     tail = next((i for i, p in enumerate(paras) if '❁' in ''.join(r.text for r in p.runs)), len(paras))
     sections = [{'id': 'namazdan-sonra-dua', 'title': 'Namazdan Sonra Duâ', 'cards': [], 'placeholder': True},
                 {'id': 'gece-uyanma', 'title': 'Gece Uyanınca Zikir', 'cards': []}]
@@ -227,9 +241,11 @@ def parse_main(path):
         if not text:
             if ends[idx]: st['card'] = None
             continue
-        if re.fullmatch(r'-{5,}', text):           # kesik çizgi
-            c = st['card']
-            if c and c['blocks'] and c['blocks'][-1]['t'] != 'divider': c['blocks'].append({'t': 'divider'})
+        if DASHES.fullmatch(text):                 # kesik çizgi
+            if dash_kind(text, legacy) == 'dua': st['card'] = None
+            else:
+                c = st['card']
+                if c and c['blocks'] and c['blocks'][-1]['t'] != 'divider': c['blocks'].append({'t': 'divider'})
             continue
         if re.fullmatch(r'_{5,}', text):           # düz çizgi (alt çizgi karakterleri)
             st['card'] = None; continue
@@ -259,12 +275,13 @@ def parse_main(path):
 
 
 # ----------------------------------------------------------------------------- güncel duâlar dosyası
-def parse_overlay(path):
+def parse_overlay(path, default_section=FIRST_OVERLAY_SECTION):
     """{bölüm_id: [başlık, [kartlar]]}. Otomatik (siyah/beyaz) renkli metin de tanınır:
     Okunuş = Arapçadan hemen sonra gelen veya turuncu/kırmızı harf içeren paragraf; sonrakiler meal;
     meal'den sonra boş satırdan gelenler açıklama."""
     paras = read_paragraphs(path)
     ends = group_ends(paras)
+    legacy = any(p.sig for p in paras)
     result, st = {}, {'sec': None, 'card': None, 'phase': 'pre', 'blank': False}
 
     def start(sid, title):
@@ -278,12 +295,17 @@ def parse_overlay(path):
             st['card'] = {'blocks': []}; result[st['sec']][1].append(st['card'])
         return st['card']
 
-    start(FIRST_OVERLAY_SECTION, None)
+    start(default_section, None)
     for idx, p in enumerate(paras):
         runs, text = p.runs, plain(p.runs)
         if not text:
             if st['phase'] == 'meal': st['blank'] = True
             if ends[idx]: close()
+            continue
+        if DASHES.fullmatch(text):
+            if dash_kind(text, legacy) == 'dua': close()
+            elif st['card'] and st['card']['blocks'] and st['card']['blocks'][-1]['t'] != 'divider':
+                st['card']['blocks'].append({'t': 'divider'})
             continue
         nospace = re.sub(r'\s+', '', text)
         if nospace in OVERLAY_HEADINGS:
@@ -302,8 +324,11 @@ def parse_overlay(path):
             c['blocks'].append({'t': 'okunus', 'runs': make_runs('okunus', runs, tone=True)}); st['phase'] = 'okunus'
         elif st['phase'] in ('okunus', 'meal') and not st['blank']:
             c['blocks'].append({'t': 'meal', 'runs': make_runs('meal', runs, tone=True)}); st['phase'] = 'meal'
-        else:
-            c['blocks'].append({'t': 'info', 'runs': note_runs(text, italic_share(runs) >= 0.5)})
+        else:                                      # meal'den sonra boş satırla gelen: açıklama / kaynak
+            blocks = note_blocks(text, runs, allow_title=False)
+            if len(blocks) == 1 and blocks[0]['runs'][0]['x'] == text:
+                blocks[0]['runs'] = make_runs('info', runs, tone=True)    # parça başına italik ve ton
+            c['blocks'].extend(blocks)
         if ends[idx]: close()
     for _, cards in result.values():
         for c in cards: finish_card(c, '\n')      # ayrı paragraf = yeni satır
@@ -324,9 +349,23 @@ def apply_overlay(sections):
                   if not (c['blocks'] and c['blocks'][0]['t'] == 'okunus' and c['blocks'][0]['runs'][0]['x'].startswith('Eʿ'))]
 
 
+def apply_extras(sections):
+    """tool/source/ekler/<bölüm-id>__<sıra>.docx dosyalarındaki duâlar, ilgili bölümün sonuna eklenir
+    (ör. namazdan-sonra-dua__01.docx). Dosyada bölüm başlığı gerekmez; ayırıcılar yeni kurala göredir."""
+    import glob
+    by = {s['id']: s for s in sections}
+    for path in sorted(glob.glob('tool/source/ekler/*.docx')):
+        sid = os.path.basename(path).split('__')[0]
+        if sid not in by: raise SystemExit(f'{path}: "{sid}" adlı bölüm yok. Bölümler: {", ".join(by)}')
+        title, cards = parse_overlay(path, sid)[sid]
+        by[sid]['cards'].extend(cards)
+        by[sid].pop('placeholder', None)
+
+
 def main():
     sections = parse_main(SRC)
     apply_overlay(sections)
+    apply_extras(sections)
     sections = [s for s in sections if s['cards'] or s.get('placeholder')]
     data = {'version': 3, 'source': os.path.basename(SRC), 'sections': sections}
     with open(OUT, 'w', encoding='utf8') as f:
