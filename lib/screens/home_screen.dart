@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../brand_logo.dart';
 import '../models.dart';
 import '../settings.dart';
 import '../theme.dart';
@@ -69,7 +70,7 @@ class _Header extends StatelessWidget {
             shape: BoxShape.circle,
             border: Border.all(color: p.gold, width: 1.4),
           ),
-          child: ClipOval(child: Image.asset('assets/images/logo.png', fit: BoxFit.cover)),
+          child: ClipOval(child: Image.memory(brandLogoBytes, fit: BoxFit.cover, gaplessPlayback: true)),
         ),
         const SizedBox(width: 12),
         Expanded(
