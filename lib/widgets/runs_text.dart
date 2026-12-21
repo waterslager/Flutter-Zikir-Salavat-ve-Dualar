@@ -29,7 +29,7 @@ class RunsText extends StatelessWidget {
       // İtalik, Word'deki parçadan gelir; taban stil italik dayatmaz.
       final fs = r.italic ? FontStyle.italic : FontStyle.normal;
       if (r.color != null) {
-        return TextStyle(color: p.emphasis(r.color!), fontWeight: FontWeight.w800, fontStyle: fs);
+        return TextStyle(color: p.emphasis(r.color!), fontStyle: fs);   // kalın YOK; yalnızca renk
       }
       if (r.aside) return TextStyle(color: p.aside, fontStyle: fs);
       if (r.plain) return TextStyle(color: p.ink, fontStyle: fs);

@@ -8,6 +8,8 @@ void showReaderSettings(BuildContext context) {
   final settings = ReaderScope.read(context);
   showModalBottomSheet<void>(
     context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
     backgroundColor: Colors.transparent,
     builder: (_) => ListenableBuilder(
       listenable: settings,
@@ -31,7 +33,7 @@ class _SettingsBody extends StatelessWidget {
       color: p.card,
       borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
       child: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,

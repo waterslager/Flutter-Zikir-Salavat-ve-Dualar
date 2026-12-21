@@ -116,7 +116,7 @@ class DuaCardView extends StatelessWidget {
             RunsText(
               runs: b.runs,
               style: ZikirFonts.sans(12 * k,
-                  color: p.okunus, weight: FontWeight.w500, height: 1.25),
+                  color: p.okunus, weight: FontWeight.w400, height: 1.25),
             ),
           );
         case BlockType.meal:
@@ -125,7 +125,7 @@ class DuaCardView extends StatelessWidget {
               b.type,
               RunsText(
                 runs: b.runs,
-                style: ZikirFonts.sans(12 * k, color: p.meal, weight: FontWeight.w500, height: 1.25),
+                style: ZikirFonts.sans(12 * k, color: p.meal, weight: FontWeight.w400, height: 1.25),
               ),
             );
           }

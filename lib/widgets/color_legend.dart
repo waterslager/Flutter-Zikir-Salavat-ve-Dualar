@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../theme.dart';
 
-/// Harf rehberi: okunuştaki iki AYRI vurgu rengini tanıtır (kalın: FF0000, ince: C00000).
+/// Renk rehberi: iki vurgu rengini ve hangi Arapça harfe karşılık geldiğini gösterir.
+/// Kalın harfler = koyu kırmızı (Word FF0000), ince harfler = açık kırmızı/turuncu (Word C00000).
 class ColorLegend extends StatelessWidget {
   const ColorLegend({super.key});
 
@@ -10,39 +11,108 @@ class ColorLegend extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = ZikirPalette.of(context);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       decoration: BoxDecoration(
         color: p.card,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: p.border),
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(child: _LegendItem(color: p.thick, sample: 'k  ğ  t', label: 'Kalın harf')),
-          const SizedBox(width: 12),
-          Expanded(child: _LegendItem(color: p.thin, sample: 'h  z  s', label: 'İnce harf')),
+          _Group(
+            color: p.thick,
+            samples: 'k  t  h  z  s',
+            title: 'Kalın harfler',
+            subtitle: 'Koyu kırmızı renk',
+            rows: const [
+              _Item('K - k', 'Kaf', 'ق'),
+              _Item('T - t', 'Tı veya Ta', 'ط'),
+              _Item('H - h', 'Hı', 'خ'),
+              _Item('Z - z', 'Zâ', 'ظ', peltek: true),
+              _Item('S - s', 'Sad', 'ص'),
+            ],
+          ),
+          const SizedBox(height: 14),
+          _Group(
+            color: p.thin,
+            samples: 'h  z  s',
+            title: 'İnce harfler',
+            subtitle: 'Açık kırmızı (turuncu) renk',
+            rows: const [
+              _Item('H - h', 'Ha', 'ح'),
+              _Item('Z - z', 'Zel', 'ذ', peltek: true),
+              _Item('S - s', 'Se', 'ث', peltek: true),
+            ],
+          ),
         ],
       ),
     );
   }
 }
 
-class _LegendItem extends StatelessWidget {
-  const _LegendItem({required this.color, required this.sample, required this.label});
+class _Item {
+  const _Item(this.letters, this.name, this.arabic, {this.peltek = false});
+
+  final String letters;
+  final String name;
+  final String arabic;
+  final bool peltek;
+}
+
+class _Group extends StatelessWidget {
+  const _Group({
+    required this.color,
+    required this.samples,
+    required this.title,
+    required this.subtitle,
+    required this.rows,
+  });
 
   final Color color;
-  final String sample;
-  final String label;
+  final String samples;
+  final String title;
+  final String subtitle;
+  final List<_Item> rows;
 
   @override
   Widget build(BuildContext context) {
     final p = ZikirPalette.of(context);
-    return Row(
+    final muted = ZikirFonts.sans(13, color: p.info, height: 1.3);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(sample,
-            style: ZikirFonts.sans(18, color: color, weight: FontWeight.w800, height: 1.2)),
-        const SizedBox(width: 10),
-        Flexible(child: Text(label, style: ZikirFonts.sans(13, color: p.info))),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Text(samples, style: ZikirFonts.sans(19, color: color, weight: FontWeight.w500, height: 1.2)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: ZikirFonts.sans(14, color: p.title, weight: FontWeight.w600, height: 1.2)),
+                  Text(subtitle, style: muted),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        for (final r in rows)
+          Padding(
+            padding: const EdgeInsets.only(top: 3),
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: r.letters, style: ZikirFonts.sans(14, color: color, height: 1.3)),
+                  TextSpan(text: ' / ${r.name} (', style: muted),
+                  TextSpan(text: r.arabic, style: ZikirFonts.arabic(16, color: p.ink).copyWith(height: 1.3)),
+                  TextSpan(text: ')${r.peltek ? ' Peltek' : ''}', style: muted),
+                ],
+              ),
+            ),
+          ),
       ],
     );
   }
