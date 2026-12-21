@@ -31,6 +31,13 @@ Referans Word dosyasında **düz çizgi** (paragraf alt kenarlığı) bir duây�
 Aynı kart içindeki ardışık Arapça paragraflar tek metin olur. "Namazdan Sonra Duâ" bölümü içeriği
 sonradan eklenmek üzere boş yer tutucudur (`tool/convert_docx.py` içinde).
 
+## Ek duâ dosyaları (bir rozete duâ eklemek)
+`tool/source/ekler/<bölüm-id>__<sıra>.docx` dosyalarındaki duâlar ilgili bölümün SONUNA eklenir
+(ör. `namazdan-sonra-dua__01.docx`). Dosyada başlık gerekmez; duâlar arası uzun kesik çizgi (30+ tire),
+aynı duânın parçaları arası kısa kesik çizgi (5-29 tire) kullanılır. Bölüm kimlikleri: namazdan-sonra-dua,
+gece-uyanma, hamd-salavat, ismi-azam, tovbe-istigfar, genel, istek-ve-dilek-dualari,
+sikinti-bela-musibet-dert-keder-uzuntu-icin, rizik-borc, sifa, zikir, sabah-aksam-okunacak-dualar.
+
 ## Doğrulama (Word = uygulama)
 `python3 tool/verify.py` Word dosyalarını kendi okuyucusuyla yeniden okur ve her paragrafın her harfini (kod noktası),
 italiğini, turuncu/kırmızı harf rengini ve yeşil/otomatik tonunu `duas.json` ile karşılaştırır. GitHub derlemesi de
