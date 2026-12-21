@@ -22,7 +22,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/duas.json
-    - assets/images/logo.png
 
   # Kendi Arapça (mushaf) fontunu eklemek için:
   # 1) .ttf dosyasını assets/fonts/ altına koy
