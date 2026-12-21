@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import 'theme.dart';
 
 /// Okuma tercihleri (bellekte tutulur; kalıcılık için ileride shared_preferences eklenebilir).
+/// Bölümler açıldığında kullanılan varsayılan yazı boyutu (ayarlardaki %85).
+const double kDefaultScale = 0.85;
+
 class ReaderSettings extends ChangeNotifier {
-  double _scale = 1.0;
+  double _scale = kDefaultScale;
   bool _showMeal = true;
   bool _showInfo = true;
   bool _dark = false;
@@ -35,7 +38,7 @@ class ReaderSettings extends ChangeNotifier {
   }
 
   void reset() {
-    _scale = 1.0;
+    _scale = kDefaultScale;
     _showMeal = true;
     _showInfo = true;
     _dark = false;
