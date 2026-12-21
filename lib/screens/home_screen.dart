@@ -1,109 +1,182 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../models.dart';
 import '../settings.dart';
 import '../theme.dart';
-import '../widgets/daily_dua.dart';
 import '../widgets/settings_sheet.dart';
-import '../widgets/star_ornament.dart';
 import 'section_screen.dart';
 
 const appTitle = 'Zikir Salavat ve Dualar';
 
-/// Ana sayfa: kaydırma YOK. Bölüm kutuları ekran yüksekliğine göre kendiliğinden boyutlanır;
-/// ilk bölüm (Namazdan Sonra Duâ) öne çıkan geniş kutudur, son kutu da tam genişliktedir.
+/// Ana sayfa: kaydırma YOK. Üstte logo + ad, altında "bento" düzeninde bölüm kutuları.
+/// Kutular ad uzunluğuna göre farklı genişlik/yükseklikte olur ve ekranı tam doldurur;
+/// ilk bölüm (Namazdan Sonra Duâ) öne çıkan büyük kutudur. Yan çevirmede 4 sütunlu eşit ızgara.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.library});
 
   final DuaLibrary library;
 
-  /// Kutu yerleşimi: dikeyde 1 + 2'li satırlar (+ tek kalan tam genişlik), yatayda 4 sütun.
-  static List<List<int>> _rows(int n, bool landscape) {
-    final rows = <List<int>>[];
-    if (landscape) {
-      for (var i = 0; i < n; i += 4) {
-        rows.add([for (var j = i; j < i + 4 && j < n; j++) j]);
-      }
-      return rows;
-    }
-    if (n > 0) rows.add([0]);
-    for (var i = 1; i < n; i += 2) {
-      rows.add([i, if (i + 1 < n) i + 1]);
-    }
-    return rows;
-  }
-
   @override
   Widget build(BuildContext context) {
     final settings = ReaderScope.of(context);
-    final pick = library.dailyPick(DateTime.now());
-    const gap = 8.0;
     return Scaffold(
-      appBar: AppBar(
-        title: const FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
-          child: Text(appTitle),
-        ),
-        actions: [
-          IconButton(
-            tooltip: settings.dark ? 'Gündüz teması' : 'Gece teması',
-            icon: Icon(settings.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded),
-            onPressed: () => settings.dark = !settings.dark,
-          ),
-          IconButton(
-            tooltip: 'Okuma ayarları',
-            icon: const Icon(Icons.text_fields_rounded),
-            onPressed: () => showReaderSettings(context),
-          ),
-        ],
-      ),
-      // Yan çevirmede çentik ve alt gezinme çubuğu alanına taşmamak için güvenli alan.
+      // SafeArea: çentik ve gezinme çubuğu alanına taşmaz.
       body: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-          child: LayoutBuilder(
-            builder: (context, box) {
-              final landscape = box.maxWidth > box.maxHeight;
-              final rows = _rows(library.sections.length, landscape);
-              final showDaily = pick != null && !landscape && box.maxHeight > 600;
-              return Column(
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final landscape = box.maxWidth > box.maxHeight;
+            return Padding(
+              padding: EdgeInsets.fromLTRB(14, landscape ? 4 : 8, 14, 14),
+              child: Column(
                 children: [
-                  if (showDaily) ...[
-                    DailyDuaCard(pick: pick),
-                    const SizedBox(height: gap + 2),
-                  ],
+                  _Header(settings: settings, compact: landscape),
+                  SizedBox(height: landscape ? 6 : 12),
                   Expanded(
-                    child: Column(
-                      children: [
-                        for (final (i, row) in rows.indexed) ...[
-                          if (i > 0) const SizedBox(height: gap),
-                          Expanded(
-                            child: Row(
-                              children: [
-                                for (final (j, idx) in row.indexed) ...[
-                                  if (j > 0) const SizedBox(width: gap),
-                                  Expanded(
-                                    child: _SectionTile(
-                                      section: library.sections[idx],
-                                      hero: idx == 0,
-                                    ),
-                                  ),
-                                ],
-                              ],
-                            ),
-                          ),
-                        ],
-                      ],
+                    child: _Bento(
+                      sections: library.sections,
+                      landscape: landscape,
+                      width: box.maxWidth - 28,
                     ),
                   ),
                 ],
-              );
-            },
-          ),
+              ),
+            );
+          },
         ),
       ),
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  const _Header({required this.settings, required this.compact});
+
+  final ReaderSettings settings;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = ZikirPalette.of(context);
+    final logo = compact ? 30.0 : 42.0;
+    return Row(
+      children: [
+        Container(
+          width: logo,
+          height: logo,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: p.gold, width: 1.4),
+          ),
+          child: ClipOval(child: Image.asset('assets/images/logo.png', fit: BoxFit.cover)),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(appTitle,
+                style: ZikirFonts.sans(compact ? 16 : 18, weight: FontWeight.w600, color: p.title, height: 1.2)),
+          ),
+        ),
+        IconButton(
+          tooltip: settings.dark ? 'Gündüz teması' : 'Gece teması',
+          icon: Icon(settings.dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded),
+          onPressed: () => settings.dark = !settings.dark,
+        ),
+        IconButton(
+          tooltip: 'Okuma ayarları',
+          icon: const Icon(Icons.text_fields_rounded),
+          onPressed: () => showReaderSettings(context),
+        ),
+      ],
+    );
+  }
+}
+
+class _RowSpec {
+  const _RowSpec(this.items, this.flexes, this.height);
+
+  final List<int> items; // bölüm indeksleri
+  final List<double> flexes; // kutuların göreli genişliği
+  final double height; // satırın göreli yüksekliği
+}
+
+/// Bento yerleşimi: kısa adlar 3'lü, uzun adlar geniş kutuyla 2'li satırlarda toplanır.
+List<_RowSpec> _layout(List<DuaSection> sec, bool landscape, double width) {
+  final n = sec.length;
+  final rows = <_RowSpec>[];
+  if (n == 0) return rows;
+  if (landscape) {
+    for (var i = 0; i < n; i += 4) {
+      final idx = [for (var j = i; j < i + 4 && j < n; j++) j];
+      rows.add(_RowSpec(idx, [for (final _ in idx) 1.0], 1.0));
+    }
+    return rows;
+  }
+  int len(int k) => sec[k].title.length;
+  rows.add(const _RowSpec([0], [1.0], 1.7)); // öne çıkan ilk kutu
+  var i = 1;
+  while (i < n) {
+    final idx = <int>[];
+    if (len(i) <= 14) {
+      while (idx.length < 3 && i + idx.length < n && len(i + idx.length) <= 14) {
+        idx.add(i + idx.length);
+      }
+      if (idx.length == 1 && i + 1 < n) idx.add(i + 1);
+    } else {
+      idx.add(i);
+      if (i + 1 < n) idx.add(i + 1);
+    }
+    i += idx.length;
+    final weights = [for (final k in idx) len(k).clamp(14, 40).toDouble()];
+    final total = weights.fold(0.0, (a, b) => a + b);
+    var lines = 1;
+    for (var m = 0; m < idx.length; m++) {
+      final inner = width * weights[m] / total - 32;
+      final perLine = (inner / 6.6).clamp(4.0, 100.0);
+      lines = math.max(lines, (len(idx[m]) / perLine).ceil());
+    }
+    rows.add(_RowSpec(idx, weights, (0.55 + 0.42 * lines).clamp(1.0, 2.2).toDouble()));
+  }
+  return rows;
+}
+
+class _Bento extends StatelessWidget {
+  const _Bento({required this.sections, required this.landscape, required this.width});
+
+  final List<DuaSection> sections;
+  final bool landscape;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = _layout(sections, landscape, width);
+    const gap = 10.0;
+    return Column(
+      children: [
+        for (final (i, r) in rows.indexed) ...[
+          if (i > 0) const SizedBox(height: gap),
+          Expanded(
+            flex: (r.height * 100).round(),
+            child: Row(
+              children: [
+                for (final (j, idx) in r.items.indexed) ...[
+                  if (j > 0) const SizedBox(width: gap),
+                  Expanded(
+                    flex: (r.flexes[j] * 100).round(),
+                    child: _SectionTile(
+                      section: sections[idx],
+                      hero: !landscape && idx == 0,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ],
     );
   }
 }
@@ -117,51 +190,47 @@ class _SectionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = ZikirPalette.of(context);
-    final fg = hero ? p.heroText : p.title;
-    final radius = BorderRadius.circular(18);
-    return Material(
-      color: hero ? Colors.transparent : p.tint(0xFF7DB356, strength: p.dark ? 0.22 : 0.17),
-      borderRadius: radius,
-      clipBehavior: Clip.antiAlias,
-      child: Ink(
-        decoration: hero
-            ? BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [p.heroA, p.heroB],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-              )
-            : null,
-        child: InkWell(
-          onTap: () => pushZikirPage(context, (_) => SectionScreen(section: section)),
-          child: Stack(
-            children: [
-              Positioned(
-                right: -16,
-                bottom: -16,
-                child: StarOrnament(
-                  size: 72,
-                  color: hero ? const Color(0x26FFFFFF) : p.gold.withAlpha(46),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+    final radius = BorderRadius.circular(hero ? 26 : 22);
+    final base = p.tint(0xFF7DB356, strength: p.dark ? 0.2 : 0.15);
+    final gradient = hero
+        ? LinearGradient(colors: [p.heroA, p.heroB], begin: Alignment.topLeft, end: Alignment.bottomRight)
+        : LinearGradient(
+            colors: [Color.alphaBlend(const Color(0x26FFFFFF), base), base],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          );
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        boxShadow: p.dark
+            ? null
+            : const [BoxShadow(color: Color(0x1A3B4A20), blurRadius: 14, offset: Offset(0, 5))],
+      ),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: Material(
+          color: Colors.transparent,
+          child: Ink(
+            decoration: BoxDecoration(gradient: gradient),
+            child: InkWell(
+              onTap: () => pushZikirPage(context, (_) => SectionScreen(section: section)),
+              child: Padding(
+                padding: EdgeInsets.all(hero ? 20 : 14),
                 child: LayoutBuilder(
                   builder: (context, c) => Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: Alignment.bottomLeft,
                     // Uzun adlar alt satıra kayar; yine sığmazsa kutuya sığacak kadar küçülür.
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
+                      alignment: Alignment.bottomLeft,
                       child: SizedBox(
                         width: c.maxWidth,
                         child: Text(
                           section.title,
                           style: ZikirFonts.sans(
-                            hero ? 16 : 13.5,
-                            weight: hero ? FontWeight.w600 : FontWeight.w400,
-                            color: fg,
+                            hero ? 20 : 13.5,
+                            weight: hero ? FontWeight.w500 : FontWeight.w400,
+                            color: hero ? p.heroText : p.title,
                             height: 1.2,
                           ),
                         ),
@@ -170,7 +239,7 @@ class _SectionTile extends StatelessWidget {
                   ),
                 ),
               ),
-            ],
+            ),
           ),
         ),
       ),
