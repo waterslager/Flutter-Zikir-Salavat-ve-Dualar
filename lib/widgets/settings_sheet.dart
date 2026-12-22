@@ -72,6 +72,29 @@ class _SettingsBody extends StatelessWidget {
                   const Icon(Icons.text_increase_rounded, size: 24),
                 ],
               ),
+              const SizedBox(height: 4),
+              Text('Yazı biçimi (italik)', style: ZikirFonts.sans(13, color: p.info, height: 1.3)),
+              const SizedBox(height: 6),
+              SizedBox(
+                width: double.infinity,
+                child: SegmentedButton<ItalicMode>(
+                  showSelectedIcon: false,
+                  segments: const [
+                    ButtonSegment(value: ItalicMode.word, label: Text("Word'deki gibi")),
+                    ButtonSegment(value: ItalicMode.upright, label: Text('Düz')),
+                    ButtonSegment(value: ItalicMode.italic, label: Text('İtalik')),
+                  ],
+                  selected: {settings.italics},
+                  onSelectionChanged: (v) => settings.italics = v.first,
+                ),
+              ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Renkli harfleri kalın göster'),
+                subtitle: const Text('Yalnızca turuncu ve kırmızı harfler'),
+                value: settings.boldEmphasis,
+                onChanged: (v) => settings.boldEmphasis = v,
+              ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text('Mealleri göster'),

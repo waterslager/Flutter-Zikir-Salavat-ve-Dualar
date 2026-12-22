@@ -101,6 +101,7 @@ class DuaCardView extends StatelessWidget {
                   width: double.infinity,
                   child: RunsText(
                     runs: b.runs,
+                    arabic: true,
                     locale: const Locale('ar'),
                     textAlign: TextAlign.right,
                     style: arStyle,

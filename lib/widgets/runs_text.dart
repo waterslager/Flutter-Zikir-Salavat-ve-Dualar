@@ -1,19 +1,24 @@
 import 'package:flutter/material.dart';
 
 import '../models.dart';
+import '../settings.dart';
 import '../theme.dart';
 
 /// Renkli metin. Vurgulu harflerin rengi Word'deki özgün koddan gelir; tema yalnızca
 /// [ZikirPalette.emphasis] ile (koyu modda açarak) uyarlar. İki renk hiçbir zaman birleşmez.
+/// İtalik bilgisi Word'den gelir (okuyucu ayarıyla hepsi düz/italik yapılabilir); Arapçada italik yoktur.
+/// Kalın: yalnızca turuncu/kırmızı harfler, ayarlardan açıksa.
 class RunsText extends StatelessWidget {
-  const RunsText(
-      {super.key,
-      required this.runs,
-      required this.style,
-      this.textAlign,
-      this.maxLines,
-      this.locale,
-      this.strutStyle});
+  const RunsText({
+    super.key,
+    required this.runs,
+    required this.style,
+    this.textAlign,
+    this.maxLines,
+    this.locale,
+    this.strutStyle,
+    this.arabic = false,
+  });
 
   final List<RunSpan> runs;
   final TextStyle style;
@@ -21,21 +26,41 @@ class RunsText extends StatelessWidget {
   final int? maxLines;
   final Locale? locale;
   final StrutStyle? strutStyle;
+  final bool arabic;
 
   @override
   Widget build(BuildContext context) {
     final p = ZikirPalette.of(context);
+    final settings = ReaderScope.of(context);
+
+    bool italicOf(RunSpan r) {
+      if (arabic) return false;
+      switch (settings.italics) {
+        case ItalicMode.word:
+          return r.italic;
+        case ItalicMode.upright:
+          return false;
+        case ItalicMode.italic:
+          return true;
+      }
+    }
+
     TextStyle styleFor(RunSpan r) {
-      // İtalik, Word'deki parçadan gelir; taban stil italik dayatmaz.
-      final fs = r.italic ? FontStyle.italic : FontStyle.normal;
+      final fs = italicOf(r) ? FontStyle.italic : FontStyle.normal;
       if (r.color != null) {
-        return TextStyle(color: p.emphasis(r.color!), fontStyle: fs);   // kalın YOK; yalnızca renk
+        final bold = settings.boldEmphasis && !arabic;
+        return TextStyle(
+          color: p.emphasis(r.color!),
+          fontStyle: fs,
+          fontWeight: bold ? FontWeight.w700 : null,
+        );
       }
       if (r.aside) return TextStyle(color: p.aside, fontStyle: fs);
       if (r.plain) return TextStyle(color: p.ink, fontStyle: fs);
       if (r.green) return TextStyle(color: p.okunus, fontStyle: fs);
       return TextStyle(fontStyle: fs);
     }
+
     return Text.rich(
       TextSpan(
         style: style,
@@ -43,9 +68,9 @@ class RunsText extends StatelessWidget {
       ),
       textAlign: textAlign,
       maxLines: maxLines,
+      overflow: maxLines == null ? TextOverflow.clip : TextOverflow.ellipsis,
       locale: locale,
       strutStyle: strutStyle,
-      overflow: maxLines == null ? TextOverflow.clip : TextOverflow.ellipsis,
     );
   }
 }
