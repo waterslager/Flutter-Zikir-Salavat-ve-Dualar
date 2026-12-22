@@ -30,6 +30,12 @@ class _ZikirDuaEntryState extends State<ZikirDuaEntry> {
   late final Future<DuaLibrary> _future = DuaLibrary.load(widget.assetPath);
 
   @override
+  void initState() {
+    super.initState();
+    _settings.load();
+  }
+
+  @override
   void dispose() {
     _settings.dispose();
     super.dispose();

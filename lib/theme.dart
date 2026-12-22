@@ -132,8 +132,8 @@ class ZikirFonts {
     return GoogleFonts.scheherazadeNew(fontSize: size, height: 2.1, color: color, letterSpacing: 0);
   }
 
-  /// Latin metin fontu. Verdana lisanslı ve Android'de yüklü olmadığı için uygulamaya
-  /// gömülemez; en yakın ücretsiz karşılığı Open Sans kullanılır (aynı geniş, açık harf yapısı).
+  /// Latin metin fontu: Inter (Claude uygulamasındaki yazı görünümüne yakın, ücretsiz, Türkçe karakterleri tam).
+  /// Verdana lisanslıdır, uygulamaya gömülemez.
   /// Lisansınız varsa Verdana .ttf dosyasını ekleyip adını buraya yazabilirsiniz.
   static const String? customLatinFamily = null;
 
@@ -142,7 +142,7 @@ class ZikirFonts {
       FontWeight weight = FontWeight.w400,
       FontStyle style = FontStyle.normal,
       double height = 1.5,
-      double wordSpacing = -1.0}) {
+      double wordSpacing = 0.0}) {
     if (customLatinFamily != null) {
       return TextStyle(
           fontFamily: customLatinFamily,
@@ -153,7 +153,7 @@ class ZikirFonts {
           height: height,
           wordSpacing: wordSpacing);
     }
-    return GoogleFonts.openSans(
+    return GoogleFonts.inter(
         fontSize: size,
         color: color,
         fontWeight: weight,
@@ -184,7 +184,7 @@ class ZikirTheme {
         titleTextStyle: ZikirFonts.sans(15, weight: FontWeight.w500, color: p.title),
       ),
       textTheme:
-          GoogleFonts.openSansTextTheme(dark ? ThemeData.dark().textTheme : ThemeData.light().textTheme),
+          GoogleFonts.interTextTheme(dark ? ThemeData.dark().textTheme : ThemeData.light().textTheme),
       dividerColor: p.border,
     );
   }

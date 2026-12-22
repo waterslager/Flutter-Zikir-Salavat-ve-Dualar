@@ -1,40 +1,45 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'theme.dart';
 
-/// Okuma tercihleri (bellekte tutulur; kalıcılık için ileride shared_preferences eklenebilir).
 /// Bölümler açıldığında kullanılan varsayılan yazı boyutu (ayarlardaki %85).
 const double kDefaultScale = 0.85;
 
+/// Yazı biçimi: italik bilgisi Word'den gelir; okuyucu isterse hepsini düz ya da italik yapabilir.
+enum ItalicMode { word, upright, italic }
+
+/// Okuma tercihleri. Cihazda kalıcı saklanır (shared_preferences); uygulama yeniden açılınca korunur.
 class ReaderSettings extends ChangeNotifier {
+  final SharedPreferencesAsync _prefs = SharedPreferencesAsync();
+
   double _scale = kDefaultScale;
   bool _showMeal = true;
   bool _showInfo = true;
   bool _dark = false;
-
-  bool get dark => _dark;
-  set dark(bool v) {
-    _dark = v;
-    notifyListeners();
-  }
+  ItalicMode _italics = ItalicMode.word;
+  bool _boldEmphasis = true;
 
   double get scale => _scale;
   bool get showMeal => _showMeal;
   bool get showInfo => _showInfo;
+  bool get dark => _dark;
+  ItalicMode get italics => _italics;
 
-  set scale(double v) {
-    _scale = v;
-    notifyListeners();
-  }
+  /// Turuncu ve kırmızı (vurgulu) harfleri kalın göster. Yalnızca bu harfler kalın olur.
+  bool get boldEmphasis => _boldEmphasis;
 
-  set showMeal(bool v) {
-    _showMeal = v;
-    notifyListeners();
-  }
+  set scale(double v) => _set(() => _scale = v);
+  set showMeal(bool v) => _set(() => _showMeal = v);
+  set showInfo(bool v) => _set(() => _showInfo = v);
+  set dark(bool v) => _set(() => _dark = v);
+  set italics(ItalicMode v) => _set(() => _italics = v);
+  set boldEmphasis(bool v) => _set(() => _boldEmphasis = v);
 
-  set showInfo(bool v) {
-    _showInfo = v;
+  void _set(VoidCallback change) {
+    change();
     notifyListeners();
+    _save();
   }
 
   void reset() {
@@ -42,7 +47,35 @@ class ReaderSettings extends ChangeNotifier {
     _showMeal = true;
     _showInfo = true;
     _dark = false;
+    _italics = ItalicMode.word;
+    _boldEmphasis = true;
     notifyListeners();
+    _save();
+  }
+
+  /// Kayıtlı tercihleri yükler; depolama kullanılamazsa varsayılanlarla devam eder.
+  Future<void> load() async {
+    try {
+      _scale = await _prefs.getDouble('scale') ?? kDefaultScale;
+      _showMeal = await _prefs.getBool('showMeal') ?? true;
+      _showInfo = await _prefs.getBool('showInfo') ?? true;
+      _dark = await _prefs.getBool('dark') ?? false;
+      _boldEmphasis = await _prefs.getBool('boldEmphasis') ?? true;
+      final i = await _prefs.getInt('italics');
+      if (i != null && i >= 0 && i < ItalicMode.values.length) _italics = ItalicMode.values[i];
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  Future<void> _save() async {
+    try {
+      await _prefs.setDouble('scale', _scale);
+      await _prefs.setBool('showMeal', _showMeal);
+      await _prefs.setBool('showInfo', _showInfo);
+      await _prefs.setBool('dark', _dark);
+      await _prefs.setBool('boldEmphasis', _boldEmphasis);
+      await _prefs.setInt('italics', _italics.index);
+    } catch (_) {}
   }
 }
 
