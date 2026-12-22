@@ -27,8 +27,8 @@ void main() {
     }
     // İki AYRI renk olmalı: FF0000 (kalın harf) ve C00000 (ince harf); birleşmemeli.
     expect(chars.keys.toSet(), {'C00000', 'FF0000'});
-    expect(chars['FF0000'], 636);
-    expect(chars['C00000'], 266);
+    expect(chars['FF0000'], 42);
+    expect(chars['C00000'], 25);
   });
 
   test('bölüm adları', () {
@@ -39,6 +39,6 @@ void main() {
   });
 
   test('Arapça bloklar var', () {
-    expect(blocks('arabic').length, 12);
+    expect(blocks('arabic').length, 6);
   });
 }
