@@ -117,6 +117,10 @@ def main():
     for path in sorted(glob.glob(EXTRAS)):
         ok, bad = check(path, data, True, lambda i, runs, t: False)
         print(f'{path.split("/")[-1]:<19}: {ok} paragraf birebir aynı, {bad} hata'); total_bad += bad
+    if not data.get('main_doc_shown', True):
+        print('ana belge          : gösterilmiyor (diğer rozetler boş) - atlandı')
+        print('SONUÇ:', 'TAMAM - Word ile uygulama verisi birebir aynı' if total_bad == 0 else f'{total_bad} HATA')
+        sys.exit(1 if total_bad else 0)
     # ana belge: güncel dosyayla değiştirilen kısım (Gece + Hamd Salâvat'ın ilk kartı) ve başlıklar hariç
     paras = read(MAIN); ends = group_ends(paras)
     first_head = next(i for i, (r, _) in enumerate(paras) if re.sub(r'\s+', '', ''.join(x[0] for x in r)) == 'NAMAZDANSONRADUÂ')

@@ -43,6 +43,9 @@ TITLES = ['Hamd Salâvat', 'İsmi Azam', 'Tövbe İstiğfar', 'Genel', 'İstek v
           'Sabah Akşam Okunacak Duâlar']
 HEAD_TEXT = {'NAMAZDANSONRADUÂ', 'SABAHAKŞAMOKUNACAKDUÂLAR'}
 OVERLAY_HEADINGS = {'NAMAZDANSONRADUÂ': ('namazdan-sonra-dua', 'Namazdan Sonra Duâ')}
+# Ana belgedeki (zikir_istigfar_dua.docx) duâlar şimdilik gösterilmez: güncel/ek dosyalarla gelmeyen rozetler BOŞ kalır
+# (içinde "yakında eklenecek" yazar). Ana belgedeki duâları yeniden göstermek için True yapın.
+SHOW_MAIN_DOC = False
 FIRST_OVERLAY_SECTION = 'gece-uyanma'              # ilk başlıktan önceki duâ; başlığı bölüm adı olur
 
 
@@ -337,22 +340,26 @@ def parse_overlay(path, default_section=FIRST_OVERLAY_SECTION):
 
 def apply_overlay(sections):
     """Güncel duâlar dosyasındaki bölümler ana dosyadakilerin yerine geçer."""
-    if not os.path.exists(OVERLAY): return
+    touched = set()
+    if not os.path.exists(OVERLAY): return touched
     by = {s['id']: s for s in sections}
     for sid, (title, cards) in parse_overlay(OVERLAY).items():
         if sid not in by or not cards: continue
+        touched.add(sid)
         by[sid]['cards'] = cards
         by[sid].pop('placeholder', None)
         if title and sid == FIRST_OVERLAY_SECTION: by[sid]['title'] = title
     h = by['hamd-salavat']       # aynı duânın eski kopyası artık "Namazdan Sonra Duâ" bölümünde
     h['cards'] = [c for c in h['cards']
                   if not (c['blocks'] and c['blocks'][0]['t'] == 'okunus' and c['blocks'][0]['runs'][0]['x'].startswith('Eʿ'))]
+    return touched
 
 
 def apply_extras(sections):
     """tool/source/ekler/<bölüm-id>__<sıra>.docx dosyalarındaki duâlar, ilgili bölümün sonuna eklenir
     (ör. namazdan-sonra-dua__01.docx). Dosyada bölüm başlığı gerekmez; ayırıcılar yeni kurala göredir."""
     import glob
+    touched = set()
     by = {s['id']: s for s in sections}
     for path in sorted(glob.glob('tool/source/ekler/*.docx')):
         sid = os.path.basename(path).split('__')[0]
@@ -360,17 +367,22 @@ def apply_extras(sections):
         title, cards = parse_overlay(path, sid)[sid]
         by[sid]['cards'].extend(cards)
         by[sid].pop('placeholder', None)
+        touched.add(sid)
+    return touched
 
 
 def main():
     sections = parse_main(SRC)
-    apply_overlay(sections)
-    apply_extras(sections)
+    touched = apply_overlay(sections) | apply_extras(sections)
+    if not SHOW_MAIN_DOC:
+        for sec in sections:
+            if sec['id'] not in touched:      # içi boşaltılan rozet: adı kalır, duâlar sonradan gelir
+                sec['cards'] = []; sec['placeholder'] = True
     sections = [s for s in sections if s['cards'] or s.get('placeholder')]
-    data = {'version': 3, 'source': os.path.basename(SRC), 'sections': sections}
+    data = {'version': 4, 'source': os.path.basename(SRC), 'main_doc_shown': SHOW_MAIN_DOC, 'sections': sections}
     with open(OUT, 'w', encoding='utf8') as f:
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
-    for s in sections: print(f"{s['id']:<46}{len(s['cards']):>4} kart")
+    for s in sections: print(f"{s['id']:<46}{len(s['cards']):>4} kart" + ('  (boş)' if not s['cards'] else ''))
 
 
 if __name__ == '__main__': main()
