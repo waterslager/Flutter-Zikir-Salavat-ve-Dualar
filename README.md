@@ -31,6 +31,11 @@ Referans Word dosyasında **düz çizgi** (paragraf alt kenarlığı) bir duây�
 Aynı kart içindeki ardışık Arapça paragraflar tek metin olur. "Namazdan Sonra Duâ" bölümü içeriği
 sonradan eklenmek üzere boş yer tutucudur (`tool/convert_docx.py` içinde).
 
+## Boş rozetler
+`tool/convert_docx.py` içindeki `SHOW_MAIN_DOC = False` iken yalnızca güncel dosya (`guncel_dualar.docx`) ve ek
+dosyalarla (`ekler/`) gelen rozetler dolu görünür; diğerleri boştur ("yakında eklenecek"). Ana belgedeki duâlar
+silinmedi; `True` yapılırsa yeniden görünür. Boş bir rozeti doldurmak için ek dosya verin.
+
 ## Ek duâ dosyaları (bir rozete duâ eklemek)
 `tool/source/ekler/<bölüm-id>__<sıra>.docx` dosyalarındaki duâlar ilgili bölümün SONUNA eklenir
 (ör. `namazdan-sonra-dua__01.docx`). Dosyada başlık gerekmez; duâlar arası uzun kesik çizgi (30+ tire),
