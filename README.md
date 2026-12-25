@@ -31,6 +31,11 @@ Referans Word dosyasında **düz çizgi** (paragraf alt kenarlığı) bir duây�
 Aynı kart içindeki ardışık Arapça paragraflar tek metin olur. "Namazdan Sonra Duâ" bölümü içeriği
 sonradan eklenmek üzere boş yer tutucudur (`tool/convert_docx.py` içinde).
 
+## Yazım düzeltmeleri
+Word'de hata olsa bile Arapça (Kur'an yazımı: şedde+fetha, hançer elif, eksik boşluk...) ve Türkçe yazım doğruları
+`tool/corrections.py` kurallarıyla uygulanır; uygulanan her düzeltme `tool/duzeltmeler_raporu.txt` dosyasına yazılır.
+`tool/verify.py` "Word + düzeltmeler = uygulama" olarak doğrular. Kural eklemek için `corrections.py` listelerine satır ekleyin.
+
 ## Boş rozetler
 `tool/convert_docx.py` içindeki `SHOW_MAIN_DOC = False` iken yalnızca güncel dosya (`guncel_dualar.docx`) ve ek
 dosyalarla (`ekler/`) gelen rozetler dolu görünür; diğerleri boştur ("yakında eklenecek"). Ana belgedeki duâlar
