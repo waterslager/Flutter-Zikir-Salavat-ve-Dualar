@@ -6,7 +6,7 @@ import '../theme.dart';
 
 /// Renkli metin. Vurgulu harflerin rengi Word'deki özgün koddan gelir; tema yalnızca
 /// [ZikirPalette.emphasis] ile (koyu modda açarak) uyarlar. İki renk hiçbir zaman birleşmez.
-/// İtalik bilgisi Word'den gelir (okuyucu ayarıyla hepsi düz/italik yapılabilir); Arapçada italik yoktur.
+/// Türkçe metinler okuyucu ayarına göre düz ya da italiktir (Word'deki italik başlıkta korunur); Arapçada italik yoktur.
 /// Kalın: yalnızca turuncu/kırmızı harfler, ayarlardan açıksa.
 class RunsText extends StatelessWidget {
   const RunsText({
@@ -18,6 +18,7 @@ class RunsText extends StatelessWidget {
     this.locale,
     this.strutStyle,
     this.arabic = false,
+    this.wordItalics = false,
   });
 
   final List<RunSpan> runs;
@@ -28,6 +29,9 @@ class RunsText extends StatelessWidget {
   final StrutStyle? strutStyle;
   final bool arabic;
 
+  /// true: italik ayarı yerine Word'deki italik bilgisi kullanılır (başlıklar için).
+  final bool wordItalics;
+
   @override
   Widget build(BuildContext context) {
     final p = ZikirPalette.of(context);
@@ -35,14 +39,8 @@ class RunsText extends StatelessWidget {
 
     bool italicOf(RunSpan r) {
       if (arabic) return false;
-      switch (settings.italics) {
-        case ItalicMode.word:
-          return r.italic;
-        case ItalicMode.upright:
-          return false;
-        case ItalicMode.italic:
-          return true;
-      }
+      if (wordItalics) return r.italic; // başlık: Word'deki biçim
+      return settings.italic;
     }
 
     TextStyle styleFor(RunSpan r) {

@@ -73,20 +73,53 @@ class _SettingsBody extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 4),
-              Text('Yazı biçimi (italik)', style: ZikirFonts.sans(13, color: p.info, height: 1.3)),
+              Text('Türkçe yazı biçimi', style: ZikirFonts.sans(13, color: p.info, height: 1.3)),
               const SizedBox(height: 6),
               SizedBox(
                 width: double.infinity,
-                child: SegmentedButton<ItalicMode>(
+                child: SegmentedButton<bool>(
                   showSelectedIcon: false,
                   segments: const [
-                    ButtonSegment(value: ItalicMode.word, label: Text("Word'deki gibi")),
-                    ButtonSegment(value: ItalicMode.upright, label: Text('Düz')),
-                    ButtonSegment(value: ItalicMode.italic, label: Text('İtalik')),
+                    ButtonSegment(value: false, label: Text('Düz')),
+                    ButtonSegment(value: true, label: Text('İtalik')),
                   ],
-                  selected: {settings.italics},
-                  onSelectionChanged: (v) => settings.italics = v.first,
+                  selected: {settings.italic},
+                  onSelectionChanged: (v) => settings.italic = v.first,
                 ),
+              ),
+              const SizedBox(height: 14),
+              Text('Türkçe yazı tipi', style: ZikirFonts.sans(13, color: p.info, height: 1.3)),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                runSpacing: 0,
+                children: [
+                  for (final f in LatinFont.values)
+                    ChoiceChip(
+                      label: Text(f.label),
+                      selected: settings.latinFont == f,
+                      onSelected: (_) => settings.latinFont = f,
+                    ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Roboto: Android standardı · Open Sans: Segoe UI benzeri · Gelasio: Georgia benzeri · Tinos: Times New Roman benzeri',
+                style: ZikirFonts.sans(11, color: p.info, height: 1.3),
+              ),
+              const SizedBox(height: 14),
+              Text('Arapça yazı tipi', style: ZikirFonts.sans(13, color: p.info, height: 1.3)),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final f in ArabicFont.values)
+                    ChoiceChip(
+                      label: Text(f.label),
+                      selected: settings.arabicFont == f,
+                      onSelected: (_) => settings.arabicFont = f,
+                    ),
+                ],
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,

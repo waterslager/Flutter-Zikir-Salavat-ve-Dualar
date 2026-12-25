@@ -58,6 +58,7 @@ class DuaCardView extends StatelessWidget {
                 Expanded(
                   child: RunsText(
                     runs: b.runs,
+                    wordItalics: true,
                     style: ZikirFonts.sans(12 * k, weight: FontWeight.w400, color: p.thick, height: 1.25),
                   ),
                 ),
