@@ -6,9 +6,6 @@ import 'theme.dart';
 /// Bölümler açıldığında kullanılan varsayılan yazı boyutu (ayarlardaki %85).
 const double kDefaultScale = 0.85;
 
-/// Yazı biçimi: italik bilgisi Word'den gelir; okuyucu isterse hepsini düz ya da italik yapabilir.
-enum ItalicMode { word, upright, italic }
-
 /// Okuma tercihleri. Cihazda kalıcı saklanır (shared_preferences); uygulama yeniden açılınca korunur.
 class ReaderSettings extends ChangeNotifier {
   final SharedPreferencesAsync _prefs = SharedPreferencesAsync();
@@ -17,24 +14,32 @@ class ReaderSettings extends ChangeNotifier {
   bool _showMeal = true;
   bool _showInfo = true;
   bool _dark = false;
-  ItalicMode _italics = ItalicMode.word;
+  bool _italic = true;
   bool _boldEmphasis = true;
+  LatinFont _latinFont = LatinFont.roboto;
+  ArabicFont _arabicFont = ArabicFont.scheherazade;
 
   double get scale => _scale;
   bool get showMeal => _showMeal;
   bool get showInfo => _showInfo;
   bool get dark => _dark;
-  ItalicMode get italics => _italics;
+
+  /// Türkçe metinler italik mi (true) düz mü (false). Başlık ve Arapça bundan etkilenmez.
+  bool get italic => _italic;
 
   /// Turuncu ve kırmızı (vurgulu) harfleri kalın göster. Yalnızca bu harfler kalın olur.
   bool get boldEmphasis => _boldEmphasis;
+  LatinFont get latinFont => _latinFont;
+  ArabicFont get arabicFont => _arabicFont;
 
   set scale(double v) => _set(() => _scale = v);
   set showMeal(bool v) => _set(() => _showMeal = v);
   set showInfo(bool v) => _set(() => _showInfo = v);
   set dark(bool v) => _set(() => _dark = v);
-  set italics(ItalicMode v) => _set(() => _italics = v);
+  set italic(bool v) => _set(() => _italic = v);
   set boldEmphasis(bool v) => _set(() => _boldEmphasis = v);
+  set latinFont(LatinFont v) => _set(() => _latinFont = v);
+  set arabicFont(ArabicFont v) => _set(() => _arabicFont = v);
 
   void _set(VoidCallback change) {
     change();
@@ -47,8 +52,10 @@ class ReaderSettings extends ChangeNotifier {
     _showMeal = true;
     _showInfo = true;
     _dark = false;
-    _italics = ItalicMode.word;
+    _italic = true;
     _boldEmphasis = true;
+    _latinFont = LatinFont.roboto;
+    _arabicFont = ArabicFont.scheherazade;
     notifyListeners();
     _save();
   }
@@ -60,9 +67,12 @@ class ReaderSettings extends ChangeNotifier {
       _showMeal = await _prefs.getBool('showMeal') ?? true;
       _showInfo = await _prefs.getBool('showInfo') ?? true;
       _dark = await _prefs.getBool('dark') ?? false;
+      _italic = await _prefs.getBool('italic') ?? true;
       _boldEmphasis = await _prefs.getBool('boldEmphasis') ?? true;
-      final i = await _prefs.getInt('italics');
-      if (i != null && i >= 0 && i < ItalicMode.values.length) _italics = ItalicMode.values[i];
+      final lf = await _prefs.getInt('latinFont');
+      if (lf != null && lf >= 0 && lf < LatinFont.values.length) _latinFont = LatinFont.values[lf];
+      final af = await _prefs.getInt('arabicFont');
+      if (af != null && af >= 0 && af < ArabicFont.values.length) _arabicFont = ArabicFont.values[af];
       notifyListeners();
     } catch (_) {}
   }
@@ -73,8 +83,10 @@ class ReaderSettings extends ChangeNotifier {
       await _prefs.setBool('showMeal', _showMeal);
       await _prefs.setBool('showInfo', _showInfo);
       await _prefs.setBool('dark', _dark);
+      await _prefs.setBool('italic', _italic);
       await _prefs.setBool('boldEmphasis', _boldEmphasis);
-      await _prefs.setInt('italics', _italics.index);
+      await _prefs.setInt('latinFont', _latinFont.index);
+      await _prefs.setInt('arabicFont', _arabicFont.index);
     } catch (_) {}
   }
 }
@@ -110,7 +122,11 @@ class ZikirScope extends StatelessWidget {
         settings: settings,
         child: ListenableBuilder(
           listenable: settings,
-          builder: (_, c) => Theme(data: ZikirTheme.build(dark: settings.dark), child: c!),
+          builder: (_, c) {
+            ZikirFonts.latin = settings.latinFont;
+            ZikirFonts.arabicFont = settings.arabicFont;
+            return Theme(data: ZikirTheme.build(dark: settings.dark), child: c!);
+          },
           child: child,
         ),
       );

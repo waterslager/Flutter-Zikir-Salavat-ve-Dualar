@@ -118,7 +118,36 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
       other is ZikirPalette && t >= 0.5 ? other : this;
 }
 
+/// Türkçe (Latin) metin yazı tipi seçenekleri. Times New Roman, Georgia ve Segoe UI lisanslıdır ve
+/// uygulamaya gömülemez; yerlerine metrik/görünüm olarak en yakın ücretsiz karşılıkları sunulur.
+enum LatinFont {
+  roboto('Roboto', 'Roboto'),
+  inter('Inter', 'Inter'),
+  openSans('Open Sans', 'Open Sans'),
+  gelasio('Gelasio', 'Gelasio'),
+  tinos('Tinos', 'Tinos'),
+  amiri('Amiri', 'Amiri');
+
+  const LatinFont(this.family, this.label);
+  final String family;
+  final String label;
+}
+
+/// Arapça yazı tipi seçenekleri (ikisi de harekeleri doğru konumlandırır, renkli hareke içermez).
+enum ArabicFont {
+  scheherazade('Scheherazade New', 'Scheherazade New'),
+  amiri('Amiri', 'Amiri');
+
+  const ArabicFont(this.family, this.label);
+  final String family;
+  final String label;
+}
+
 class ZikirFonts {
+  /// Seçili yazı tipleri (ZikirScope, ayarlar değişince günceller).
+  static LatinFont latin = LatinFont.roboto;
+  static ArabicFont arabicFont = ArabicFont.scheherazade;
+
   /// Kendi Arapça fontunu pubspec.yaml'a ekledikten sonra ailesinin adını yaz.
   /// null ise "Scheherazade New" kullanılır: harekeli Arapçayı (şedde, sükûn, Kur'an
   /// işaretleri) doğru konumlandıran, renkli olmayan bir Nesih fontudur.
@@ -129,11 +158,11 @@ class ZikirFonts {
       return TextStyle(
           fontFamily: customArabicFamily, fontSize: size, height: 2.1, color: color, letterSpacing: 0);
     }
-    return GoogleFonts.scheherazadeNew(fontSize: size, height: 2.1, color: color, letterSpacing: 0);
+    return GoogleFonts.getFont(arabicFont.family, fontSize: size, height: 2.1, color: color, letterSpacing: 0);
   }
 
-  /// Latin metin fontu: Inter (Claude uygulamasındaki yazı görünümüne yakın, ücretsiz, Türkçe karakterleri tam).
-  /// Verdana lisanslıdır, uygulamaya gömülemez.
+  /// Latin metin fontu: seçili [latin] (varsayılan Roboto). Verdana/Times New Roman/Georgia/Segoe UI
+  /// lisanslıdır, uygulamaya gömülemez.
   /// Lisansınız varsa Verdana .ttf dosyasını ekleyip adını buraya yazabilirsiniz.
   static const String? customLatinFamily = null;
 
@@ -153,7 +182,8 @@ class ZikirFonts {
           height: height,
           wordSpacing: wordSpacing);
     }
-    return GoogleFonts.inter(
+    return GoogleFonts.getFont(
+        latin.family,
         fontSize: size,
         color: color,
         fontWeight: weight,
@@ -184,7 +214,8 @@ class ZikirTheme {
         titleTextStyle: ZikirFonts.sans(15, weight: FontWeight.w500, color: p.title),
       ),
       textTheme:
-          GoogleFonts.interTextTheme(dark ? ThemeData.dark().textTheme : ThemeData.light().textTheme),
+          GoogleFonts.getTextTheme(
+              ZikirFonts.latin.family, dark ? ThemeData.dark().textTheme : ThemeData.light().textTheme),
       dividerColor: p.border,
     );
   }
