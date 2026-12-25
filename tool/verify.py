@@ -6,6 +6,8 @@ yeşil/otomatik tonu uygulama verisinde (assets/data/duas.json) aynen var mı di
 Kullanım: python3 tool/verify.py   -> hata varsa çıkış kodu 1
 """
 import json, re, sys, zipfile
+sys.path.insert(0, 'tool')
+import corrections
 import xml.etree.ElementTree as ET
 
 W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
@@ -19,19 +21,46 @@ AR = re.compile('[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDF9\uFE70-\uFEFF]')
 def on(e): return e is not None and (e.get(W + 'val') or '1') not in ('0', 'false')
 
 
+def styles_of(z):
+    out = {}
+    try: root = ET.fromstring(z.read('word/styles.xml'))
+    except KeyError: return out
+    for st in root.iter(W + 'style'):
+        rpr = st.find(W + 'rPr'); it = None
+        if rpr is not None and rpr.find(W + 'i') is not None: it = on(rpr.find(W + 'i'))
+        b = st.find(W + 'basedOn')
+        out[st.get(W + 'styleId')] = (it, b.get(W + 'val') if b is not None else None)
+    return out
+
+
+def resolve(styles, sid):
+    seen = set()
+    while sid and sid not in seen:
+        seen.add(sid); it, base = styles.get(sid, (None, None))
+        if it is not None: return it
+        sid = base
+    return None
+
+
 def read(path):
-    root = ET.fromstring(zipfile.ZipFile(path).read('word/document.xml'))
+    z = zipfile.ZipFile(path); styles = styles_of(z)
+    root = ET.fromstring(z.read('word/document.xml'))
     out = []
     for p in root.iter(W + 'p'):
+        ps = p.find(W + 'pPr/' + W + 'pStyle')
+        p_it = resolve(styles, ps.get(W + 'val')) if ps is not None else None
         runs = []
         for r in p.iter(W + 'r'):
             t = ''.join((c.text or '') if c.tag == W + 't' else (' ' if c.tag in (W + 'tab', W + 'br') else '') for c in r)
             if not t: continue
-            rpr = r.find(W + 'rPr'); col, it, b = '-', False, False
+            rpr = r.find(W + 'rPr'); col, it, b = '-', None, False
             if rpr is not None:
                 c = rpr.find(W + 'color'); col = (c.get(W + 'val') or '-').upper() if c is not None else '-'
-                it, b = on(rpr.find(W + 'i')), on(rpr.find(W + 'b'))
-            runs.append((t, col, it, b))
+                b = on(rpr.find(W + 'b'))
+                if rpr.find(W + 'i') is not None: it = on(rpr.find(W + 'i'))
+                if it is None and rpr.find(W + 'rStyle') is not None: it = resolve(styles, rpr.find(W + 'rStyle').get(W + 'val'))
+            if it is None: it = p_it
+            runs.append((t, col, bool(it), b))
         bd = p.find(W + 'pPr/' + W + 'pBdr/' + W + 'bottom')
         sig = ET.tostring(p.find(W + 'pPr/' + W + 'pBdr'), encoding='unicode') if bd is not None else None
         out.append((runs, sig))
@@ -45,17 +74,24 @@ def token(ch, ital, emph, tone):
 
 
 def docx_seq(runs, tone_mode, arabic, note=False):
-    toks = []
+    """Word paragrafını harf kimliklerine çevirir. Önce uygulamadakiyle AYNI yazım düzeltmeleri uygulanır
+    (tool/corrections.py), yani karşılaştırma "Word + düzeltmeler = uygulama" biçimindedir."""
+    chars = []
     for t, col, it, _b in runs:
-        for ch in t:
-            if ch in ' \t\r\n': continue
-            emph = '-' if note else EMPH.get(col, '-')
-            if note: tone = '-'
-            elif tone_mode and emph == '-':
-                tone = 'g' if col in GREEN else ('-' if arabic else 'p')
-            else: tone = '-' if tone_mode else None
-            toks.append(token(ch, it, emph, tone if tone_mode else None))
-    return ''.join(toks)
+        emph = '-' if note else EMPH.get(col, '-')
+        if note: tone = '-'
+        elif tone_mode and emph == '-': tone = 'g' if col in GREEN else ('-' if arabic else 'p')
+        else: tone = '-' if tone_mode else None
+        for ch in t: chars.append((ch, (it, emph, tone)))
+    # boşluk karakterlerini dönüştürücüdeki gibi tek boşluğa indir, sonra düzeltmeleri uygula
+    norm = []
+    for ch, a in chars:
+        if ch in ' \t\r\n':
+            if norm and norm[-1][0] == ' ': continue
+            ch = ' '
+        norm.append((ch, a))
+    norm = corrections.correct(norm, 'arabic' if arabic else 'latin')
+    return ''.join(token(ch, a[0], a[1], a[2]) for ch, a in norm if ch not in ' \t\r\n')
 
 
 def json_seq(runs, tone_mode, note=False):

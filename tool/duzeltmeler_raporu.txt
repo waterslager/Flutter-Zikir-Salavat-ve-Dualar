@@ -1,0 +1,69 @@
+DÜZELTME RAPORU (Word -> uygulama). Word dosyası değişmez; düzeltmeler dönüştürme sırasında uygulanır.
+
+Özet:
+   13 x lafza-allah: الله lafzı: ikinci lam üzerinde şedde + fetha (Kur'an yazımı; "لّٰه"/"لّه" biçimi düzeltildi)
+    9 x kesme-isareti: Düz kesme işareti (') -> tipografik kesme işareti (’), metnin geri kalanıyla aynı
+    6 x alif-fetha-lam: Söz başındaki "ال" takısında elif üzerinde hareke olmaz (اَلْ -> الْ)
+    2 x ilah-hancer: إِلَٰهَ: lam üzerine fetha eklendi (Kur'an yazımı)
+    1 x rahman-hancer: الرَّحْمَٰنِ: mim üzerine fetha eklendi (Kur'an yazımı)
+    1 x buyuk-v: Cümle ortasında küçük harf (ve’s-salâtü)
+    1 x vallahi: Allâh lafzında metnin geri kalanıyla tutarlı yazım (vallâhi)
+    1 x afini: عافني: uzun â (âfinî)
+    1 x fazla-tirnak: Açılışı olmayan fazladan kapanış tırnağı kaldırıldı
+    1 x ahiret: Metnin geri kalanıyla tutarlı yazım (âhiret)
+    1 x afiyet: العافية: uzun â (âfiyete)
+    1 x nesai: Nesâî (uzun î)
+    1 x magrem: Gereksiz kesme işareti kaldırıldı (mağremi)
+    1 x ighfir-li-bosluk: اغْفِرْ لِي: iki kelime arasına eksik boşluk eklendi
+    1 x vallahu: وَاللّٰهُ أَكْبَرُ: sonu ü değil u (vallâhu)
+    1 x ilah: Metnin geri kalanıyla tutarlı yazım (ilâh)
+    1 x sav-nokta: Kısaltma noktası (s.a.v.)
+    1 x hadis-tirnak: Fazladan kapanış tırnağı kaldırıldı, "eğer" küçük harf
+
+Ayrıntı (rozet / kart / blok / kural / bağlam):
+  namazdan-sonra-dua #1 arabic [lafza-allah] ...ْدُ لِلّٰهِ رَبّ...  =>  لَّه
+  namazdan-sonra-dua #1 arabic [lafza-allah] ...ْمِ اللّٰهِ الرّ...  =>  لَّه
+  namazdan-sonra-dua #1 arabic [lafza-allah] ...ُ بِاللّٰهِ مِنَ...  =>  لَّه
+  namazdan-sonra-dua #1 arabic [alif-fetha-lam] ...حِيمِ
+اَلْحَمْ...  =>  ا
+  namazdan-sonra-dua #1 arabic [rahman-hancer] ...لرَّحْمٰنِ الرّ...  =>  مَٰن
+  namazdan-sonra-dua #1 okunus [buyuk-v] ...âlemîn, Ve’s-salâtü ve’s-se...  =>  ve’s-salâtü
+  namazdan-sonra-dua #2 arabic [lafza-allah] ...اللّهُمَّ أ...  =>  لَّه
+  namazdan-sonra-dua #2 meal [kesme-isareti] ...Allâh'ım! Seni...  =>  ’
+  namazdan-sonra-dua #2 info [vallahi] ...y Muaz! vallahi ben seni se...  =>  vallâhi ben
+  namazdan-sonra-dua #3 okunus [afini] ...erhamnî ve afinî, verzuk...  =>  ve âfinî
+  namazdan-sonra-dua #3 meal [fazla-tirnak] ...erecemi yükselt”)...  =>  yükselt)
+  namazdan-sonra-dua #3 info [ahiret] ... hem de ahiret için istemen...  =>  âhiret için
+  namazdan-sonra-dua #4 arabic [alif-fetha-lam] ...اَللَّهُ...  =>  ا
+  namazdan-sonra-dua #4 okunus [afiyet] ...ve ve’l-afiyete fi’d-dî...  =>  âfiyete
+  namazdan-sonra-dua #4 info [nesai] ... Dâvûd, Nesâi...  =>  Nesâî
+  namazdan-sonra-dua #5 arabic [lafza-allah] ...ِ. اَللّٰهُمَّ إ...  =>  لَّه
+  namazdan-sonra-dua #5 arabic [lafza-allah] ...اَللّٰهُمَّ إ...  =>  لَّه
+  namazdan-sonra-dua #5 arabic [alif-fetha-lam] ...َالِ. اَللَّهُ...  =>  ا
+  namazdan-sonra-dua #5 arabic [alif-fetha-lam] ...اَللَّهُ...  =>  ا
+  namazdan-sonra-dua #5 okunus [kesme-isareti] ...l mesîhi'd-deccâl...  =>  ’
+  namazdan-sonra-dua #5 okunus [kesme-isareti] ... fitneti'l mesîhi...  =>  ’
+  namazdan-sonra-dua #5 okunus [kesme-isareti] ...in azâbi'l kabri ...  =>  ’
+  namazdan-sonra-dua #5 okunus [magrem] ...emi vel’mağ’remi...  =>  mağremi
+  namazdan-sonra-dua #5 meal [kesme-isareti] ...Allâh'ım! kabi...  =>  ’
+  gece-uyanma #1 arabic [lafza-allah] ...مِ اَللّٰهُمَّ ا...  =>  لَّه
+  gece-uyanma #1 arabic [lafza-allah] ...ا بِاللّٰهِ الْع...  =>  لَّه
+  gece-uyanma #1 arabic [lafza-allah] ...ُ وَاللّٰهُ أَكْ...  =>  لَّه
+  gece-uyanma #1 arabic [lafza-allah] ...َّا اللّٰهُ وَال...  =>  لَّه
+  gece-uyanma #1 arabic [lafza-allah] ...انَ اللّٰهِ وَلَ...  =>  لَّه
+  gece-uyanma #1 arabic [lafza-allah] ...ْدُ لِلّٰهِ وَسُ...  =>  لَّه
+  gece-uyanma #1 arabic [lafza-allah] ...َّا اللّٰهُ وَحْ...  =>  لَّه
+  gece-uyanma #1 arabic [alif-fetha-lam] ...ظِيمِ اَللَّهُ...  =>  ا
+  gece-uyanma #1 arabic [alif-fetha-lam] ...صِيرُ
+اَلْحَمْ...  =>  ا
+  gece-uyanma #1 arabic [ilah-hancer] ...وَلَا إِلٰهَ إِل...  =>  إِلَٰ
+  gece-uyanma #1 arabic [ilah-hancer] ...لَا إِلٰهَ إِل...  =>  إِلَٰ
+  gece-uyanma #1 arabic [ighfir-li-bosluk] ...هُمَّ اغْفِرْلِي...  =>  اغْفِرْ 
+  gece-uyanma #1 okunus [kesme-isareti] ...e ileyhi'l-masîr....  =>  ’
+  gece-uyanma #1 okunus [kesme-isareti] ...i-yedihi'l-hayr v...  =>  ’
+  gece-uyanma #1 okunus [kesme-isareti] ... ve lehü'l-hamdü ...  =>  ’
+  gece-uyanma #1 okunus [kesme-isareti] ...eh, lehü'l-mülkü ...  =>  ’
+  gece-uyanma #1 okunus [vallahu] ...lallâhu vallâhü ekber, ve lâ ...  =>  vallâhu ekber
+  gece-uyanma #1 meal [ilah] ...n başka ilah yoktur, O tektir, O’nun ...  =>  ilâh yoktur, O tektir
+  gece-uyanma #1 info [sav-nokta] ...ûlullah (s.a.v): “her ki...  =>  (s.a.v.):
+  gece-uyanma #1 info [hadis-tirnak] ... icabet edileceği,” Eğer abdest ...  =>  edileceği, eğer

@@ -17,6 +17,7 @@ Word, aynı kenarlığa sahip ardışık paragrafları tek grup sayar; çizgi gr
 Ardışık Arapça paragraflar tek kutuda birleşir.
 """
 import json, os, re, sys, zipfile
+import corrections
 import xml.etree.ElementTree as ET
 from collections import Counter, namedtuple
 
@@ -54,10 +55,41 @@ def _on(el):
     return el is not None and (el.get(W + 'val') or '1') not in ('0', 'false')
 
 
+def load_styles(z):
+    """styles.xml -> {stil_id: (italik|None, dayandığı_stil)}. Karakter ve paragraf stillerinden gelen italik için."""
+    out = {}
+    try:
+        root = ET.fromstring(z.read('word/styles.xml'))
+    except KeyError:
+        return out
+    for st in root.iter(W + 'style'):
+        rpr = st.find(W + 'rPr')
+        ital = None
+        if rpr is not None and rpr.find(W + 'i') is not None: ital = _on(rpr.find(W + 'i'))
+        based = st.find(W + 'basedOn')
+        out[st.get(W + 'styleId')] = (ital, based.get(W + 'val') if based is not None else None)
+    return out
+
+
+def style_italic(styles, sid):
+    seen = set()
+    while sid and sid not in seen:
+        seen.add(sid)
+        ital, based = styles.get(sid, (None, None))
+        if ital is not None: return ital
+        sid = based
+    return None
+
+
 def read_paragraphs(path):
-    root = ET.fromstring(zipfile.ZipFile(path).read('word/document.xml'))
+    z = zipfile.ZipFile(path)
+    styles = load_styles(z)
+    root = ET.fromstring(z.read('word/document.xml'))
     paras = []
     for p in root.iter(W + 'p'):
+        ppr = p.find(W + 'pPr')
+        pst = ppr.find(W + 'pStyle') if ppr is not None else None
+        p_ital = style_italic(styles, pst.get(W + 'val')) if pst is not None else None
         runs = []
         for r in p.iter(W + 'r'):
             t = ''
@@ -66,13 +98,17 @@ def read_paragraphs(path):
                 elif ch.tag in (W + 'tab', W + 'br'): t += ' '
             if not t: continue
             rpr = r.find(W + 'rPr')
-            col, bold, ital = '-', False, False
+            col, bold, ital = '-', False, None
             if rpr is not None:
                 c = rpr.find(W + 'color')
                 if c is not None: col = (c.get(W + 'val') or '-').upper()
-                bold, ital = _on(rpr.find(W + 'b')), _on(rpr.find(W + 'i'))
-            runs.append(Run(t, col, bold, ital))
-        ppr = p.find(W + 'pPr')
+                bold = _on(rpr.find(W + 'b'))
+                if rpr.find(W + 'i') is not None: ital = _on(rpr.find(W + 'i'))      # doğrudan biçim en güçlüsü
+                if ital is None:
+                    rst = rpr.find(W + 'rStyle')
+                    if rst is not None: ital = style_italic(styles, rst.get(W + 'val'))   # karakter stili (ör. "Vurgu")
+            if ital is None: ital = p_ital                                               # paragraf stili
+            runs.append(Run(t, col, bold, bool(ital)))
         sig = None     # alt kenarlık varsa tanımının imzası
         if ppr is not None:
             bd = ppr.find(W + 'pBdr')
@@ -380,6 +416,9 @@ def main():
                 sec['cards'] = []; sec['placeholder'] = True
     sections = [s for s in sections if s['cards'] or s.get('placeholder')]
     data = {'version': 4, 'source': os.path.basename(SRC), 'main_doc_shown': SHOW_MAIN_DOC, 'sections': sections}
+    log = corrections.apply_to_data(data)             # yazım düzeltmeleri (tool/corrections.py)
+    corrections.write_report(log)
+    print(f'{len(log)} yazım düzeltmesi uygulandı (ayrıntı: tool/duzeltmeler_raporu.txt)')
     with open(OUT, 'w', encoding='utf8') as f:
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
     for s in sections: print(f"{s['id']:<46}{len(s['cards']):>4} kart" + ('  (boş)' if not s['cards'] else ''))

@@ -1,0 +1,117 @@
+# -*- coding: utf-8 -*-
+"""Yazım düzeltmeleri (Word'de hata olsa bile doğrusu uygulanır).
+
+Kullanıcı kararı: Arapça yazılış Kur'an standardına (şedde, fetha, hançer elif, boşluk, hareke) ve Türkçe
+yazım kurallarına göre DÜZELTİLİR; Word'deki hata aynen taşınmaz. Her düzeltme aşağıdaki kurallardan biridir,
+uygulanan her yer `tool/duzeltmeler_raporu.txt` dosyasına yazılır. Kural eklemek için ilgili listeye satır ekleyin.
+Harflerin italik/renk/ton nitelikleri düzeltilen harfte korunur.
+convert_docx.py ve verify.py aynı kuralları kullanır ("Word + düzeltmeler = uygulama" kontrolü).
+"""
+import re
+
+FATHA, DAMMA, KASRA, SHADDA, SUKUN, DAGGER = '\u064E', '\u064F', '\u0650', '\u0651', '\u0652', '\u0670'
+
+# (kimlik, desen, yerine, açıklama). Word'deki baskın sıra: önce şedde, sonra hareke.
+ARABIC_RULES = [
+    ('lafza-allah', r'\u0644\u0651\u0670?\u0647', '\u0644' + SHADDA + FATHA + '\u0647',
+     'الله lafzı: ikinci lam üzerinde şedde + fetha (Kur\'an yazımı; "لّٰه"/"لّه" biçimi düzeltildi)'),
+    ('humma-fetha', r'(\u0647\u064F\u0645\u0651)(?![\u064E\u064F\u0650])', r'\1' + FATHA,
+     'اللَّهُمَّ: mim üzerindeki şeddeye eksik fetha eklendi'),
+    ('alif-fetha-lam', r'(?<![\u0621-\u064A])\u0627\u064E(?=\u0644)', '\u0627',
+     'Söz başındaki "ال" takısında elif üzerinde hareke olmaz (اَلْ -> الْ)'),
+    ('ilah-hancer', r'(\u0625\u0650\u0644)\u0670', r'\1' + FATHA + DAGGER,
+     'إِلَٰهَ: lam üzerine fetha eklendi (Kur\'an yazımı)'),
+    ('rahman-hancer', r'\u0645\u0670\u0646', '\u0645' + FATHA + DAGGER + '\u0646',
+     'الرَّحْمَٰنِ: mim üzerine fetha eklendi (Kur\'an yazımı)'),
+    ('ighfir-li-bosluk', r'(\u0627\u063A\u0652\u0641\u0650\u0631\u0652)(?=\u0644\u0650\u064A)', r'\1 ',
+     'اغْفِرْ لِي: iki kelime arasına eksik boşluk eklendi'),
+]
+
+# (kimlik, aranan, yerine, açıklama): düz metin değişimi
+LATIN_RULES = [
+    ('kesme-isareti', "'", '\u2019', "Düz kesme işareti (') -> tipografik kesme işareti (’), metnin geri kalanıyla aynı"),
+    ('afini', 've afinî', 've âfinî', 'عافني: uzun â (âfinî)'),
+    ('afiyet', 'afiyete', 'âfiyete', 'العافية: uzun â (âfiyete)'),
+    ('vallahu', 'vallâhü ekber', 'vallâhu ekber', 'وَاللّٰهُ أَكْبَرُ: sonu ü değil u (vallâhu)'),
+    ('magrem', 'mağ\u2019remi', 'mağremi', 'Gereksiz kesme işareti kaldırıldı (mağremi)'),
+    ('buyuk-v', 'Ve\u2019s-salâtü', 've\u2019s-salâtü', 'Cümle ortasında küçük harf (ve’s-salâtü)'),
+    ('nesai', 'Nesâi', 'Nesâî', 'Nesâî (uzun î)'),
+    ('ahiret', 'ahiret için', 'âhiret için', 'Metnin geri kalanıyla tutarlı yazım (âhiret)'),
+    ('fazla-tirnak', 'yükselt\u201d)', 'yükselt)', 'Açılışı olmayan fazladan kapanış tırnağı kaldırıldı'),
+    ('sav-nokta', '(s.a.v):', '(s.a.v.):', 'Kısaltma noktası (s.a.v.)'),
+    ('hadis-tirnak', 'edileceği,\u201d Eğer', 'edileceği, eğer', 'Fazladan kapanış tırnağı kaldırıldı, "eğer" küçük harf'),
+    ('ilah', 'ilah yoktur, O tektir', 'ilâh yoktur, O tektir', 'Metnin geri kalanıyla tutarlı yazım (ilâh)'),
+    ('vallahi', 'vallahi ben', 'vallâhi ben', 'Allâh lafzında metnin geri kalanıyla tutarlı yazım (vallâhi)'),
+]
+
+
+def runs_to_chars(runs):
+    out = []
+    for r in runs:
+        attrs = tuple(sorted((k, v) for k, v in r.items() if k != 'x'))
+        out.extend((ch, attrs) for ch in r['x'])
+    return out
+
+
+def chars_to_runs(chars):
+    runs = []
+    for ch, attrs in chars:
+        if runs and runs[-1][1] == attrs: runs[-1][0].append(ch)
+        else: runs.append(([ch], attrs))
+    return [dict({'x': ''.join(c)}, **dict(a)) for c, a in runs]
+
+
+def _splice(chars, start, end, new_text):
+    old = chars[start:end]
+    if len(new_text) == len(old): new = [(n, old[i][1]) for i, n in enumerate(new_text)]
+    else:
+        base = old[0][1] if old else chars[max(0, start - 1)][1]
+        new = [(n, base) for n in new_text]
+    chars[start:end] = new
+
+
+def correct(chars, kind, report=None):
+    """chars: [(karakter, nitelik)]. kind: 'arabic' | 'latin'. Düzeltilmiş liste döner; report'a (kural, önce, sonra) yazar."""
+    chars = list(chars)
+    if kind == 'arabic':
+        for rid, pat, rep, _why in ARABIC_RULES:
+            text = ''.join(c for c, _ in chars)
+            for m in reversed(list(re.finditer(pat, text))):
+                new = m.expand(rep)
+                if report is not None: report.append((rid, text[max(0, m.start() - 6):m.end() + 6], new))
+                _splice(chars, m.start(), m.end(), new)
+    else:
+        for rid, old, new, _why in LATIN_RULES:
+            text = ''.join(c for c, _ in chars)
+            for i in reversed([m.start() for m in re.finditer(re.escape(old), text)]):
+                if report is not None: report.append((rid, text[max(0, i - 8):i + len(old) + 8], new))
+                _splice(chars, i, i + len(old), new)
+    return chars
+
+
+def apply_to_data(data):
+    """duas.json verisindeki tüm bloklara uygular. [(rozet, kart, blok_türü, kural, bağlam)] döner."""
+    log = []
+    for s in data['sections']:
+        for ci, c in enumerate(s['cards'], 1):
+            for b in c['blocks']:
+                if 'runs' not in b: continue
+                rep = []
+                chars = correct(runs_to_chars(b['runs']), 'arabic' if b['t'] == 'arabic' else 'latin', rep)
+                if rep:
+                    b['runs'] = chars_to_runs(chars)
+                    log.extend((s['id'], ci, b['t'], rid, ctx, new) for rid, ctx, new in rep)
+    return log
+
+
+def write_report(log, path='tool/duzeltmeler_raporu.txt'):
+    why = {r[0]: r[3] for r in ARABIC_RULES + LATIN_RULES}
+    lines = ['DÜZELTME RAPORU (Word -> uygulama). Word dosyası değişmez; düzeltmeler dönüştürme sırasında uygulanır.', '']
+    from collections import Counter
+    cnt = Counter(l[3] for l in log)
+    lines.append('Özet:')
+    for rid, n in cnt.most_common(): lines.append(f'  {n:>3} x {rid}: {why[rid]}')
+    lines += ['', 'Ayrıntı (rozet / kart / blok / kural / bağlam):']
+    for sid, ci, bt, rid, ctx, new in log:
+        lines.append(f'  {sid} #{ci} {bt} [{rid}] ...{ctx}...  =>  {new}')
+    open(path, 'w', encoding='utf8').write('\n'.join(lines) + '\n')
