@@ -25,6 +25,12 @@ ARABIC_RULES = [
      'الرَّحْمَٰنِ: mim üzerine fetha eklendi (Kur\'an yazımı)'),
     ('ighfir-li-bosluk', r'(\u0627\u063A\u0652\u0641\u0650\u0631\u0652)(?=\u0644\u0650\u064A)', r'\1 ',
      'اغْفِرْ لِي: iki kelime arasına eksik boşluk eklendi'),
+    ('ilahe-hancer', r'(\u0625\u0650\u0644\u064E)(?=\u0647)', r'\1' + DAGGER,
+     'إِلَٰهَ: eksik hançer elif eklendi'),
+    ('inni-ye', r'(\u0625\u0650\u0646[\u0650\u0651]{2})\u0649\u0653', r'\1' + '\u064A',
+     'إِنِّي: yanlış "ىٓ" yazımı düzeltildi'),
+    ('gorunmez-karakter', r'\u200B', '', 'Görünmez boşluk karakteri kaldırıldı'),
+    ('virgul-bosluk', r'\u060C(?=[\u0621-\u064A])', '\u060C ', 'Arapça virgülden sonra eksik boşluk eklendi'),
 ]
 
 # (kimlik, aranan, yerine, açıklama): düz metin değişimi
@@ -42,6 +48,38 @@ LATIN_RULES = [
     ('hadis-tirnak', 'edileceği,\u201d Eğer', 'edileceği, eğer', 'Fazladan kapanış tırnağı kaldırıldı, "eğer" küçük harf'),
     ('ilah', 'ilah yoktur, O tektir', 'ilâh yoktur, O tektir', 'Metnin geri kalanıyla tutarlı yazım (ilâh)'),
     ('vallahi', 'vallahi ben', 'vallâhi ben', 'Allâh lafzında metnin geri kalanıyla tutarlı yazım (vallâhi)'),
+    ('ek1', 'Nefsin tuzağından', '(Nefsin tuzağından', 'Yazım: Nefsin tuzağından -> (Nefsin tuzağından'),
+    ('ek2', '(Gıybet, İftira ile', 'Gıybet, İftira ile', 'Yazım: (Gıybet, İftira ile -> Gıybet, İftira ile'),
+    ('ek3', 'Senden başka ilah yoktur', 'Senden başka ilâh yoktur', 'Yazım: Senden başka ilah yoktur -> Senden başka ilâh yoktur'),
+    ('ek4', 'Allâh’dan başka ilah', 'Allâh’tan başka ilâh', 'Yazım: Allâh’dan başka ilah -> Allâh’tan başka ilâh'),
+    ('ek5', 'dürtüşdürme', 'dürtüştürme', 'Yazım: dürtüşdürme -> dürtüştürme'),
+    ('ek6', 'mâ bade’l', 'mâ ba‘de’l', 'Yazım: mâ bade’l -> mâ ba‘de’l'),
+    ('ek7', '! ölüm hâlimi', '! Ölüm hâlimi', 'Yazım: ! ölüm hâlimi -> ! Ölüm hâlimi'),
+    ('ek8', 'haşrolunacağı bildirmiştir', 'haşrolunacağını bildirmiştir', 'Yazım: haşrolunacağı bildirmiştir -> haşrolunacağını bildirmiştir'),
+    ('ek9', 'Sahîhi Buhârî', 'Sahîh-i Buhârî', 'Yazım: Sahîhi Buhârî -> Sahîh-i Buhârî'),
+    ('ek10', 'Sahîhi Müslim', 'Sahîh-i Müslim', 'Yazım: Sahîhi Müslim -> Sahîh-i Müslim'),
+    ('ek11', 'limā', 'limâ', 'Yazım: limā -> limâ'),
+    ('ek12', 'Allāhümme', 'Allâhümme', 'Yazım: Allāhümme -> Allâhümme'),
+    ('ek13', 'Rabbim! doğrusu', 'Rabbim! Doğrusu', 'Yazım: Rabbim! doğrusu -> Rabbim! Doğrusu'),
+    ('ek14', 'Peygamberimiz (s.a.v.) sıkıntı', 'Peygamberimiz’in (s.a.v.) sıkıntı', 'Yazım: Peygamberimiz (s.a.v.) sıkıntı -> Peygamberimiz’in (s.a.v.) sıkıntı'),
+    ('ek15', 'Allâh’ım! beni, anne', 'Allâh’ım! Beni, anne', 'Yazım: Allâh’ım! beni, anne -> Allâh’ım! Beni, anne'),
+    ('ek16', 'Hadis alimi', 'Hadis âlimi', 'Yazım: Hadis alimi -> Hadis âlimi'),
+    ('ek17', 'Allah’ım! Bizi', 'Allâh’ım! Bizi', 'Yazım: Allah’ım! Bizi -> Allâh’ım! Bizi'),
+    ('ek18', 'üç haysesi daha kişi', 'üç hasyesi kadar daha kişi', 'Yazım: üç haysesi daha kişi -> üç hasyesi kadar daha kişi'),
+    ('ek19', 'haysesi', 'hasyesi', 'Yazım: haysesi -> hasyesi'),
+    ('ek20', 've’l-fakri ve azâbi’l-kabri', 've’l-fakri, Allâhümme innî e‘ûzü bike min azâbi’l-kabri', 'Yazım: ve’l-fakri ve azâbi’l-kabri -> ve’l-fakri, Allâhümme innî e‘ûzü bike min azâbi’l-kabri'),
+    ('ek21', 've’l-cüzzâmi', 've’l-cüzâmi', 'Yazım: ve’l-cüzzâmi -> ve’l-cüzâmi'),
+    ('ek22', 'Ebu Dâvûd', 'Ebû Dâvûd', 'Yazım: Ebu Dâvûd -> Ebû Dâvûd'),
+    ('ek23', '(s.a v.)', '(s.a.v.)', 'Yazım: (s.a v.) -> (s.a.v.)'),
+    ('ek24', 'Muttefekun', 'Müttefekun', 'Yazım: Muttefekun -> Müttefekun'),
+    ('ek25', 'Hızır AS ”Bu', 'Hızır (a.s.): “Bu', 'Yazım: Hızır AS ”Bu -> Hızır (a.s.): “Bu'),
+    ('ek26', 'Hızırın', 'Hızır’ın', 'Yazım: Hızırın -> Hızır’ın'),
+    ('ek27', 'Allâh-u Te’ala', 'Allâhu Teâlâ', 'Yazım: Allâh-u Te’ala -> Allâhu Teâlâ'),
+    ('ek28', 'seni mağfiret eder', 'seni mağfiret eder.”', 'Yazım: seni mağfiret eder -> seni mağfiret eder.”'),
+    ('ek29', 'kullarından eyle', 'kullarından eyle.', 'Yazım: kullarından eyle -> kullarından eyle.'),
+    ('ek30', 'tadını tattır', 'tadını tattır.', 'Yazım: tadını tattır -> tadını tattır.'),
+    ('ek31', 'Allâh’ım! Senin verdiğini engelleyecek', 'Allâh’tan başka ilâh yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır ve O her şeye kadirdir. Allâh’ım! Senin verdiğini engelleyecek', 'Yazım: Allâh’ım! Senin verdiğini engelleyecek -> Allâh’tan başka ilâh yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır ve O her şeye kadirdir. Allâh’ım! Senin verdiğini engelleyecek'),
+    ('ek-buhari', 'Sahîh el-Buhârî', 'Sahîh-i Buhârî', 'Kaynak adı tek biçim'),
 ]
 
 
@@ -83,7 +121,10 @@ def correct(chars, kind, report=None):
     else:
         for rid, old, new, _why in LATIN_RULES:
             text = ''.join(c for c, _ in chars)
-            for i in reversed([m.start() for m in re.finditer(re.escape(old), text)]):
+            tail = '(?![.])' if new == old + '.' else ''
+            for i in reversed([m.start() for m in re.finditer(re.escape(old) + tail, text)]):
+                k = new.find(old)                       # metin zaten düzeltilmişse atla
+                if k >= 0 and i >= k and text[i - k:i - k + len(new)] == new: continue
                 if report is not None: report.append((rid, text[max(0, i - 8):i + len(old) + 8], new))
                 _splice(chars, i, i + len(old), new)
     return chars

@@ -214,6 +214,7 @@ def classify_note(text, allow_title):
     """Notu [(tür, metin)] parçalarına ayırır: title / source / info. Metin AYNEN korunur
     (parantezler dahil); bölünürken yalnızca aradaki boşluk düşer."""
     if len(text) > 120: return [('info', text)]
+    if allow_title and text.endswith(('duâ', 'Duâ')): return [('title', text)]
     if text.startswith('(') or SRC_START.match(text): return [('source', text)]
     m = re.match(r'^(.{3,}?)\s+(\(.+)$', text)
     if allow_title and m and SRC_KW.match(m.group(2)[1:]):
@@ -345,6 +346,7 @@ def parse_overlay(path, default_section=FIRST_OVERLAY_SECTION):
             if dash_kind(text, legacy) == 'dua': close()
             elif st['card'] and st['card']['blocks'] and st['card']['blocks'][-1]['t'] != 'divider':
                 st['card']['blocks'].append({'t': 'divider'})
+            st.update(phase='pre', blank=False)      # yeni parça: sıra baştan (başlık/Arapça/okunuş/meal)
             continue
         nospace = re.sub(r'\s+', '', text)
         if nospace in OVERLAY_HEADINGS:
@@ -355,7 +357,7 @@ def parse_overlay(path, default_section=FIRST_OVERLAY_SECTION):
             c['blocks'].append({'t': 'arabic', 'runs': make_runs('arabic', runs, tone=True)})
             st['phase'] = 'arabic'
         elif st['phase'] == 'pre':
-            blocks = note_blocks(text, runs, allow_title=not any(b['t'] == 'title' for b in c['blocks']))
+            blocks = note_blocks(text, runs, allow_title=not c['blocks'] or c['blocks'][-1]['t'] == 'divider' or not any(b['t'] == 'title' for b in c['blocks']))
             for b in blocks:
                 if b['t'] == 'title' and result[st['sec']][0] is None: result[st['sec']][0] = b['runs'][0]['x']
             c['blocks'].extend(blocks)
