@@ -7,7 +7,7 @@ import '../theme.dart';
 /// Renkli metin. Vurgulu harflerin rengi Word'deki özgün koddan gelir; tema yalnızca
 /// [ZikirPalette.emphasis] ile (koyu modda açarak) uyarlar. İki renk hiçbir zaman birleşmez.
 /// Türkçe metinler okuyucu ayarına göre düz ya da italiktir (Word'deki italik başlıkta korunur); Arapçada italik yoktur.
-/// Kalın: yalnızca turuncu/kırmızı harfler, ayarlardan açıksa.
+/// Renkli harfler ekstra kalın yapılmaz; cümlenin kalınlığıyla aynıdır.
 class RunsText extends StatelessWidget {
   const RunsText({
     super.key,
@@ -45,14 +45,8 @@ class RunsText extends StatelessWidget {
 
     TextStyle styleFor(RunSpan r) {
       final fs = italicOf(r) ? FontStyle.italic : FontStyle.normal;
-      if (r.color != null) {
-        final bold = settings.boldEmphasis && !arabic;
-        return TextStyle(
-          color: p.emphasis(r.color!),
-          fontStyle: fs,
-          fontWeight: bold ? FontWeight.w700 : null,
-        );
-      }
+      // Renkli (turuncu/kırmızı) harfler cümleyle AYNI kalınlıkta; yalnızca renk farklıdır.
+      if (r.color != null) return TextStyle(color: p.emphasis(r.color!), fontStyle: fs);
       if (r.aside) return TextStyle(color: p.aside, fontStyle: fs);
       if (r.plain) return TextStyle(color: p.ink, fontStyle: fs);
       if (r.green) return TextStyle(color: p.okunus, fontStyle: fs);
