@@ -3,8 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'theme.dart';
 
-/// Bölümler açıldığında kullanılan varsayılan yazı boyutu (ayarlardaki %85).
-const double kDefaultScale = 0.85;
+/// Bölümler açıldığında kullanılan varsayılan yazı boyutu (ayarlardaki %100).
+const double kDefaultScale = 1.0;
 
 /// Okuma tercihleri. Cihazda kalıcı saklanır (shared_preferences); uygulama yeniden açılınca korunur.
 class ReaderSettings extends ChangeNotifier {
@@ -14,7 +14,7 @@ class ReaderSettings extends ChangeNotifier {
   bool _showMeal = true;
   bool _showInfo = true;
   bool _dark = false;
-  bool _italic = true;
+  bool _italic = false;
 
   double get scale => _scale;
   bool get showMeal => _showMeal;
@@ -41,7 +41,7 @@ class ReaderSettings extends ChangeNotifier {
     _showMeal = true;
     _showInfo = true;
     _dark = false;
-    _italic = true;
+    _italic = false;
     notifyListeners();
     _save();
   }
@@ -49,22 +49,22 @@ class ReaderSettings extends ChangeNotifier {
   /// Kayıtlı tercihleri yükler; depolama kullanılamazsa varsayılanlarla devam eder.
   Future<void> load() async {
     try {
-      _scale = await _prefs.getDouble('scale') ?? kDefaultScale;
+      _scale = await _prefs.getDouble('scale_v2') ?? kDefaultScale;
       _showMeal = await _prefs.getBool('showMeal') ?? true;
       _showInfo = await _prefs.getBool('showInfo') ?? true;
       _dark = await _prefs.getBool('dark') ?? false;
-      _italic = await _prefs.getBool('italic') ?? true;
+      _italic = await _prefs.getBool('italic_v2') ?? false;
       notifyListeners();
     } catch (_) {}
   }
 
   Future<void> _save() async {
     try {
-      await _prefs.setDouble('scale', _scale);
+      await _prefs.setDouble('scale_v2', _scale);
       await _prefs.setBool('showMeal', _showMeal);
       await _prefs.setBool('showInfo', _showInfo);
       await _prefs.setBool('dark', _dark);
-      await _prefs.setBool('italic', _italic);
+      await _prefs.setBool('italic_v2', _italic);
     } catch (_) {}
   }
 }

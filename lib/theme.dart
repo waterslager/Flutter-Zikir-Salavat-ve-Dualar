@@ -44,28 +44,28 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
 
   static const light = ZikirPalette(
     dark: false,
-    paper: Color(0xFFFFF8EC),
-    card: Color(0xFFFFFFFF),
-    border: Color(0xFFF1E4C8),
-    arabicBg: Color(0xFFFFF3DA),
+    paper: Color(0xFFDFDFDA),
+    card: Color(0xFFEDEDEA),
+    border: Color(0xFFD3D0C6),
+    arabicBg: Color(0xFFF7F3E6),
     gold: Color(0xFFC8902E),
     goldSoft: Color(0xFFF0D9A0),
     medalInner: Color(0xFFFFF3D9),
     ink: Color(0xFF2B2A26),
     title: Color(0xFF1D4B43),
-    okunus: Color(0xFF1F7A52),
+    okunus: Color(0xFF17603F),
     okunusBg: Color(0xFFEEF8F0),
-    meal: Color(0xFF36587A),
+    meal: Color(0xFF2E4C6C),
     mealBg: Color(0xFFEFF4FA),
-    aside: Color(0xFF2A7AB0),
-    info: Color(0xFF7A6E55),
+    aside: Color(0xFF1F628F),
+    info: Color(0xFF5C533F),
     dailyBg: Color(0xFFFFEFC9),
     heroA: Color(0xFF1F8A70),
     heroB: Color(0xFF17695A),
     heroText: Color(0xFFFFF8EC),
     heroMuted: Color(0xFFD3F0E6),
-    thick: Color(0xFFD62828),
-    thin: Color(0xFFE8710A),
+    thick: Color(0xFFA8001C),
+    thin: Color(0xFFD35F00),
   );
 
   static const night = ZikirPalette(
@@ -151,6 +151,7 @@ class ZikirFonts {
           fontWeight: weight,
           fontStyle: style,
           height: height,
+          letterSpacing: weight == FontWeight.w400 ? -0.01 * size : 0,
           wordSpacing: wordSpacing);
     }
     return GoogleFonts.plusJakartaSans(
