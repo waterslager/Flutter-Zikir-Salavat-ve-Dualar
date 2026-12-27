@@ -73,6 +73,21 @@ class _SettingsBody extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 4),
+              Text('Türkçe yazı tipi', style: ZikirFonts.sans(13, color: p.info, height: 1.3)),
+              const SizedBox(height: 6),
+              SizedBox(
+                width: double.infinity,
+                child: SegmentedButton<bool>(
+                  showSelectedIcon: false,
+                  segments: const [
+                    ButtonSegment(value: false, label: Text('Plus Jakarta')),
+                    ButtonSegment(value: true, label: Text('Google Sans Flex')),
+                  ],
+                  selected: {settings.flex},
+                  onSelectionChanged: (v) => settings.flex = v.first,
+                ),
+              ),
+              const SizedBox(height: 10),
               Text('Türkçe yazı biçimi', style: ZikirFonts.sans(13, color: p.info, height: 1.3)),
               const SizedBox(height: 6),
               SizedBox(
