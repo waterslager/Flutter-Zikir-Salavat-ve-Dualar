@@ -44,10 +44,10 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
 
   static const light = ZikirPalette(
     dark: false,
-    paper: Color(0xFFF0EDE4),
-    card: Color(0xFFFAF8F2),
-    border: Color(0xFFE5DFCD),
-    arabicBg: Color(0xFFFFF6E3),
+    paper: Color(0xFFE4E4E1),
+    card: Color(0xFFF0F0EE),
+    border: Color(0xFFD6D5CF),
+    arabicBg: Color(0xFFFFF8E8),
     gold: Color(0xFFC8902E),
     goldSoft: Color(0xFFF0D9A0),
     medalInner: Color(0xFFFFF3D9),
@@ -64,8 +64,8 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
     heroB: Color(0xFF17695A),
     heroText: Color(0xFFFFF8EC),
     heroMuted: Color(0xFFD3F0E6),
-    thick: Color(0xFFA8001C),
-    thin: Color(0xFFD35F00),
+    thick: Color(0xFFD00000),
+    thin: Color(0xFFDB6B00),
   );
 
   static const night = ZikirPalette(
@@ -135,12 +135,20 @@ class ZikirFonts {
 
   /// Türkçe (Latin) yazı tipi seçimi (okuma ayarlarından).
   /// false: Plus Jakarta Sans (uygulamaya gömülü, internetsiz çalışır).
+  /// Varsayılan Google Sans Flex'tir.
   /// true: Google Sans Flex (google_fonts ile ilk kullanımda internetten iner).
-  static bool useFlex = false;
+  static bool useFlex = true;
 
   static const String _jakarta = 'PlusJakartaSans';
 
   static String? get latinFamily => useFlex ? GoogleFonts.googleSansFlex().fontFamily : _jakarta;
+
+  /// Renkli harfler için kalın parça. google_fonts her kalınlığı ayrı aile olarak yüklediğinden
+  /// Flex'te kalın dosya burada ayrıca istenir.
+  static TextStyle bold(TextStyle span) {
+    final b = span.copyWith(fontWeight: FontWeight.w700);
+    return useFlex ? GoogleFonts.googleSansFlex(textStyle: b) : b;
+  }
 
   static TextStyle sans(double size,
       {Color? color,

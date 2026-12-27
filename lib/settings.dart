@@ -15,12 +15,18 @@ class ReaderSettings extends ChangeNotifier {
   bool _showInfo = true;
   bool _dark = false;
   bool _italic = false;
-  bool _flex = false;
+  bool _flex = true;
+  bool _showOkunus = true;
+  bool _underline = true;
 
   double get scale => _scale;
   bool get showMeal => _showMeal;
   bool get showInfo => _showInfo;
   bool get dark => _dark;
+  bool get showOkunus => _showOkunus;
+
+  /// İnce (turuncu) harflerin altı çizili mi: renk dışında ikinci bir ayırt edici.
+  bool get underline => _underline;
 
   /// Türkçe metinler italik mi (true) düz mü (false). Başlık ve Arapça bundan etkilenmez.
   bool get italic => _italic;
@@ -30,6 +36,8 @@ class ReaderSettings extends ChangeNotifier {
 
   set flex(bool v) => _set(() => ZikirFonts.useFlex = _flex = v);
   set scale(double v) => _set(() => _scale = v);
+  set showOkunus(bool v) => _set(() => _showOkunus = v);
+  set underline(bool v) => _set(() => _underline = v);
   set showMeal(bool v) => _set(() => _showMeal = v);
   set showInfo(bool v) => _set(() => _showInfo = v);
   set dark(bool v) => _set(() => _dark = v);
@@ -43,11 +51,13 @@ class ReaderSettings extends ChangeNotifier {
 
   void reset() {
     _scale = kDefaultScale;
+    _showOkunus = true;
+    _underline = true;
     _showMeal = true;
     _showInfo = true;
     _dark = false;
     _italic = false;
-    ZikirFonts.useFlex = _flex = false;
+    ZikirFonts.useFlex = _flex = true;
     notifyListeners();
     _save();
   }
@@ -60,7 +70,9 @@ class ReaderSettings extends ChangeNotifier {
       _showInfo = await _prefs.getBool('showInfo') ?? true;
       _dark = await _prefs.getBool('dark') ?? false;
       _italic = await _prefs.getBool('italic_v2') ?? false;
-      ZikirFonts.useFlex = _flex = await _prefs.getBool('flex') ?? false;
+      ZikirFonts.useFlex = _flex = await _prefs.getBool('flex_v2') ?? true;
+      _showOkunus = await _prefs.getBool('showOkunus') ?? true;
+      _underline = await _prefs.getBool('underline') ?? true;
       notifyListeners();
     } catch (_) {}
   }
@@ -72,7 +84,9 @@ class ReaderSettings extends ChangeNotifier {
       await _prefs.setBool('showInfo', _showInfo);
       await _prefs.setBool('dark', _dark);
       await _prefs.setBool('italic_v2', _italic);
-      await _prefs.setBool('flex', _flex);
+      await _prefs.setBool('flex_v2', _flex);
+      await _prefs.setBool('showOkunus', _showOkunus);
+      await _prefs.setBool('underline', _underline);
     } catch (_) {}
   }
 }
