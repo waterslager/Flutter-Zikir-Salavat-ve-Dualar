@@ -10,9 +10,12 @@ import 'runs_text.dart';
 /// Aynı türden ardışık paragraflar (okunuş-okunuş, meal-meal) arasında boşluk yoktur;
 /// kesik çizgi (divider) aynı duânın ilişkili parçalarını ayırır.
 class DuaCardView extends StatelessWidget {
-  const DuaCardView({super.key, required this.card});
+  const DuaCardView({super.key, required this.card, required this.number});
 
   final DuaCard card;
+
+  /// Bölüm içindeki sıra numarası (geçici; düzeltme gereken duâyı bulmak için).
+  final int number;
 
   void _copy(BuildContext context) {
     Clipboard.setData(ClipboardData(text: card.copyText));
@@ -46,6 +49,8 @@ class DuaCardView extends StatelessWidget {
       children.add(w);
       last = t;
     }
+
+    children.add(Text('$number', style: ZikirFonts.sans(9, color: p.info, height: 1.2)));
 
     for (final b in card.blocks) {
       switch (b.type) {
@@ -84,7 +89,7 @@ class DuaCardView extends StatelessWidget {
         case BlockType.arabic:
           // Harekeli Arapçada satır aralığı yazı boyutunun ~2 katıdır (mushaf/kitap standardı);
           // strut tüm satırları eşit yükseklikte tutar, harekeler alt/üst satıra değmez.
-          final arStyle = ZikirFonts.arabic(14.4 * k, color: p.ink);
+          final arStyle = ZikirFonts.arabic(15.84 * k, color: p.ink);
           add(
             b.type,
             Container(
@@ -113,14 +118,16 @@ class DuaCardView extends StatelessWidget {
             ),
           );
         case BlockType.okunus:
-          add(
-            b.type,
-            RunsText(
-              runs: b.runs,
-              style: ZikirFonts.sans(14.4 * k,
-                  color: p.okunus, weight: FontWeight.w400, height: 1.25),
-            ),
-          );
+          if (s.showOkunus) {
+            add(
+              b.type,
+              RunsText(
+                runs: b.runs,
+                style: ZikirFonts.sans(14.4 * k,
+                    color: p.okunus, weight: FontWeight.w400, height: 1.25),
+              ),
+            );
+          }
         case BlockType.meal:
           if (s.showMeal) {
             add(
