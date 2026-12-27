@@ -66,7 +66,7 @@ class SectionScreen extends StatelessWidget {
                 sliver: SliverList.separated(
                   itemCount: section.cards.length,
                   separatorBuilder: (_, __) => const SizedBox(height: 10),
-                  itemBuilder: (_, i) => DuaCardView(card: section.cards[i]),
+                  itemBuilder: (_, i) => DuaCardView(card: section.cards[i], number: i + 1),
                 ),
               ),
           ],
