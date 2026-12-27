@@ -59,7 +59,7 @@ class DuaCardView extends StatelessWidget {
                   child: RunsText(
                     runs: b.runs,
                     wordItalics: true,
-                    style: ZikirFonts.sans(12 * k, weight: FontWeight.w400, color: p.thick, height: 1.25),
+                    style: ZikirFonts.sans(14.4 * k, weight: FontWeight.w400, color: p.thick, height: 1.25),
                   ),
                 ),
                 GestureDetector(
@@ -78,13 +78,13 @@ class DuaCardView extends StatelessWidget {
           if (s.showInfo) {
             add(
               b.type,
-              RunsText(runs: b.runs, style: ZikirFonts.sans(10.5 * k, color: p.info, height: 1.25)),
+              RunsText(runs: b.runs, style: ZikirFonts.sans(12.6 * k, color: p.info, height: 1.25)),
             );
           }
         case BlockType.arabic:
           // Harekeli Arapçada satır aralığı yazı boyutunun ~2 katıdır (mushaf/kitap standardı);
           // strut tüm satırları eşit yükseklikte tutar, harekeler alt/üst satıra değmez.
-          final arStyle = ZikirFonts.arabic(18 * k, color: p.ink);
+          final arStyle = ZikirFonts.arabic(14.4 * k, color: p.ink);
           add(
             b.type,
             Container(
@@ -117,7 +117,7 @@ class DuaCardView extends StatelessWidget {
             b.type,
             RunsText(
               runs: b.runs,
-              style: ZikirFonts.sans(12 * k,
+              style: ZikirFonts.sans(14.4 * k,
                   color: p.okunus, weight: FontWeight.w400, height: 1.25),
             ),
           );
@@ -127,7 +127,7 @@ class DuaCardView extends StatelessWidget {
               b.type,
               RunsText(
                 runs: b.runs,
-                style: ZikirFonts.sans(12 * k, color: p.meal, weight: FontWeight.w400, height: 1.25),
+                style: ZikirFonts.sans(14.4 * k, color: p.meal, weight: FontWeight.w400, height: 1.25),
               ),
             );
           }

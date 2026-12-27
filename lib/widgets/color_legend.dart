@@ -38,7 +38,7 @@ class ColorLegend extends StatelessWidget {
             color: p.thin,
             samples: 'h  z  s',
             title: 'İnce harfler',
-            subtitle: 'Açık kırmızı (turuncu) renk',
+            subtitle: 'Turuncu renk',
             rows: const [
               _Item('H - h', 'Ha', 'ح'),
               _Item('Z - z', 'Zel', 'ذ', peltek: true),
