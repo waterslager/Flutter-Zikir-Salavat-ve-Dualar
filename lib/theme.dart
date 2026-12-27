@@ -44,10 +44,10 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
 
   static const light = ZikirPalette(
     dark: false,
-    paper: Color(0xFFDFDFDA),
-    card: Color(0xFFEDEDEA),
-    border: Color(0xFFD3D0C6),
-    arabicBg: Color(0xFFF7F3E6),
+    paper: Color(0xFFF0EDE4),
+    card: Color(0xFFFAF8F2),
+    border: Color(0xFFE5DFCD),
+    arabicBg: Color(0xFFFFF6E3),
     gold: Color(0xFFC8902E),
     goldSoft: Color(0xFFF0D9A0),
     medalInner: Color(0xFFFFF3D9),
@@ -133,9 +133,14 @@ class ZikirFonts {
     return GoogleFonts.scheherazadeNew(fontSize: size, height: 2.1, color: color, letterSpacing: 0);
   }
 
-  /// Türkçe (Latin) metin yazı tipi: yalnızca Plus Jakarta Sans (seçenek yok). Yazı tipi dosyaları
-  /// uygulamaya gömülüdür (assets/fonts, OFL lisansı), internet gerekmez.
-  static const String? customLatinFamily = 'PlusJakartaSans';
+  /// Türkçe (Latin) yazı tipi seçimi (okuma ayarlarından).
+  /// false: Plus Jakarta Sans (uygulamaya gömülü, internetsiz çalışır).
+  /// true: Google Sans Flex (google_fonts ile ilk kullanımda internetten iner).
+  static bool useFlex = false;
+
+  static const String _jakarta = 'PlusJakartaSans';
+
+  static String? get latinFamily => useFlex ? GoogleFonts.googleSansFlex().fontFamily : _jakarta;
 
   static TextStyle sans(double size,
       {Color? color,
@@ -143,24 +148,15 @@ class ZikirFonts {
       FontStyle style = FontStyle.normal,
       double height = 1.5,
       double wordSpacing = 0.0}) {
-    if (customLatinFamily != null) {
-      return TextStyle(
-          fontFamily: customLatinFamily,
-          fontSize: size,
-          color: color,
-          fontWeight: weight,
-          fontStyle: style,
-          height: height,
-          letterSpacing: weight == FontWeight.w400 ? -0.01 * size : 0,
-          wordSpacing: wordSpacing);
-    }
-    return GoogleFonts.plusJakartaSans(
+    final base = TextStyle(
         fontSize: size,
         color: color,
         fontWeight: weight,
         fontStyle: style,
         height: height,
+        letterSpacing: weight == FontWeight.w400 ? -0.01 * size : 0,
         wordSpacing: wordSpacing);
+    return useFlex ? GoogleFonts.googleSansFlex(textStyle: base) : base.copyWith(fontFamily: _jakarta);
   }
 }
 
@@ -185,7 +181,7 @@ class ZikirTheme {
         titleTextStyle: ZikirFonts.sans(15, weight: FontWeight.w500, color: p.title),
       ),
       textTheme:
-          (dark ? ThemeData.dark().textTheme : ThemeData.light().textTheme).apply(fontFamily: 'PlusJakartaSans'),
+          (dark ? ThemeData.dark().textTheme : ThemeData.light().textTheme).apply(fontFamily: ZikirFonts.latinFamily),
       dividerColor: p.border,
     );
   }

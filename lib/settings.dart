@@ -15,6 +15,7 @@ class ReaderSettings extends ChangeNotifier {
   bool _showInfo = true;
   bool _dark = false;
   bool _italic = false;
+  bool _flex = false;
 
   double get scale => _scale;
   bool get showMeal => _showMeal;
@@ -24,6 +25,10 @@ class ReaderSettings extends ChangeNotifier {
   /// Türkçe metinler italik mi (true) düz mü (false). Başlık ve Arapça bundan etkilenmez.
   bool get italic => _italic;
 
+  /// Google Sans Flex (true) ya da Plus Jakarta Sans (false).
+  bool get flex => _flex;
+
+  set flex(bool v) => _set(() => ZikirFonts.useFlex = _flex = v);
   set scale(double v) => _set(() => _scale = v);
   set showMeal(bool v) => _set(() => _showMeal = v);
   set showInfo(bool v) => _set(() => _showInfo = v);
@@ -42,6 +47,7 @@ class ReaderSettings extends ChangeNotifier {
     _showInfo = true;
     _dark = false;
     _italic = false;
+    ZikirFonts.useFlex = _flex = false;
     notifyListeners();
     _save();
   }
@@ -54,6 +60,7 @@ class ReaderSettings extends ChangeNotifier {
       _showInfo = await _prefs.getBool('showInfo') ?? true;
       _dark = await _prefs.getBool('dark') ?? false;
       _italic = await _prefs.getBool('italic_v2') ?? false;
+      ZikirFonts.useFlex = _flex = await _prefs.getBool('flex') ?? false;
       notifyListeners();
     } catch (_) {}
   }
@@ -65,6 +72,7 @@ class ReaderSettings extends ChangeNotifier {
       await _prefs.setBool('showInfo', _showInfo);
       await _prefs.setBool('dark', _dark);
       await _prefs.setBool('italic_v2', _italic);
+      await _prefs.setBool('flex', _flex);
     } catch (_) {}
   }
 }
