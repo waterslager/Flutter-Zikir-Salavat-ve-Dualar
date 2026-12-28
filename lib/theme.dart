@@ -44,9 +44,9 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
 
   static const light = ZikirPalette(
     dark: false,
-    paper: Color(0xFFE4E4E1),
-    card: Color(0xFFF0F0EE),
-    border: Color(0xFFD6D5CF),
+    paper: Color(0xFFE3DFD8),
+    card: Color(0xFFF0EDE8),
+    border: Color(0xFFD8D2C8),
     arabicBg: Color(0xFFFFF8E8),
     gold: Color(0xFFC8902E),
     goldSoft: Color(0xFFF0D9A0),
