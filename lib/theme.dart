@@ -32,6 +32,8 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
     required this.heroMuted,
     required this.thick,
     required this.thin,
+    required this.back,
+    required this.onBack,
   });
 
   final bool dark;
@@ -41,6 +43,9 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
 
   /// Kalın harf (kırmızı) ve ince harf (turuncu).
   final Color thick, thin;
+
+  /// Ana sayfa ve bölüm sayfasının zemini ile üstündeki yazı/simge rengi.
+  final Color back, onBack;
 
   static const light = ZikirPalette(
     dark: false,
@@ -66,6 +71,8 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
     heroMuted: Color(0xFFD3F0E6),
     thick: Color(0xFFD00000),
     thin: Color(0xFFDB6B00),
+    back: Color(0xFF1F2A44),
+    onBack: Color(0xFFF3EBD6),
   );
 
   static const night = ZikirPalette(
@@ -92,6 +99,8 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
     heroMuted: Color(0xFFBFE3D8),
     thick: Color(0xFFFF6B6B),
     thin: Color(0xFFFFA630),
+    back: Color(0xFF10292C),
+    onBack: Color(0xFFF6DD9A),
   );
 
   static ZikirPalette of(BuildContext context) =>
