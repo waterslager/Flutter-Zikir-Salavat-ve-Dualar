@@ -80,6 +80,8 @@ LATIN_RULES = [
     ('ek30', 'tadını tattır', 'tadını tattır.', 'Yazım: tadını tattır -> tadını tattır.'),
     ('ek31', 'Allâh’ım! Senin verdiğini engelleyecek', 'Allâh’tan başka ilâh yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır ve O her şeye kadirdir. Allâh’ım! Senin verdiğini engelleyecek', 'Yazım: Allâh’ım! Senin verdiğini engelleyecek -> Allâh’tan başka ilâh yoktur, O tektir, ortağı yoktur. Mülk O’nundur, hamd O’nadır ve O her şeye kadirdir. Allâh’ım! Senin verdiğini engelleyecek'),
     ('ek-buhari', 'Sahîh el-Buhârî', 'Sahîh-i Buhârî', 'Kaynak adı tek biçim'),
+    ('ek-allah', 'Allah’ım! Kederden', 'Allâh’ım! Kederden', 'Yazım: Allah -> Allâh'),
+    ('ek-buhari2', 'Sahîh-i Buhâri', 'Sahîh-i Buhârî', 'Yazım: Buhâri -> Buhârî'),
 ]
 
 

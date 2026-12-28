@@ -28,6 +28,8 @@ DÜZELTME RAPORU (Word -> uygulama). Word dosyası değişmez; düzeltmeler dön
     1 x ek11: Yazım: limā -> limâ
     1 x ek13: Yazım: Rabbim! doğrusu -> Rabbim! Doğrusu
     1 x ek14: Yazım: Peygamberimiz (s.a.v.) sıkıntı -> Peygamberimiz’in (s.a.v.) sıkıntı
+    1 x ek-allah: Yazım: Allah -> Allâh
+    1 x ek-buhari2: Yazım: Buhâri -> Buhârî
     1 x ek15: Yazım: Allâh’ım! beni, anne -> Allâh’ım! Beni, anne
     1 x ek16: Yazım: Hadis alimi -> Hadis âlimi
     1 x ek2: Yazım: (Gıybet, İftira ile -> Gıybet, İftira ile
@@ -101,6 +103,8 @@ Ayrıntı (rozet / kart / blok / kural / bağlam):
   namazdan-sonra-dua #9 meal [ek13] ...Rabbim! doğrusu gerçekt...  =>  Rabbim! Doğrusu
   namazdan-sonra-dua #10 arabic [lafza-allah] ...لَى اللّٰهِ ❁...  =>  لَّه
   namazdan-sonra-dua #11 title [ek14] ...Peygamberimiz (s.a.v.) sıkıntı ve borç...  =>  Peygamberimiz’in (s.a.v.) sıkıntı
+  namazdan-sonra-dua #11 meal [ek-allah] ...Allah’ım! Kederden ve üzün...  =>  Allâh’ım! Kederden
+  namazdan-sonra-dua #11 source [ek-buhari2] ...Sahîh-i Buhâri...  =>  Sahîh-i Buhârî
   namazdan-sonra-dua #12 arabic [lafza-allah] ...اَللّٰهُمَّ ا...  =>  لَّه
   namazdan-sonra-dua #12 arabic [alif-fetha-lam] ...مَاتِ اَلْأَحْ...  =>  ا
   namazdan-sonra-dua #12 arabic [alif-fetha-lam] ...اَللَّهُ...  =>  ا
