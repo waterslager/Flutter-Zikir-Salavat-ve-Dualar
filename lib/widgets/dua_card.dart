@@ -63,7 +63,7 @@ class DuaCardView extends StatelessWidget {
                 Expanded(
                   child: RunsText(
                     runs: b.runs,
-                    style: ZikirFonts.sans(13 * k, weight: FontWeight.w500, color: p.thick, height: 1.25),
+                    style: ZikirFonts.sans(12 * k, weight: FontWeight.w500, color: p.thick, height: 1.25),
                   ),
                 ),
                 GestureDetector(
@@ -82,7 +82,8 @@ class DuaCardView extends StatelessWidget {
           if (s.showInfo) {
             add(
               b.type,
-              RunsText(runs: b.runs, style: ZikirFonts.sans(12.6 * k, color: p.info, height: 1.25)),
+              RunsText(
+                  runs: b.runs, uniform: true, style: ZikirFonts.sans(11.5 * k, color: p.info, height: 1.25)),
             );
           }
         case BlockType.arabic:

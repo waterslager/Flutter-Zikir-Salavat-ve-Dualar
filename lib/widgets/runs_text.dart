@@ -18,6 +18,7 @@ class RunsText extends StatelessWidget {
     this.locale,
     this.strutStyle,
     this.arabic = false,
+    this.uniform = false,
   });
 
   final List<RunSpan> runs;
@@ -28,6 +29,9 @@ class RunsText extends StatelessWidget {
   final StrutStyle? strutStyle;
   final bool arabic;
 
+  /// true: bütün parçalar aynı renk ve kalınlıkta (gri kaynak/açıklama notları).
+  final bool uniform;
+
   @override
   Widget build(BuildContext context) {
     final p = ZikirPalette.of(context);
@@ -36,6 +40,7 @@ class RunsText extends StatelessWidget {
 
     TextStyle styleFor(RunSpan r) {
       final fs = !arabic && settings.italic ? FontStyle.italic : FontStyle.normal;
+      if (uniform) return TextStyle(fontStyle: fs);
       if (r.color != null) {
         final color = p.emphasis(r.color!);
         final span = TextStyle(color: color, fontStyle: fs);
