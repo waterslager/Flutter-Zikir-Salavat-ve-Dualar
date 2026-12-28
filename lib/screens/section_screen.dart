@@ -16,6 +16,7 @@ class SectionScreen extends StatelessWidget {
     final settings = ReaderScope.of(context);
     final p = ZikirPalette.of(context);
     return Scaffold(
+      backgroundColor: p.back,
       // Yan çevirmede çentik ve alt gezinme çubuğu alanına taşmamak için güvenli alan.
       body: SafeArea(
         top: false,
@@ -23,6 +24,8 @@ class SectionScreen extends StatelessWidget {
           slivers: [
             SliverAppBar(
               pinned: true,
+              backgroundColor: p.back,
+              foregroundColor: p.onBack,
               actions: [
                 IconButton(
                   tooltip: settings.dark ? 'Gündüz teması' : 'Gece teması',
@@ -42,7 +45,7 @@ class SectionScreen extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
                 child: Text(
                   section.title,
-                  style: ZikirFonts.sans(14, weight: FontWeight.w500, color: p.title, height: 1.25),
+                  style: ZikirFonts.sans(14, weight: FontWeight.w500, color: p.onBack, height: 1.25),
                 ),
               ),
             ),
@@ -55,7 +58,7 @@ class SectionScreen extends StatelessWidget {
                     child: Text(
                       'Bu bölümün duâları yakında eklenecek.',
                       textAlign: TextAlign.center,
-                      style: ZikirFonts.sans(14, color: p.info, weight: FontWeight.w500),
+                      style: ZikirFonts.sans(14, color: p.onBack, weight: FontWeight.w500),
                     ),
                   ),
                 ),

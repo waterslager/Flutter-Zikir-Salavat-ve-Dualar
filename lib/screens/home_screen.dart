@@ -24,7 +24,11 @@ class HomeScreen extends StatelessWidget {
     final settings = ReaderScope.of(context);
     final p = ZikirPalette.of(context);
     return Scaffold(
+      backgroundColor: p.back,
       appBar: AppBar(
+        backgroundColor: p.back,
+        foregroundColor: p.onBack,
+        titleTextStyle: ZikirFonts.sans(15, weight: FontWeight.w500, color: p.onBack),
         leadingWidth: 64,
         leading: Padding(
           padding: const EdgeInsets.only(left: 16),
