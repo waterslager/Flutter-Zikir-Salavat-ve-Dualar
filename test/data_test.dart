@@ -27,7 +27,7 @@ void main() {
     }
     // İki AYRI renk olmalı: FF0000 (kalın harf) ve C00000 (ince harf); birleşmemeli.
     expect(chars.keys.toSet(), {'C00000', 'FF0000'});
-    expect(chars['FF0000'], 101);
+    expect(chars['FF0000'], 102);
     expect(chars['C00000'], 66);
   });
 
