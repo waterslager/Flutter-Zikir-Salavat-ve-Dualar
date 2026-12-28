@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../settings.dart';
 import '../theme.dart';
 
 /// Renk rehberi: iki vurgu rengini ve hangi Arapça harfe karşılık geldiğini gösterir.
@@ -79,7 +78,6 @@ class _Group extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = ZikirPalette.of(context);
-    final underline = color == p.thin && ReaderScope.of(context).underline;
     final muted = ZikirFonts.sans(13, color: p.info, height: 1.3);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,8 +86,7 @@ class _Group extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(samples,
-                style: ZikirFonts.sans(19, color: color, weight: FontWeight.w700, height: 1.2)
-                    .copyWith(decoration: underline ? TextDecoration.underline : null, decorationColor: color)),
+                style: ZikirFonts.sans(19, color: color, weight: FontWeight.w700, height: 1.2)),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -111,8 +108,7 @@ class _Group extends StatelessWidget {
                 children: [
                   TextSpan(
                       text: r.letters,
-                      style: ZikirFonts.sans(14, color: color, weight: FontWeight.w700, height: 1.3)
-                          .copyWith(decoration: underline ? TextDecoration.underline : null, decorationColor: color)),
+                      style: ZikirFonts.sans(14, color: color, weight: FontWeight.w700, height: 1.3)),
                   TextSpan(text: ' / ${r.name} (', style: muted),
                   TextSpan(text: r.arabic, style: ZikirFonts.arabic(16, color: p.ink).copyWith(height: 1.3)),
                   TextSpan(text: ')${r.peltek ? ' Peltek' : ''}', style: muted),

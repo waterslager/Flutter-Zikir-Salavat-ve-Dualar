@@ -42,12 +42,6 @@ class _SettingsBody extends StatelessWidget {
               Text('Okuma ayarları',
                   style: ZikirFonts.sans(18, weight: FontWeight.w700, color: p.title)),
               const SizedBox(height: 8),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('Türkçe okunuşu göster'),
-                value: settings.showOkunus,
-                onChanged: (v) => settings.showOkunus = v,
-              ),
               SizedBox(
                 width: double.infinity,
                 child: SegmentedButton<bool>(
@@ -110,9 +104,9 @@ class _SettingsBody extends StatelessWidget {
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('İnce harflerin altını çiz'),
-                value: settings.underline,
-                onChanged: (v) => settings.underline = v,
+                title: const Text('Türkçe okunuşu göster'),
+                value: settings.showOkunus,
+                onChanged: (v) => settings.showOkunus = v,
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
