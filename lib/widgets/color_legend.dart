@@ -86,7 +86,7 @@ class _Group extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(samples,
-                style: ZikirFonts.sans(19, color: color, weight: FontWeight.w700, height: 1.2)),
+                style: ZikirFonts.sans(19, color: color, weight: FontWeight.w500, height: 1.2)),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -108,7 +108,7 @@ class _Group extends StatelessWidget {
                 children: [
                   TextSpan(
                       text: r.letters,
-                      style: ZikirFonts.sans(14, color: color, weight: FontWeight.w700, height: 1.3)),
+                      style: ZikirFonts.sans(14, color: color, weight: FontWeight.w500, height: 1.3)),
                   TextSpan(text: ' / ${r.name} (', style: muted),
                   TextSpan(text: r.arabic, style: ZikirFonts.arabic(16, color: p.ink).copyWith(height: 1.3)),
                   TextSpan(text: ')${r.peltek ? ' Peltek' : ''}', style: muted),

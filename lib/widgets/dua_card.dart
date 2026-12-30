@@ -149,7 +149,7 @@ class DuaCardView extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.fromLTRB(14, 10, 12, 12),
         decoration: BoxDecoration(
-          color: p.card,
+          color: p.duaCard,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(color: p.border),
           boxShadow: p.dark
