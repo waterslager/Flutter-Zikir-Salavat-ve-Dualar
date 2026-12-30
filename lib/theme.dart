@@ -35,6 +35,7 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
     required this.back,
     required this.onBack,
     required this.green,
+    required this.duaCard,
   });
 
   final bool dark;
@@ -50,6 +51,9 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
 
   /// Metin içindeki yeşil kelimeler: ana yazıdan net ayrılan canlı yeşil.
   final Color green;
+
+  /// Duâ kartının zemini (ayar penceresi ve ana sayfa bundan etkilenmez).
+  final Color duaCard;
 
   static const light = ZikirPalette(
     dark: false,
@@ -67,7 +71,7 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
     meal: Color(0xFF2E4C6C),
     mealBg: Color(0xFFEFF4FA),
     aside: Color(0xFF1F628F),
-    info: Color(0xFF5C533F),
+    info: Color(0xFF4F4734),
     dailyBg: Color(0xFFFFEFC9),
     heroA: Color(0xFF1F8A70),
     heroB: Color(0xFF17695A),
@@ -78,6 +82,7 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
     back: Color(0xFF1F2A44),
     onBack: Color(0xFFF3EBD6),
     green: Color(0xFF008A37),
+    duaCard: Color(0xFFBEDBB8),
   );
 
   static const night = ZikirPalette(
@@ -107,6 +112,7 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
     back: Color(0xFF10292C),
     onBack: Color(0xFFF6DD9A),
     green: Color(0xFF4EEB7E),
+    duaCard: Color(0xFF17383C),
   );
 
   static ZikirPalette of(BuildContext context) =>
@@ -158,10 +164,10 @@ class ZikirFonts {
 
   static String? get latinFamily => useFlex ? GoogleFonts.googleSansFlex().fontFamily : _jakarta;
 
-  /// Renkli harfler için kalın parça. google_fonts her kalınlığı ayrı aile olarak yüklediğinden
+  /// Renkli harfler için orta kalın parça. google_fonts her kalınlığı ayrı aile olarak yüklediğinden
   /// Flex'te kalın dosya burada ayrıca istenir.
   static TextStyle bold(TextStyle span) {
-    final b = span.copyWith(fontWeight: FontWeight.w700);
+    final b = span.copyWith(fontWeight: FontWeight.w500);
     return useFlex ? GoogleFonts.googleSansFlex(textStyle: b) : b;
   }
 
