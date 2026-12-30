@@ -49,10 +49,7 @@ class RunsText extends StatelessWidget {
       }
       if (r.aside) return TextStyle(color: p.aside, fontStyle: fs);
       if (r.plain) return TextStyle(color: p.ink, fontStyle: fs);
-      if (r.green) {
-        final span = TextStyle(color: p.green, fontStyle: fs);
-        return arabic ? span : ZikirFonts.bold(span);
-      }
+      if (r.green) return TextStyle(color: p.green, fontStyle: fs);
       return TextStyle(fontStyle: fs);
     }
 
