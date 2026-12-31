@@ -59,7 +59,7 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
     paper: Color(0xFFE3DFD8),
     card: Color(0xFFF0EDE8),
     border: Color(0xFFD8D2C8),
-    arabicBg: Color(0xFFFFF3DD),
+    arabicBg: Color(0xFFFCEBC4),
     gold: Color(0xFFC8902E),
     goldSoft: Color(0xFFF0D9A0),
     ink: Color(0xFF2B2A26),
