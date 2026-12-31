@@ -1,3 +1,5 @@
+import 'dart:ui' show FontFeature;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -59,7 +61,7 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
     paper: Color(0xFFE3DFD8),
     card: Color(0xFFF0EDE8),
     border: Color(0xFFD8D2C8),
-    arabicBg: Color(0xFFFCEBC4),
+    arabicBg: Color(0xFFFFF2D9),
     gold: Color(0xFFC8902E),
     goldSoft: Color(0xFFF0D9A0),
     ink: Color(0xFF2B2A26),
@@ -143,18 +145,15 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
 }
 
 class ZikirFonts {
-  /// Kendi Arapça fontunu pubspec.yaml'a ekledikten sonra ailesinin adını yaz.
-  /// null ise "Scheherazade New" kullanılır: harekeli Arapçayı (şedde, sükûn, Kur'an
-  /// işaretleri) doğru konumlandıran, renkli olmayan bir Nesih fontudur.
-  static const String? customArabicFamily = null;
-
-  static TextStyle arabic(double size, {Color? color}) {
-    if (customArabicFamily != null) {
-      return TextStyle(
-          fontFamily: customArabicFamily, fontSize: size, height: 2.1, color: color, letterSpacing: 0);
-    }
-    return GoogleFonts.scheherazadeNew(fontSize: size, height: 2.1, color: color, letterSpacing: 0);
-  }
+  /// Gömülü Scheherazade New (SIL özgün dosyası). Google Fonts sürümünde cv62 bulunmadığı için
+  /// internetten indirilmez. cv62=1: şeddeli harfin esresi harfin altına yazılır.
+  static TextStyle arabic(double size, {Color? color}) => TextStyle(
+      fontFamily: 'ScheherazadeNew',
+      fontSize: size,
+      height: 2.1,
+      color: color,
+      letterSpacing: 0,
+      fontFeatures: const [FontFeature('cv62', 1)]);
 
   /// Türkçe (Latin) yazı tipi (okuma ayarlarından). Plus Jakarta Sans uygulamaya gömülüdür;
   /// Google Sans Flex (varsayılan) ve Inter google_fonts ile ilk kullanımda internetten iner.
