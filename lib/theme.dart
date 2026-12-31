@@ -76,7 +76,7 @@ class ZikirPalette extends ThemeExtension<ZikirPalette> {
     back: Color(0xFF52AB5C),
     onBack: Color(0xFF10241A),
     green: Color(0xFF008A37),
-    duaCard: Color(0xFFFFFFFF),
+    duaCard: Color(0xFFBEDBB8),
   );
 
   static const night = ZikirPalette(
