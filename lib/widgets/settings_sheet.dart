@@ -77,14 +77,15 @@ class _SettingsBody extends StatelessWidget {
               const SizedBox(height: 6),
               SizedBox(
                 width: double.infinity,
-                child: SegmentedButton<bool>(
+                child: SegmentedButton<LatinFont>(
                   showSelectedIcon: false,
                   segments: const [
-                    ButtonSegment(value: false, label: Text('Plus Jakarta')),
-                    ButtonSegment(value: true, label: Text('Google Sans Flex')),
+                    ButtonSegment(value: LatinFont.jakarta, label: Text('Jakarta')),
+                    ButtonSegment(value: LatinFont.flex, label: Text('Sans Flex')),
+                    ButtonSegment(value: LatinFont.inter, label: Text('Inter')),
                   ],
-                  selected: {settings.flex},
-                  onSelectionChanged: (v) => settings.flex = v.first,
+                  selected: {settings.font},
+                  onSelectionChanged: (v) => settings.font = v.first,
                 ),
               ),
               const SizedBox(height: 10),
