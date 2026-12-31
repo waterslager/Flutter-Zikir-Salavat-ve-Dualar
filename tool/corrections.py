@@ -13,12 +13,12 @@ FATHA, DAMMA, KASRA, SHADDA, SUKUN, DAGGER = '\u064E', '\u064F', '\u0650', '\u06
 
 # (kimlik, desen, yerine, açıklama). Word'deki baskın sıra: önce şedde, sonra hareke.
 ARABIC_RULES = [
-    ('lafza-allah', r'\u0644\u0651\u0670?\u0647', '\u0644' + SHADDA + FATHA + '\u0647',
-     'الله lafzı: ikinci lam üzerinde şedde + fetha (Kur\'an yazımı; "لّٰه"/"لّه" biçimi düzeltildi)'),
+    ('lafza-allah', r'\u0644\u0651[\u064E\u0670]?(?=\u0647)', '\u0644' + SHADDA + DAGGER,
+     'الله lafzı: ikinci lam üzerinde şedde + hançer elif (اللّٰه)'),
     ('humma-fetha', r'(\u0647\u064F\u0645\u0651)(?![\u064E\u064F\u0650])', r'\1' + FATHA,
      'اللَّهُمَّ: mim üzerindeki şeddeye eksik fetha eklendi'),
-    ('alif-fetha-lam', r'(?<![\u0621-\u064A])\u0627\u064E(?=\u0644)', '\u0627',
-     'Söz başındaki "ال" takısında elif üzerinde hareke olmaz (اَلْ -> الْ)'),
+    ('bas-elif-fetha', r'((?:^|[\n.:؟!❁*]) *)\u0627(?=\u0644)', r'\1' + '\u0627' + FATHA,
+     'Satır ve söz başındaki "ال" elifine fetha (اَلْ); Word\'deki hareke silinmez'),
     ('ilah-hancer', r'(\u0625\u0650\u0644)\u0670', r'\1' + FATHA + DAGGER,
      'إِلَٰهَ: lam üzerine fetha eklendi (Kur\'an yazımı)'),
     ('rahman-hancer', r'\u0645\u0670\u0646', '\u0645' + FATHA + DAGGER + '\u0646',
