@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'theme.dart';
@@ -15,7 +16,7 @@ class ReaderSettings extends ChangeNotifier {
   bool _showInfo = true;
   bool _dark = false;
   bool _italic = false;
-  bool _flex = true;
+  LatinFont _font = LatinFont.flex;
   bool _showOkunus = true;
 
   double get scale => _scale;
@@ -27,10 +28,10 @@ class ReaderSettings extends ChangeNotifier {
   /// Türkçe metinler (başlıklar dahil) italik mi (true) düz mü (false). Arapça bundan etkilenmez.
   bool get italic => _italic;
 
-  /// Google Sans Flex (true) ya da Plus Jakarta Sans (false).
-  bool get flex => _flex;
+  /// Türkçe metinlerin yazı tipi.
+  LatinFont get font => _font;
 
-  set flex(bool v) => _set(() => ZikirFonts.useFlex = _flex = v);
+  set font(LatinFont v) => _set(() => ZikirFonts.latin = _font = v);
   set scale(double v) => _set(() => _scale = v);
   set showOkunus(bool v) => _set(() => _showOkunus = v);
   set showMeal(bool v) => _set(() => _showMeal = v);
@@ -51,7 +52,7 @@ class ReaderSettings extends ChangeNotifier {
     _showInfo = true;
     _dark = false;
     _italic = false;
-    ZikirFonts.useFlex = _flex = true;
+    ZikirFonts.latin = _font = LatinFont.flex;
     notifyListeners();
     _save();
   }
@@ -64,7 +65,10 @@ class ReaderSettings extends ChangeNotifier {
       _showInfo = await _prefs.getBool('showInfo') ?? true;
       _dark = await _prefs.getBool('dark') ?? false;
       _italic = await _prefs.getBool('italic_v2') ?? false;
-      ZikirFonts.useFlex = _flex = await _prefs.getBool('flex_v2') ?? true;
+      final font = await _prefs.getString('font');
+      // 'flex_v2': önceki sürümde kaydedilen seçim korunur.
+      final old = await _prefs.getBool('flex_v2') ?? true;
+      ZikirFonts.latin = _font = LatinFont.values.asNameMap()[font] ?? (old ? LatinFont.flex : LatinFont.jakarta);
       _showOkunus = await _prefs.getBool('showOkunus') ?? true;
       notifyListeners();
     } catch (_) {}
@@ -77,7 +81,7 @@ class ReaderSettings extends ChangeNotifier {
       await _prefs.setBool('showInfo', _showInfo);
       await _prefs.setBool('dark', _dark);
       await _prefs.setBool('italic_v2', _italic);
-      await _prefs.setBool('flex_v2', _flex);
+      await _prefs.setString('font', _font.name);
       await _prefs.setBool('showOkunus', _showOkunus);
     } catch (_) {}
   }
@@ -114,7 +118,13 @@ class ZikirScope extends StatelessWidget {
         settings: settings,
         child: ListenableBuilder(
           listenable: settings,
-          builder: (_, c) => Theme(data: ZikirTheme.build(dark: settings.dark), child: c!),
+          builder: (_, c) {
+            final theme = ZikirTheme.build(dark: settings.dark);
+            return AnnotatedRegion<SystemUiOverlayStyle>(
+              value: theme.extension<ZikirPalette>()!.systemBars,
+              child: Theme(data: theme, child: c!),
+            );
+          },
           child: child,
         ),
       );
