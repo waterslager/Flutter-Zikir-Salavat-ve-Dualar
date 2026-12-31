@@ -72,20 +72,14 @@ Tasarım serbesttir, bu ayrım değişmez. Renkler `lib/theme.dart` içindeki `Z
 `test/data_test.dart` verideki iki ayrı rengi ve harf sayılarını doğrular.
 
 ## Arapça font ve yön
-Varsayılan font **Scheherazade New** (harekeli Arapçayı ve Kur'an işaretlerini doğru konumlandırır,
-renkli değildir). Arapça metinler `Directionality(rtl)` + `locale: ar` ile çizilir; ekstra RTL paketi gerekmez.
-Yayın için fontları uygulamaya gömmek (internet gerektirmesin) en sağlamı:
-`assets/google_fonts/` altına ScheherazadeNew, NotoSerif ve Nunito `.ttf` dosyalarını koyup
-pubspec `assets:` listesine ekleyin ve `main()` içinde `GoogleFonts.config.allowRuntimeFetching = false;` yapın.
+Arapça yazı tipi uygulamaya gömülü **Scheherazade New**'dur (`assets/fonts/`, SIL özgün dosyası, OFL).
+`cv62=1` ile şeddeli harfin esresi harfin altına yazılır; Google Fonts sürümünde bu seçenek yoktur.
+Arapça metinler `Directionality(rtl)` + `locale: ar` ile çizilir; ekstra RTL paketi gerekmez.
 
 ## Mağaza (Google Play)
 `store/play_icon_512.png` Play Store simgesidir (512x512).
 
-## Kendi Arapça fontun
-`pubspec.yaml` içindeki `fonts:` bloğunu aç, `.ttf`'yi `assets/fonts/` altına koy,
-`lib/theme.dart` içinde `ZikirFonts.customArabicFamily`'yi font adıyla doldur.
-
 ## Başka projeye (Diyanet namaz uygulaması) entegrasyon
-`lib/` + `assets/data/duas.json` + `google_fonts` bağımlılığı taşınır; ekran açmak için
+`lib/` + `assets/data/duas.json` + `assets/fonts/` (pubspec `fonts:` tanımlarıyla) + `google_fonts` bağımlılığı taşınır; ekran açmak için
 `Navigator.push(context, MaterialPageRoute(builder: (_) => const ZikirDuaEntry()))`.
 Modül kendi temasını ve ayarlarını getirir, host temasını etkilemez.

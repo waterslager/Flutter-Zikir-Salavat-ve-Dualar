@@ -45,15 +45,9 @@ flutter:
         - asset: assets/fonts/PlusJakartaSans-BoldItalic.ttf
           weight: 700
           style: italic
-
-  # Kendi Arapça (mushaf) fontunu eklemek için:
-  # 1) .ttf dosyasını assets/fonts/ altına koy
-  # 2) aşağıdaki bloğun yorumunu kaldır
-  # 3) lib/theme.dart içinde ZikirFonts.customArabicFamily = 'MushafArabic' yap
-  # fonts:
-  #   - family: MushafArabic
-  #     fonts:
-  #       - asset: assets/fonts/MushafArabic.ttf
+    - family: ScheherazadeNew
+      fonts:
+        - asset: assets/fonts/ScheherazadeNew-Regular.ttf
 
 # Uygulama simgesi (APK): assets/icon/app_icon.png (1024x1024) koyduktan sonra
 #   dart run flutter_launcher_icons
