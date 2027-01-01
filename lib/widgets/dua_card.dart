@@ -63,9 +63,10 @@ class DuaCardView extends StatelessWidget {
                 Expanded(
                   child: RunsText(
                     runs: b.runs,
-                    style: ZikirFonts.sans(12 * k, weight: FontWeight.w500, color: p.thick, height: 1.25),
+                    style: ZikirFonts.sans(10 * k, weight: FontWeight.w500, color: p.thick, height: 1.25),
                   ),
                 ),
+                if (identical(b, card.blocks.first))
                 GestureDetector(
                   onTap: () => _copy(context),
                   behavior: HitTestBehavior.opaque,
@@ -89,7 +90,7 @@ class DuaCardView extends StatelessWidget {
         case BlockType.arabic:
           // Harekeli Arapçada satır aralığı yazı boyutunun ~2 katıdır (mushaf/kitap standardı);
           // strut tüm satırları eşit yükseklikte tutar, harekeler alt/üst satıra değmez.
-          final arStyle = ZikirFonts.arabic(15.84 * k, color: p.ink);
+          final arStyle = ZikirFonts.arabic(19 * k, color: p.ink);
           add(
             b.type,
             Container(
