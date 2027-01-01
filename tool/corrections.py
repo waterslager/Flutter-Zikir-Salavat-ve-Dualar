@@ -37,6 +37,17 @@ ARABIC_RULES = [
 
 # (kimlik, aranan, yerine, açıklama): düz metin değişimi
 LATIN_RULES = [
+    ('nesai-a', 'Nesaî', 'Nesâî', 'Yazım: Nesaî -> Nesâî'),
+    ('tirmizi', 'Tirmizi,', 'Tirmizî,', 'Yazım: Tirmizi -> Tirmizî'),
+    ('z1', 'Bi başka', 'Bir başka', 'Yazım: Bi başka -> Bir başka'),
+    ('z2', 'Rabbül-melâiketihî', 'Rabbü’l-melâiketi', 'Yazım: Rabbül-melâiketihî -> Rabbü’l-melâiketi'),
+    ('z3', 'iki cümle. Sahîh', 'iki cümle.” Sahîh', 'Yazım: iki cümle. Sahîh -> iki cümle.” Sahîh'),
+    ('z4', "lehü'l-hâmdü", "lehü'l-hamdü", "Yazım: lehü'l-hâmdü -> lehü'l-hamdü"),
+    ('z5', 'lehü’l-hâmdü', 'lehü’l-hamdü', 'Yazım: lehü’l-hâmdü -> lehü’l-hamdü'),
+    ('z6', 'ecir’nî', 'ecirnî', 'Yazım: ecir’nî -> ecirnî'),
+    ('z7', 'eb’râr', 'ebrâr', 'Yazım: eb’râr -> ebrâr'),
+    ('z8', 'okuyuncada', 'okuyunca da', 'Yazım: okuyuncada -> okuyunca da'),
+    ('z9', 'Allâh’ım! kusurlarımı', 'Allâh’ım! Kusurlarımı', 'Yazım: Allâh’ım! kusurlarımı -> Allâh’ım! Kusurlarımı'),
     ('kesme-isareti', "'", '\u2019', "Düz kesme işareti (') -> tipografik kesme işareti (’), metnin geri kalanıyla aynı"),
     ('afini', 've afinî', 've âfinî', 'عافني: uzun â (âfinî)'),
     ('afiyet', 'afiyete', 'âfiyete', 'العافية: uzun â (âfiyete)'),

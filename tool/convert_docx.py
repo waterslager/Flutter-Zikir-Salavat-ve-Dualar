@@ -226,6 +226,9 @@ def classify_note(text, allow_title):
 
 def note_blocks(text, runs, allow_title):
     ital = italic_share(runs) >= 0.5
+    red = all(r.color == 'FF0000' for r in runs if r.text.strip())
+    if red:                                                # Word'de kırmızı yazılan başlık: yerinde kalır
+        return [{'t': 'title', 'runs': note_runs(text, ital)}]
     return [{'t': t, 'runs': note_runs(part, ital)} for t, part in classify_note(text, allow_title)]
 
 
@@ -363,7 +366,7 @@ def parse_overlay(path, default_section=FIRST_OVERLAY_SECTION):
             c['blocks'].extend(blocks)
         elif st['phase'] in ('arabic', 'okunus') and (has_emph or st['phase'] == 'arabic'):
             c['blocks'].append({'t': 'okunus', 'runs': make_runs('okunus', runs, tone=True)}); st['phase'] = 'okunus'
-        elif st['phase'] in ('okunus', 'meal') and not st['blank']:
+        elif st['phase'] in ('okunus', 'meal') and not st['blank'] and not text.startswith(('Rasûl', 'Resûl')):
             c['blocks'].append({'t': 'meal', 'runs': make_runs('meal', runs, tone=True)}); st['phase'] = 'meal'
         else:                                      # meal'den sonra boş satırla gelen: açıklama / kaynak
             blocks = note_blocks(text, runs, allow_title=False)
@@ -403,7 +406,9 @@ def apply_extras(sections):
         sid = os.path.basename(path).split('__')[0]
         if sid not in by: raise SystemExit(f'{path}: "{sid}" adlı bölüm yok. Bölümler: {", ".join(by)}')
         title, cards = parse_overlay(path, sid)[sid]
-        by[sid]['cards'].extend(cards)
+        pos = re.search(r'__sira(\d+)\.docx$', path)      # <id>__sira05.docx: 5. sıraya girer, sonrakiler kayar
+        at = int(pos.group(1)) - 1 if pos else len(by[sid]['cards'])
+        by[sid]['cards'][at:at] = cards
         by[sid].pop('placeholder', None)
         touched.add(sid)
     return touched
@@ -411,11 +416,12 @@ def apply_extras(sections):
 
 def main():
     sections = parse_main(SRC)
-    touched = apply_overlay(sections) | apply_extras(sections)
+    touched = apply_overlay(sections)
     if not SHOW_MAIN_DOC:
         for sec in sections:
-            if sec['id'] not in touched:      # içi boşaltılan rozet: adı kalır, duâlar sonradan gelir
+            if sec['id'] not in touched:      # ana belgedeki eski duâlar atılır (ek dosyalar ÜSTÜNE eklenmesin)
                 sec['cards'] = []; sec['placeholder'] = True
+    apply_extras(sections)
     sections = [s for s in sections if s['cards'] or s.get('placeholder')]
     data = {'version': 4, 'source': os.path.basename(SRC), 'main_doc_shown': SHOW_MAIN_DOC, 'sections': sections}
     log = corrections.apply_to_data(data)             # yazım düzeltmeleri (tool/corrections.py)
