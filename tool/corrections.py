@@ -13,6 +13,9 @@ FATHA, DAMMA, KASRA, SHADDA, SUKUN, DAGGER = '\u064E', '\u064F', '\u0650', '\u06
 
 # (kimlik, desen, yerine, açıklama). Word'deki baskın sıra: önce şedde, sonra hareke.
 ARABIC_RULES = [
+    ('alt-elif', r'\u0656', '\u0650', 'Mushaf tipi alt elif (U+0656) esre olarak görünmediği için normal esre yapıldı'),
+    ('nefsu', r'(?<=\u0641\u064E\u0627\u0644\u0646)([\u064E\u0651]+\u0641\u0652\u0633)\u064E', '\\1\u064F', 'Gramer: فَالنَّفْسَ -> فَالنَّفْسُ (mübteda merfudur)'),
+    ('gida', r'\u063A\u0650\u0636(?=\u064E\u0627\u0626)', '\u063A\u0650\u0630', 'İmla: غِضَائِهَا -> غِذَائِهَا (gıda, zel ile)'),
     ('elif-lam-mim', r'\u0627\u0644\u0645(?=\u060C)', '\u0627\u0644\u0653\u0645\u0653', 'Tecvid: الٓمٓ harflerine med işareti eklendi'),
     ('esre-06ea', r'\u06EA', '\u0650', 'Mushaf tipi alt işaret (U+06EA) yazı tipinde esre görünmediği için normal esre yapıldı'),
     ('lafza-allah', r'(?:(?<=\u0644)|(?<=\u0644\u0650))\u0644(?=[\u064E\u0670]*\u0651)[\u064E\u0651\u0670]+(?=\u0647)', '\u0644' + SHADDA + DAGGER,
@@ -39,6 +42,9 @@ ARABIC_RULES = [
 
 # (kimlik, aranan, yerine, açıklama): düz metin değişimi
 LATIN_RULES = [
+    ('tibbil', 'Şifa Salavâtı-Tıbbil Kulubi /', 'Şifa Salavâtı (Tıbbil Kulubi /', 'Yazım: eksik parantez açıldı'),
+    ('istirca', 'Müslim İstircâ”', 'Müslim “İstircâ”', 'Yazım: eksik tırnak'),
+    ('sure-bosluk', 'Sûresi(', 'Sûresi (', 'Yazım: boşluk'),
     ('gunah-ii', 'Günahlarıımı', 'Günahlarımı', 'Yazım: Günahlarıımı -> Günahlarımı'),
     ('nesai-a', 'Nesaî', 'Nesâî', 'Yazım: Nesaî -> Nesâî'),
     ('tirmizi', 'Tirmizi,', 'Tirmizî,', 'Yazım: Tirmizi -> Tirmizî'),

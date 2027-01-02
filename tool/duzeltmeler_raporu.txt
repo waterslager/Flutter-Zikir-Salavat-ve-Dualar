@@ -1,15 +1,17 @@
 DÜZELTME RAPORU (Word -> uygulama). Word dosyası değişmez; düzeltmeler dönüştürme sırasında uygulanır.
 
 Özet:
-   99 x lafza-allah: الله lafzı: ikinci lam üzerinde şedde + hançer elif (اللّٰه)
+  114 x lafza-allah: الله lafzı: ikinci lam üzerinde şedde + hançer elif (اللّٰه)
    30 x kesme-isareti: Düz kesme işareti (') -> tipografik kesme işareti (’), metnin geri kalanıyla aynı
    25 x bas-elif-fetha: Satır ve söz başındaki "ال" elifine fetha (اَلْ); Word'deki hareke silinmez
    14 x esre-06ea: Mushaf tipi alt işaret (U+06EA) yazı tipinde esre görünmediği için normal esre yapıldı
+   11 x alt-elif: Mushaf tipi alt elif (U+0656) esre olarak görünmediği için normal esre yapıldı
     9 x yeni11: Yazım: е -> e
     7 x ilah-hancer: إِلَٰهَ: lam üzerine fetha eklendi (Kur'an yazımı)
     5 x ilahe-hancer: إِلَٰهَ: eksik hançer elif eklendi
+    4 x ek10: Yazım: Sahîhi Müslim -> Sahîh-i Müslim
     4 x virgul-bosluk: Arapça virgülden sonra eksik boşluk eklendi
-    3 x ek10: Yazım: Sahîhi Müslim -> Sahîh-i Müslim
+    3 x ek12: Yazım: Allāhümme -> Allâhümme
     3 x ilah: Metnin geri kalanıyla tutarlı yazım (ilâh)
     2 x rahman-hancer: الرَّحْمَٰنِ: mim üzerine fetha eklendi (Kur'an yazımı)
     2 x ek3: Yazım: Senden başka ilah yoktur -> Senden başka ilâh yoktur
@@ -47,7 +49,6 @@ DÜZELTME RAPORU (Word -> uygulama). Word dosyası değişmez; düzeltmeler dön
     1 x ek19: Yazım: haysesi -> hasyesi
     1 x ek20: Yazım: ve’l-fakri ve azâbi’l-kabri -> ve’l-fakri, Allâhümme innî e‘ûzü bike min azâbi’l-kabri
     1 x inni-ye: إِنِّي: yanlış "ىٓ" yazımı düzeltildi
-    1 x ek12: Yazım: Allāhümme -> Allâhümme
     1 x ek21: Yazım: ve’l-cüzzâmi -> ve’l-cüzâmi
     1 x ek22: Yazım: Ebu Dâvûd -> Ebû Dâvûd
     1 x ek23: Yazım: (s.a v.) -> (s.a.v.)
@@ -87,6 +88,12 @@ DÜZELTME RAPORU (Word -> uygulama). Word dosyası değişmez; düzeltmeler dön
     1 x yeni26: Yazım: Allâh’ım! şüphesiz Sen çok -> Allâh’ım! Şüphesiz Sen çok
     1 x yeni27: Yazım: Hz. Adem’in -> Hz. Âdem’in
     1 x yeni28: Yazım: es-elüke -> es’elüke
+    1 x nefsu: Gramer: فَالنَّفْسَ -> فَالنَّفْسُ (mübteda merfudur)
+    1 x sure-bosluk: Yazım: boşluk
+    1 x istirca: Yazım: eksik tırnak
+    1 x ya-noktali: Kesreden sonra noktasız "ى" yerine "ي"
+    1 x tibbil: Yazım: eksik parantez açıldı
+    1 x gida: İmla: غِضَائِهَا -> غِذَائِهَا (gıda, zel ile)
     1 x z1: Yazım: Bi başka -> Bir başka
     1 x z4: Yazım: lehü'l-hâmdü -> lehü'l-hamdü
     1 x z3: Yazım: iki cümle. Sahîh -> iki cümle.” Sahîh
@@ -329,6 +336,45 @@ Ayrıntı (rozet / kart / blok / kural / bağlam):
   tovbe-istigfar #12 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
   tovbe-istigfar #12 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   tovbe-istigfar #12 meal [kesme-isareti] ...Allâh'ım Senin...  =>  ’
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #1 arabic [lafza-allah] ...َّا اللَّهُ رَب...  =>  لّٰ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #1 arabic [lafza-allah] ...َّا اللَّهُ رَب...  =>  لّٰ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #1 arabic [lafza-allah] ...َّا اللَّهُ الْ...  =>  لّٰ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #2 arabic [nefsu] ...
+فَالنَّفْسَ تَعْج...  =>  َّفْسُ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #3 arabic [alt-elif] ... قَوْلٖی ❁...  =>  ِ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #3 arabic [alt-elif] ...لِسَانٖیۙ ❁
+ی...  =>  ِ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #3 arabic [alt-elif] ... اَمْرٖیۙ ❁
+و...  =>  ِ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #3 arabic [alt-elif] ...ِرْ لٖٓی اَمْ...  =>  ِ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #3 arabic [alt-elif] ... صَدْرٖیۙ ❁
+و...  =>  ِ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #3 arabic [alt-elif] ...رَحْ لٖی صَدْ...  =>  ِ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #4 arabic [lafza-allah] ...اَللَّهُمَّ ...  =>  لّٰ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #4 arabic [lafza-allah] ...اَللَّهُمَّ ...  =>  لّٰ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #4 okunus [ek12] ...Allāhümme yessir ...  =>  Allâhümme
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #5 arabic [alt-elif] ...نْ یُجٖیبُ ال...  =>  ِ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #6 title [sure-bosluk] ...Bakara Sûresi(2) 156. ...  =>  Sûresi (
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #6 arabic [lafza-allah] ...َّا لِلّٰهِ وَا...  =>  لّٰ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #6 arabic [lafza-allah] ...اَللَّهُمَّ ...  =>  لّٰ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #6 info [istirca] ... Sahîhi Müslim İstircâ” duâsı k...  =>  Müslim “İstircâ”
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #6 info [ek10] .... Ayet) Sahîhi Müslim “İstirc...  =>  Sahîh-i Müslim
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #7 arabic [lafza-allah] ...ُ، اَللَّهُمَّ ...  =>  لّٰ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #10 arabic [alt-elif] ...ْوٰرِثٖینَۚ...  =>  ِ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #10 arabic [alt-elif] ...َذَرْنٖی فَرْ...  =>  ِ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #11 arabic [alt-elif] ...هِ نَصٖیرًا...  =>  ِ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #11 arabic [lafza-allah] ...ى بِاللّٰهِ نَص...  =>  لّٰ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #11 arabic [lafza-allah] ...ى بِاللّٰهِ وَل...  =>  لّٰ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #12 arabic [alt-elif] ...ُؤْمِنٖینَ...  =>  ِ
+  sikinti-bela-musibet-dert-keder-uzuntu-icin #12 arabic [ya-noktali] ... نُنْجِى الْمُ...  =>  ِي
+  sifa #1 title [tibbil] ...Şifa Salavâtı-Tıbbil Kulubi / Salavat...  =>  Şifa Salavâtı (Tıbbil Kulubi /
+  sifa #1 arabic [gida] ...احِ وَغِضَائِهَ...  =>  غِذ
+  sifa #1 arabic [lafza-allah] ...َّى اللَّهُ عَل...  =>  لّٰ
+  sifa #1 arabic [lafza-allah] ...اَللَّهُمَّ ...  =>  لّٰ
+  sifa #2 arabic [lafza-allah] ...ِي اَللَّهُمَّ ...  =>  لّٰ
+  sifa #2 arabic [lafza-allah] ...َحَ اللَّهُ وَج...  =>  لّٰ
+  sifa #2 okunus [ek12] ... vechî. Allāhümme bârik l...  =>  Allâhümme
+  sifa #3 arabic [lafza-allah] ...ّةِ اللَّهِ وَق...  =>  لّٰ
   zikir #1 arabic [lafza-allah] ...انَ اللَّهِ وَب...  =>  لّٰ
   zikir #1 meal [kesme-isareti] ...en Allâh'ı ulûhiy...  =>  ’
   zikir #1 title [z1] ...Bi başka deyişle...  =>  Bir başka

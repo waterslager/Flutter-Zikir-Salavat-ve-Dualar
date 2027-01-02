@@ -248,6 +248,13 @@ def reorder(blocks):
 
 
 def finish_card(c, arabic_glue):
+    # Renk/boşluktan türü yanlış anlaşılan satırlar (Word'deki anlamına göre)
+    for x in (getattr(c, 'get', lambda *a: None)('blocks') if isinstance(c, dict) else c) or []:
+        if 'runs' in x:
+            head = ''.join(r['x'] for r in x['runs']).lstrip()
+            for start, kind in (('Ve lâ tekilnâ', 'okunus'), ('“Vahlul', 'okunus'), ('Ey Rabbim! Bütün işler', 'meal'),
+                                ('“Dilimden de', 'meal'), ('(Yâ Rabb!', 'meal')):
+                if head.startswith(start): x['t'] = kind
     merged = []
     for b in c['blocks']:                           # ardışık Arapça paragraflar tek metin
         if b['t'] == 'arabic' and merged and merged[-1]['t'] == 'arabic':
@@ -365,6 +372,10 @@ def parse_overlay(path, default_section=FIRST_OVERLAY_SECTION):
         if is_arabic(runs):
             c['blocks'].append({'t': 'arabic', 'runs': make_runs('arabic', runs, tone=True)})
             st['phase'] = 'arabic'
+        elif text.startswith(('Ve lâ tekilnâ', '“Vahlul')):        # boş satır/renk yüzünden karışan okunuşlar
+            c['blocks'].append({'t': 'okunus', 'runs': make_runs('okunus', runs, tone=True)}); st.update(phase='okunus', blank=False)
+        elif text.startswith(('Ey Rabbim! Bütün işler', '“Dilimden de', '(Yâ Rabb!')):   # ve mealleri
+            c['blocks'].append({'t': 'meal', 'runs': make_runs('meal', runs, tone=True)}); st.update(phase='meal', blank=False)
         elif st['phase'] == 'pre':
             blocks = note_blocks(text, runs, allow_title=not c['blocks'] or c['blocks'][-1]['t'] == 'divider' or not any(b['t'] == 'title' for b in c['blocks']))
             for b in blocks:
