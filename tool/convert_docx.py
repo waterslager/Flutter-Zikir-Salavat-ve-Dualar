@@ -251,7 +251,13 @@ def finish_card(c, arabic_glue):
     merged = []
     for b in c['blocks']:                           # ardışık Arapça paragraflar tek metin
         if b['t'] == 'arabic' and merged and merged[-1]['t'] == 'arabic':
-            merged[-1]['runs'].append({'x': arabic_glue}); merged[-1]['runs'].extend(b['runs'])
+            # Word'de satır "أَوْ" ile bölünmüşse cümle sürüyor demektir: boşlukla birleştir
+            tail = ''.join(r['x'] for r in merged[-1]['runs']).rstrip()
+            merged[-1]['runs'].append({'x': ' ' if tail.endswith('أَوْ') else arabic_glue}); merged[-1]['runs'].extend(b['runs'])
+        elif b['t'] == 'title' and merged and merged[-1]['t'] == 'title':
+            # ardışık kırmızı satırlar tek başlık (arada boşluk yok); açık parantez varsa aynı cümledir
+            head = ''.join(r['x'] for r in merged[-1]['runs'])
+            merged[-1]['runs'].append({'x': ' ' if head.count('(') > head.count(')') else '\n'}); merged[-1]['runs'].extend(b['runs'])
         else: merged.append(b)
     while merged and merged[-1]['t'] == 'divider': merged.pop()
     while merged and merged[0]['t'] == 'divider': merged.pop(0)

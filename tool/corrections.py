@@ -37,6 +37,7 @@ ARABIC_RULES = [
 
 # (kimlik, aranan, yerine, açıklama): düz metin değişimi
 LATIN_RULES = [
+    ('gunah-ii', 'Günahlarıımı', 'Günahlarımı', 'Yazım: Günahlarıımı -> Günahlarımı'),
     ('nesai-a', 'Nesaî', 'Nesâî', 'Yazım: Nesaî -> Nesâî'),
     ('tirmizi', 'Tirmizi,', 'Tirmizî,', 'Yazım: Tirmizi -> Tirmizî'),
     ('z1', 'Bi başka', 'Bir başka', 'Yazım: Bi başka -> Bir başka'),

@@ -1,20 +1,21 @@
 DÜZELTME RAPORU (Word -> uygulama). Word dosyası değişmez; düzeltmeler dönüştürme sırasında uygulanır.
 
 Özet:
-   34 x lafza-allah: الله lafzı: ikinci lam üzerinde şedde + hançer elif (اللّٰه)
-   28 x kesme-isareti: Düz kesme işareti (') -> tipografik kesme işareti (’), metnin geri kalanıyla aynı
-   24 x bas-elif-fetha: Satır ve söz başındaki "ال" elifine fetha (اَلْ); Word'deki hareke silinmez
+   33 x lafza-allah: الله lafzı: ikinci lam üzerinde şedde + hançer elif (اللّٰه)
+   30 x kesme-isareti: Düz kesme işareti (') -> tipografik kesme işareti (’), metnin geri kalanıyla aynı
+   25 x bas-elif-fetha: Satır ve söz başındaki "ال" elifine fetha (اَلْ); Word'deki hareke silinmez
     9 x yeni11: Yazım: е -> e
     7 x ilah-hancer: إِلَٰهَ: lam üzerine fetha eklendi (Kur'an yazımı)
-    6 x ilahe-hancer: إِلَٰهَ: eksik hançer elif eklendi
+    5 x ilahe-hancer: إِلَٰهَ: eksik hançer elif eklendi
     4 x virgul-bosluk: Arapça virgülden sonra eksik boşluk eklendi
-    4 x ya-noktali: Kesreden sonra noktasız "ى" yerine "ي"
     3 x ek10: Yazım: Sahîhi Müslim -> Sahîh-i Müslim
     3 x ilah: Metnin geri kalanıyla tutarlı yazım (ilâh)
     2 x rahman-hancer: الرَّحْمَٰنِ: mim üzerine fetha eklendi (Kur'an yazımı)
     2 x ek3: Yazım: Senden başka ilah yoktur -> Senden başka ilâh yoktur
     2 x ek15: Yazım: Allâh’ım! beni, anne -> Allâh’ım! Beni, anne
     2 x yeni6: Yazım: alā -> alâ
+    2 x gunah-ii: Yazım: Günahlarıımı -> Günahlarımı
+    2 x yeni16: Yazım: okur da ve akşam -> okur da akşam
     1 x buyuk-v: Cümle ortasında küçük harf (ve’s-salâtü)
     1 x vallahi: Allâh lafzında metnin geri kalanıyla tutarlı yazım (vallâhi)
     1 x afini: عافني: uzun â (âfinî)
@@ -72,8 +73,6 @@ DÜZELTME RAPORU (Word -> uygulama). Word dosyası değişmez; düzeltmeler dön
     1 x yeni12: Yazım: hıfzâ’l -> hıfza’l
     1 x yeni13: Yazım: ve’l-in’am -> ve’l-in’âm
     1 x yeni14: Yazım: zalemnā -> zalemnâ
-    1 x yeni15: Yazım: Günahlarıımı -> Günahlarımı
-    1 x yeni16: Yazım: okur da ve akşam -> okur da akşam
     1 x yeni17: Yazım: diri olan Hayy!, -> diri olan Hayy,
     1 x yeni18: Yazım: Allâh’ım! hatalarımı -> Allâh’ım! Hatalarımı
     1 x yeni19: Yazım: Allâh’ım ciddiyetle -> Allâh’ım! Ciddiyetle
@@ -244,15 +243,9 @@ Ayrıntı (rozet / kart / blok / kural / bağlam):
   ismi-azam #4 meal [yeni11] ...nlarına еmân vеrе...  =>  e
   tovbe-istigfar #1 okunus [yeni14] ...Rabbenâ zalemnā enfusen...  =>  zalemnâ
   tovbe-istigfar #3 title [kesme-isareti] ...Seyyidü'l-İstiğf...  =>  ’
-  tovbe-istigfar #3 arabic [lafza-allah] ...اللّهُمَّ ...  =>  لّٰ
-  tovbe-istigfar #3 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
-  tovbe-istigfar #3 arabic [ilahe-hancer] ...ى لَا إِلَهَ إِل...  =>  إِلَٰ
-  tovbe-istigfar #3 arabic [ya-noktali] ...فِرْ لِى فَإِن...  =>  ِي
-  tovbe-istigfar #3 arabic [ya-noktali] ...ِذَنْبِى فَاغْ...  =>  ِي
-  tovbe-istigfar #3 arabic [ya-noktali] ...َقْتَنِى وَأَن...  =>  ِي
-  tovbe-istigfar #3 arabic [ya-noktali] ...تَ رَبِّى لَا إ...  =>  ِّي
+  tovbe-istigfar #3 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  tovbe-istigfar #3 meal [gunah-ii] ...ederim. Günahlarıımı da ikrâ...  =>  Günahlarımı
   tovbe-istigfar #3 meal [kesme-isareti] ...Ey Allâh'ım! Sen ...  =>  ’
-  tovbe-istigfar #3 meal [yeni15] ...ederim. Günahlarıımı da ikrâ...  =>  Günahlarımı
   tovbe-istigfar #3 info [yeni16] ... gündüz okur da ve akşam olmadan...  =>  okur da akşam
   tovbe-istigfar #4 arabic [lafza-allah] ...ِرُ اللَّهَ الْ...  =>  لّٰ
   tovbe-istigfar #4 arabic [ilah-hancer] ...ي لَا إِلٰهَ إِل...  =>  إِلَٰ
@@ -298,19 +291,24 @@ Ayrıntı (rozet / kart / blok / kural / bağlam):
   zikir #5 meal [kesme-isareti] ...Allâh'ı hamd i...  =>  ’
   zikir #5 info [z3] ...ut eden iki cümle. Sahîh-i Buhâr...  =>  iki cümle.” Sahîh
   zikir #6 okunus [z2] ...ddûsün, Rabbül-melâiketihî ve’r-rû...  =>  Rabbü’l-melâiketi
-  sabah-aksam-okunacak-dualar #1 arabic [ilahe-hancer] ...ْ لَا إِلَهَ إِل...  =>  إِلَٰ
-  sabah-aksam-okunacak-dualar #1 meal [ilah] ...n başka ilah yoktur, O tektir, O’nun ...  =>  ilâh yoktur, O tektir
-  sabah-aksam-okunacak-dualar #1 arabic [ilahe-hancer] ...ْ لَا إِلَهَ إِل...  =>  إِلَٰ
-  sabah-aksam-okunacak-dualar #1 meal [ilah] ...n başka ilah yoktur, O tektir, O’nun ...  =>  ilâh yoktur, O tektir
-  sabah-aksam-okunacak-dualar #2 arabic [lafza-allah] ...ْمِ اللّٰهِ الَ...  =>  لّٰ
-  sabah-aksam-okunacak-dualar #3 arabic [lafza-allah] ...ِيَ اللّٰهُؗ لَ...  =>  لّٰ
-  sabah-aksam-okunacak-dualar #4 source [nesai-a] ...Müslim, Nesaî, Tirmiz...  =>  Nesâî
-  sabah-aksam-okunacak-dualar #4 source [tirmizi] ... Nesâî, Tirmizi, Ebû Dâv...  =>  Tirmizî,
-  sabah-aksam-okunacak-dualar #5 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
-  sabah-aksam-okunacak-dualar #5 meal [z9] ...ilerim. Allâh’ım! kusurlarımı/ayıplar...  =>  Allâh’ım! Kusurlarımı
+  sabah-aksam-okunacak-dualar #1 title [kesme-isareti] ...Seyyidü'l-İstiğf...  =>  ’
+  sabah-aksam-okunacak-dualar #1 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  sabah-aksam-okunacak-dualar #1 meal [gunah-ii] ...ederim. Günahlarıımı da ikrâ...  =>  Günahlarımı
+  sabah-aksam-okunacak-dualar #1 meal [kesme-isareti] ...Ey Allâh'ım! Sen ...  =>  ’
+  sabah-aksam-okunacak-dualar #1 info [yeni16] ... gündüz okur da ve akşam olmadan...  =>  okur da akşam
+  sabah-aksam-okunacak-dualar #2 arabic [ilahe-hancer] ...ْ لَا إِلَهَ إِل...  =>  إِلَٰ
+  sabah-aksam-okunacak-dualar #2 meal [ilah] ...n başka ilah yoktur, O tektir, O’nun ...  =>  ilâh yoktur, O tektir
+  sabah-aksam-okunacak-dualar #2 arabic [ilahe-hancer] ...ْ لَا إِلَهَ إِل...  =>  إِلَٰ
+  sabah-aksam-okunacak-dualar #2 meal [ilah] ...n başka ilah yoktur, O tektir, O’nun ...  =>  ilâh yoktur, O tektir
+  sabah-aksam-okunacak-dualar #3 arabic [lafza-allah] ...ْمِ اللّٰهِ الَ...  =>  لّٰ
+  sabah-aksam-okunacak-dualar #4 arabic [lafza-allah] ...ِيَ اللّٰهُؗ لَ...  =>  لّٰ
+  sabah-aksam-okunacak-dualar #5 source [nesai-a] ...Müslim, Nesaî, Tirmiz...  =>  Nesâî
+  sabah-aksam-okunacak-dualar #5 source [tirmizi] ... Nesâî, Tirmizi, Ebû Dâv...  =>  Tirmizî,
   sabah-aksam-okunacak-dualar #6 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
-  sabah-aksam-okunacak-dualar #6 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
-  sabah-aksam-okunacak-dualar #6 okunus [z6] ...lâhümme ecir’nî mine’n-...  =>  ecirnî
-  sabah-aksam-okunacak-dualar #6 okunus [z7] ...e mea’l-eb’râr ve zevv...  =>  ebrâr
-  sabah-aksam-okunacak-dualar #8 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
-  sabah-aksam-okunacak-dualar #8 info [z8] ...ü, gece okuyuncada, o gece...  =>  okuyunca da
+  sabah-aksam-okunacak-dualar #6 meal [z9] ...ilerim. Allâh’ım! kusurlarımı/ayıplar...  =>  Allâh’ım! Kusurlarımı
+  sabah-aksam-okunacak-dualar #7 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  sabah-aksam-okunacak-dualar #7 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  sabah-aksam-okunacak-dualar #7 okunus [z6] ...lâhümme ecir’nî mine’n-...  =>  ecirnî
+  sabah-aksam-okunacak-dualar #7 okunus [z7] ...e mea’l-eb’râr ve zevv...  =>  ebrâr
+  sabah-aksam-okunacak-dualar #9 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  sabah-aksam-okunacak-dualar #9 info [z8] ...ü, gece okuyuncada, o gece...  =>  okuyunca da
