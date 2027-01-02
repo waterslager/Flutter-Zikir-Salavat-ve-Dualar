@@ -3,7 +3,7 @@ DÜZELTME RAPORU (Word -> uygulama). Word dosyası değişmez; düzeltmeler dön
 Özet:
   114 x lafza-allah: الله lafzı: ikinci lam üzerinde şedde + hançer elif (اللّٰه)
    30 x kesme-isareti: Düz kesme işareti (') -> tipografik kesme işareti (’), metnin geri kalanıyla aynı
-   25 x bas-elif-fetha: Satır ve söz başındaki "ال" elifine fetha (اَلْ); Word'deki hareke silinmez
+   23 x bas-elif-fetha: Satır ve söz başındaki "ال" elifine fetha (اَلْ); Word'deki hareke silinmez
    14 x esre-06ea: Mushaf tipi alt işaret (U+06EA) yazı tipinde esre görünmediği için normal esre yapıldı
    11 x alt-elif: Mushaf tipi alt elif (U+0656) esre olarak görünmediği için normal esre yapıldı
     9 x yeni11: Yazım: е -> e
@@ -289,8 +289,7 @@ Ayrıntı (rozet / kart / blok / kural / bağlam):
   tovbe-istigfar #2 arabic [esre-06ea] ...َّالِم۪ينَۚ...  =>  ِ
   tovbe-istigfar #2 arabic [esre-06ea] ...ۗ اِنّ۪ي كُنْ...  =>  ِ
   tovbe-istigfar #3 title [kesme-isareti] ...Seyyidü'l-İstiğf...  =>  ’
-  tovbe-istigfar #3 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
-  tovbe-istigfar #3 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
+  tovbe-istigfar #3 arabic [lafza-allah] ...اَللَّهُمَّ ...  =>  لّٰ
   tovbe-istigfar #3 meal [gunah-ii] ...ederim. Günahlarıımı da ikrâ...  =>  Günahlarımı
   tovbe-istigfar #3 meal [kesme-isareti] ...Ey Allâh'ım! Sen ...  =>  ’
   tovbe-istigfar #3 info [yeni16] ... gündüz okur da ve akşam olmadan...  =>  okur da akşam
@@ -409,8 +408,7 @@ Ayrıntı (rozet / kart / blok / kural / bağlam):
   zikir #7 arabic [lafza-allah] ...ُ وَاللَّهُ أَك...  =>  لّٰ
   zikir #7 arabic [lafza-allah] ...َّا اللَّهُ وَح...  =>  لّٰ
   sabah-aksam-okunacak-dualar #1 title [kesme-isareti] ...Seyyidü'l-İstiğf...  =>  ’
-  sabah-aksam-okunacak-dualar #1 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
-  sabah-aksam-okunacak-dualar #1 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
+  sabah-aksam-okunacak-dualar #1 arabic [lafza-allah] ...اَللَّهُمَّ ...  =>  لّٰ
   sabah-aksam-okunacak-dualar #1 meal [gunah-ii] ...ederim. Günahlarıımı da ikrâ...  =>  Günahlarımı
   sabah-aksam-okunacak-dualar #1 meal [kesme-isareti] ...Ey Allâh'ım! Sen ...  =>  ’
   sabah-aksam-okunacak-dualar #1 info [yeni16] ... gündüz okur da ve akşam olmadan...  =>  okur da akşam
