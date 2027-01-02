@@ -149,8 +149,8 @@ def main():
     # güncel duâlar: tüm paragraflar (bölüm başlığı hariç), ton dahil
     ok, bad = check(OVERLAY, data, True, lambda i, runs, t: t == 'NAMAZDANSONRADUÂ')
     print(f'güncel_dualar.docx : {ok} paragraf birebir aynı, {bad} hata'); total_bad += bad
-    import glob
-    for path in sorted(glob.glob(EXTRAS)):
+    import bundle
+    for path in bundle.parts():
         ok, bad = check(path, data, True, lambda i, runs, t: False)
         print(f'{path.split("/")[-1]:<19}: {ok} paragraf birebir aynı, {bad} hata'); total_bad += bad
     if not data.get('main_doc_shown', True):

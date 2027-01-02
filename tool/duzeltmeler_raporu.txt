@@ -1,21 +1,22 @@
 DÜZELTME RAPORU (Word -> uygulama). Word dosyası değişmez; düzeltmeler dönüştürme sırasında uygulanır.
 
 Özet:
-  114 x lafza-allah: الله lafzı: ikinci lam üzerinde şedde + hançer elif (اللّٰه)
-   30 x kesme-isareti: Düz kesme işareti (') -> tipografik kesme işareti (’), metnin geri kalanıyla aynı
-   23 x bas-elif-fetha: Satır ve söz başındaki "ال" elifine fetha (اَلْ); Word'deki hareke silinmez
+  142 x lafza-allah: الله lafzı: ikinci lam üzerinde şedde + hançer elif (اللّٰه)
+   34 x kesme-isareti: Düz kesme işareti (') -> tipografik kesme işareti (’), metnin geri kalanıyla aynı
+   26 x bas-elif-fetha: Satır ve söz başındaki "ال" elifine fetha (اَلْ); Word'deki hareke silinmez
+   18 x alt-elif: Mushaf tipi alt elif (U+0656) esre olarak görünmediği için normal esre yapıldı
    14 x esre-06ea: Mushaf tipi alt işaret (U+06EA) yazı tipinde esre görünmediği için normal esre yapıldı
-   11 x alt-elif: Mushaf tipi alt elif (U+0656) esre olarak görünmediği için normal esre yapıldı
     9 x yeni11: Yazım: е -> e
     7 x ilah-hancer: إِلَٰهَ: lam üzerine fetha eklendi (Kur'an yazımı)
     5 x ilahe-hancer: إِلَٰهَ: eksik hançer elif eklendi
     4 x ek10: Yazım: Sahîhi Müslim -> Sahîh-i Müslim
     4 x virgul-bosluk: Arapça virgülden sonra eksik boşluk eklendi
+    3 x rahman-hancer: الرَّحْمَٰنِ: mim üzerine fetha eklendi (Kur'an yazımı)
     3 x ek12: Yazım: Allāhümme -> Allâhümme
     3 x ilah: Metnin geri kalanıyla tutarlı yazım (ilâh)
-    2 x rahman-hancer: الرَّحْمَٰنِ: mim üzerine fetha eklendi (Kur'an yazımı)
     2 x ek3: Yazım: Senden başka ilah yoktur -> Senden başka ilâh yoktur
     2 x ek15: Yazım: Allâh’ım! beni, anne -> Allâh’ım! Beni, anne
+    2 x yeni1: Yazım: Yâ Hayy!, Yâ Kayyûm! -> Yâ Hayy! Yâ Kayyûm!
     2 x yeni6: Yazım: alā -> alâ
     2 x gunah-ii: Yazım: Günahlarıımı -> Günahlarımı
     2 x yeni16: Yazım: okur da ve akşam -> okur da akşam
@@ -65,7 +66,6 @@ DÜZELTME RAPORU (Word -> uygulama). Word dosyası değişmez; düzeltmeler dön
     1 x sav-nokta: Kısaltma noktası (s.a.v.)
     1 x hadis-tirnak: Fazladan kapanış tırnağı kaldırıldı, "eğer" küçük harf
     1 x elif-lam-mim: Tecvid: الٓمٓ harflerine med işareti eklendi
-    1 x yeni1: Yazım: Yâ Hayy!, Yâ Kayyûm! -> Yâ Hayy! Yâ Kayyûm!
     1 x yeni2: Yazım: başka İlâh yoktur -> başka ilâh yoktur
     1 x yeni3: Yazım: Allâh’ım! senden istiyorum -> Allâh’ım! Senden istiyorum
     1 x yeni5: Yazım: Ebu Davud -> Ebû Dâvûd
@@ -88,10 +88,12 @@ DÜZELTME RAPORU (Word -> uygulama). Word dosyası değişmez; düzeltmeler dön
     1 x yeni26: Yazım: Allâh’ım! şüphesiz Sen çok -> Allâh’ım! Şüphesiz Sen çok
     1 x yeni27: Yazım: Hz. Adem’in -> Hz. Âdem’in
     1 x yeni28: Yazım: es-elüke -> es’elüke
+    1 x istedig: Yazım: istediğ -> istediği
     1 x nefsu: Gramer: فَالنَّفْسَ -> فَالنَّفْسُ (mübteda merfudur)
     1 x sure-bosluk: Yazım: boşluk
     1 x istirca: Yazım: eksik tırnak
     1 x ya-noktali: Kesreden sonra noktasız "ى" yerine "ي"
+    1 x hisab: Yazım: حِسَابب -> حِسَابٍ
     1 x tibbil: Yazım: eksik parantez açıldı
     1 x gida: İmla: غِضَائِهَا -> غِذَائِهَا (gıda, zel ile)
     1 x z1: Yazım: Bi başka -> Bir başka
@@ -335,6 +337,44 @@ Ayrıntı (rozet / kart / blok / kural / bağlam):
   tovbe-istigfar #12 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
   tovbe-istigfar #12 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   tovbe-istigfar #12 meal [kesme-isareti] ...Allâh'ım Senin...  =>  ’
+  genel #3 arabic [lafza-allah] ...اَللّٰهُمَّ ...  =>  لّٰ
+  genel #4 arabic [lafza-allah] ...اَللَّهُمَّ ...  =>  لّٰ
+  genel #5 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  genel #5 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
+  genel #6 arabic [lafza-allah] ...اَللَّهُمَّ ...  =>  لّٰ
+  genel #7 arabic [lafza-allah] ...اَللَّهُمَّ ...  =>  لّٰ
+  genel #8 arabic [lafza-allah] ...نَا اللَّهُ وَن...  =>  لّٰ
+  genel #9 arabic [alt-elif] ... الَّذٖینَ اٰ...  =>  ِ
+  genel #9 arabic [rahman-hancer] ...لرَّحْمٰنُ وُدّ...  =>  مَٰن
+  istek-ve-dilek-dualari #1 meal [yeni1] ...Yâ Hayy!, Yâ Kayyûm! (Ey eze...  =>  Yâ Hayy! Yâ Kayyûm!
+  istek-ve-dilek-dualari #2 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  istek-ve-dilek-dualari #2 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
+  istek-ve-dilek-dualari #2 okunus [kesme-isareti] ...min cemî'il-hayrâ...  =>  ’
+  istek-ve-dilek-dualari #2 okunus [kesme-isareti] ...min cemî'is-seyyi...  =>  ’
+  istek-ve-dilek-dualari #2 meal [kesme-isareti] ...Muhammed'e (Aleyh...  =>  ’
+  istek-ve-dilek-dualari #2 meal [kesme-isareti] ...Allâh'ım! Efen...  =>  ’
+  istek-ve-dilek-dualari #3 arabic [lafza-allah] ...َّى اللَّهُ عَل...  =>  لّٰ
+  istek-ve-dilek-dualari #3 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  istek-ve-dilek-dualari #3 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
+  istek-ve-dilek-dualari #4 meal [istedig] ...ulaşmak istediğ şeyleri elde et...  =>  istediği şeyleri
+  istek-ve-dilek-dualari #5 arabic [alt-elif] ...ًا نَصٖیرًا...  =>  ِ
+  istek-ve-dilek-dualari #5 arabic [alt-elif] ...عَلْ لٖی مِنْ...  =>  ِ
+  istek-ve-dilek-dualari #5 arabic [alt-elif] ...ْرِجْنٖی مُخْ...  =>  ِ
+  istek-ve-dilek-dualari #5 arabic [alt-elif] ...ْخِلْنٖی مُدْ...  =>  ِ
+  istek-ve-dilek-dualari #6 arabic [alt-elif] ...ُنْزِلٖینَ...  =>  ِ
+  istek-ve-dilek-dualari #6 arabic [alt-elif] ...ْزِلْنٖی مُنْ...  =>  ِ
+  istek-ve-dilek-dualari #7 arabic [lafza-allah] ...ِيَ اللَّهُ لَا...  =>  لّٰ
+  istek-ve-dilek-dualari #7 arabic [lafza-allah] ...ِيَ اللَّهُ الْ...  =>  لّٰ
+  istek-ve-dilek-dualari #7 arabic [lafza-allah] ...ِيَ اللَّهُ الل...  =>  لّٰ
+  istek-ve-dilek-dualari #7 arabic [lafza-allah] ...ِيَ اللَّهُ الْ...  =>  لّٰ
+  istek-ve-dilek-dualari #7 arabic [lafza-allah] ...ِيَ اللَّهُ الر...  =>  لّٰ
+  istek-ve-dilek-dualari #7 arabic [lafza-allah] ...ِيَ اللَّهُ الر...  =>  لّٰ
+  istek-ve-dilek-dualari #7 arabic [lafza-allah] ...ِيَ اللَّهُ الش...  =>  لّٰ
+  istek-ve-dilek-dualari #7 arabic [lafza-allah] ...ِيَ اللَّهُ الْ...  =>  لّٰ
+  istek-ve-dilek-dualari #7 arabic [lafza-allah] ...ِيَ اللَّهُ الْ...  =>  لّٰ
+  istek-ve-dilek-dualari #7 arabic [lafza-allah] ...ِيَ اللَّهُ لِد...  =>  لّٰ
+  istek-ve-dilek-dualari #7 arabic [lafza-allah] ...ِيَ اللَّهُ لِد...  =>  لّٰ
+  istek-ve-dilek-dualari #7 arabic [lafza-allah] ...ْمِ اللَّهِ الر...  =>  لّٰ
   sikinti-bela-musibet-dert-keder-uzuntu-icin #1 arabic [lafza-allah] ...َّا اللَّهُ رَب...  =>  لّٰ
   sikinti-bela-musibet-dert-keder-uzuntu-icin #1 arabic [lafza-allah] ...َّا اللَّهُ رَب...  =>  لّٰ
   sikinti-bela-musibet-dert-keder-uzuntu-icin #1 arabic [lafza-allah] ...َّا اللَّهُ الْ...  =>  لّٰ
@@ -366,6 +406,14 @@ Ayrıntı (rozet / kart / blok / kural / bağlam):
   sikinti-bela-musibet-dert-keder-uzuntu-icin #11 arabic [lafza-allah] ...ى بِاللّٰهِ وَل...  =>  لّٰ
   sikinti-bela-musibet-dert-keder-uzuntu-icin #12 arabic [alt-elif] ...ُؤْمِنٖینَ...  =>  ِ
   sikinti-bela-musibet-dert-keder-uzuntu-icin #12 arabic [ya-noktali] ... نُنْجِى الْمُ...  =>  ِي
+  rizik-borc #1 arabic [hisab] ...َيْرِ حِسَابب...  =>  حِسَابٍ
+  rizik-borc #1 arabic [lafza-allah] ...اَللَّهُمَّ ...  =>  لّٰ
+  rizik-borc #1 arabic [lafza-allah] ...ُ. اَللَّهُمَّ ...  =>  لّٰ
+  rizik-borc #1 arabic [lafza-allah] ...اَللَّهُمَّ ...  =>  لّٰ
+  rizik-borc #2 arabic [lafza-allah] ...َقِ اللّٰهَ یَج...  =>  لّٰ
+  rizik-borc #2 arabic [lafza-allah] ...َلَ اللّٰهُ لِك...  =>  لّٰ
+  rizik-borc #2 arabic [lafza-allah] ...نَّ اللّٰهَ بٰل...  =>  لّٰ
+  rizik-borc #2 arabic [lafza-allah] ...لَى اللّٰهِ فَه...  =>  لّٰ
   sifa #1 title [tibbil] ...Şifa Salavâtı-Tıbbil Kulubi / Salavat...  =>  Şifa Salavâtı (Tıbbil Kulubi /
   sifa #1 arabic [gida] ...احِ وَغِضَائِهَ...  =>  غِذ
   sifa #1 arabic [lafza-allah] ...َّى اللَّهُ عَل...  =>  لّٰ

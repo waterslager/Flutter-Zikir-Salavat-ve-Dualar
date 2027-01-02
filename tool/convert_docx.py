@@ -374,7 +374,7 @@ def parse_overlay(path, default_section=FIRST_OVERLAY_SECTION):
             st['phase'] = 'arabic'
         elif text.startswith(('Ve lâ tekilnâ', '“Vahlul')):        # boş satır/renk yüzünden karışan okunuşlar
             c['blocks'].append({'t': 'okunus', 'runs': make_runs('okunus', runs, tone=True)}); st.update(phase='okunus', blank=False)
-        elif text.startswith(('Ey Rabbim! Bütün işler', '“Dilimden de', '(Yâ Rabb!')):   # ve mealleri
+        elif text.startswith(('Ey Rabbim! Bütün işler', '“Dilimden de', '(Yâ Rabb!', 'Ey mülkün sahibi', 've onu hiç hesap')):   # ve mealleri
             c['blocks'].append({'t': 'meal', 'runs': make_runs('meal', runs, tone=True)}); st.update(phase='meal', blank=False)
         elif st['phase'] == 'pre':
             blocks = note_blocks(text, runs, allow_title=not c['blocks'] or c['blocks'][-1]['t'] == 'divider' or not any(b['t'] == 'title' for b in c['blocks']))
@@ -416,10 +416,10 @@ def apply_overlay(sections):
 def apply_extras(sections):
     """tool/source/ekler/<bölüm-id>__<sıra>.docx dosyalarındaki duâlar, ilgili bölümün sonuna eklenir
     (ör. namazdan-sonra-dua__01.docx). Dosyada bölüm başlığı gerekmez; ayırıcılar yeni kurala göredir."""
-    import glob
+    import bundle
     touched = set()
     by = {s['id']: s for s in sections}
-    for path in sorted(glob.glob('tool/source/ekler/*.docx')):
+    for path in bundle.parts():
         sid = os.path.basename(path).split('__')[0]
         if sid not in by: raise SystemExit(f'{path}: "{sid}" adlı bölüm yok. Bölümler: {", ".join(by)}')
         title, cards = parse_overlay(path, sid)[sid]
