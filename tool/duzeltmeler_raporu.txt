@@ -1,9 +1,10 @@
 DÜZELTME RAPORU (Word -> uygulama). Word dosyası değişmez; düzeltmeler dönüştürme sırasında uygulanır.
 
 Özet:
-   33 x lafza-allah: الله lafzı: ikinci lam üzerinde şedde + hançer elif (اللّٰه)
+   99 x lafza-allah: الله lafzı: ikinci lam üzerinde şedde + hançer elif (اللّٰه)
    30 x kesme-isareti: Düz kesme işareti (') -> tipografik kesme işareti (’), metnin geri kalanıyla aynı
    25 x bas-elif-fetha: Satır ve söz başındaki "ال" elifine fetha (اَلْ); Word'deki hareke silinmez
+   14 x esre-06ea: Mushaf tipi alt işaret (U+06EA) yazı tipinde esre görünmediği için normal esre yapıldı
     9 x yeni11: Yazım: е -> e
     7 x ilah-hancer: إِلَٰهَ: lam üzerine fetha eklendi (Kur'an yazımı)
     5 x ilahe-hancer: إِلَٰهَ: eksik hançer elif eklendi
@@ -62,6 +63,7 @@ DÜZELTME RAPORU (Word -> uygulama). Word dosyası değişmez; düzeltmeler dön
     1 x vallahu: وَاللّٰهُ أَكْبَرُ: sonu ü değil u (vallâhu)
     1 x sav-nokta: Kısaltma noktası (s.a.v.)
     1 x hadis-tirnak: Fazladan kapanış tırnağı kaldırıldı, "eğer" küçük harf
+    1 x elif-lam-mim: Tecvid: الٓمٓ harflerine med işareti eklendi
     1 x yeni1: Yazım: Yâ Hayy!, Yâ Kayyûm! -> Yâ Hayy! Yâ Kayyûm!
     1 x yeni2: Yazım: başka İlâh yoktur -> başka ilâh yoktur
     1 x yeni3: Yazım: Allâh’ım! senden istiyorum -> Allâh’ım! Senden istiyorum
@@ -111,9 +113,11 @@ Ayrıntı (rozet / kart / blok / kural / bağlam):
   namazdan-sonra-dua #3 okunus [afini] ...erhamnî ve afinî, verzuk...  =>  ve âfinî
   namazdan-sonra-dua #3 meal [fazla-tirnak] ...erecemi yükselt”)...  =>  yükselt)
   namazdan-sonra-dua #3 info [ahiret] ... hem de ahiret için istemen...  =>  âhiret için
+  namazdan-sonra-dua #4 arabic [lafza-allah] ...اَللَّهُمَّ ...  =>  لّٰ
   namazdan-sonra-dua #4 okunus [afiyet] ...ve ve’l-afiyete fi’d-dî...  =>  âfiyete
   namazdan-sonra-dua #4 info [nesai] ... Dâvûd, Nesâi...  =>  Nesâî
-  namazdan-sonra-dua #5 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  namazdan-sonra-dua #5 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  namazdan-sonra-dua #5 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   namazdan-sonra-dua #5 meal [yeni29] ...Allâh’ım! verdiğin nimetin...  =>  Allâh’ım! Verdiğin
   namazdan-sonra-dua #6 arabic [lafza-allah] ...ِ. اَللّٰهُمَّ ...  =>  لّٰ
   namazdan-sonra-dua #6 arabic [lafza-allah] ...اَللّٰهُمَّ ...  =>  لّٰ
@@ -123,27 +127,45 @@ Ayrıntı (rozet / kart / blok / kural / bağlam):
   namazdan-sonra-dua #6 okunus [magrem] ...emi vel’mağ’remi...  =>  mağremi
   namazdan-sonra-dua #6 meal [kesme-isareti] ...Allâh'ım! kabi...  =>  ’
   namazdan-sonra-dua #7 title [ek1] ...Nefsin tuzağından korunma...  =>  (Nefsin tuzağından
+  namazdan-sonra-dua #7 arabic [lafza-allah] ...ُ، اَللَّهُمَّ ...  =>  لّٰ
+  namazdan-sonra-dua #7 arabic [lafza-allah] ...اَللَّهُمَّ ...  =>  لّٰ
   namazdan-sonra-dua #7 arabic [ilahe-hancer] ...، لَا إِلَهَ إِل...  =>  إِلَٰ
   namazdan-sonra-dua #7 okunus [kesme-isareti] ...ih lî şe'nî külle...  =>  ’
   namazdan-sonra-dua #7 meal [ek3] ...düzelt. Senden başka ilah yoktur”...  =>  Senden başka ilâh yoktur
+  namazdan-sonra-dua #8 arabic [esre-06ea] ...َّيَاط۪ينِۙ❁
+...  =>  ِ
   namazdan-sonra-dua #8 meal [ek5] ...anların dürtüşdürmelerinden...  =>  dürtüştürme
   namazdan-sonra-dua #9 arabic [lafza-allah] ...اَللّٰهُمَّ ...  =>  لّٰ
   namazdan-sonra-dua #9 okunus [ek6] ...i ve fî mâ bade’l-mevt...  =>  mâ ba‘de’l
   namazdan-sonra-dua #9 meal [ek7] ...Allâh’ım! ölüm hâlimi ve ölüm...  =>  ! Ölüm hâlimi
   namazdan-sonra-dua #9 info [ek8] ...beraber haşrolunacağı bildirmiştir. (Taber...  =>  haşrolunacağını bildirmiştir
+  namazdan-sonra-dua #9 arabic [lafza-allah] ...تٍ.
+اللَّهُمَّ ...  =>  لّٰ
+  namazdan-sonra-dua #9 arabic [lafza-allah] ...َّا اللَّهُ، إِ...  =>  لّٰ
   namazdan-sonra-dua #9 arabic [bas-elif-fetha] ...رَاتٍ.
-اللَّهُ...  =>  
+اللّٰهُ...  =>  
 اَ
   namazdan-sonra-dua #9 meal [ek4] ...Allâh’dan başka ilah yoktur....  =>  Allâh’tan başka ilâh
   namazdan-sonra-dua #9 source [ek10] ...Buhârî, Sahîhi Müslim...  =>  Sahîh-i Müslim
   namazdan-sonra-dua #9 source [ek-buhari] ...Sahîh el-Buhârî, Sahîh-...  =>  Sahîh-i Buhârî
+  namazdan-sonra-dua #10 arabic [esre-06ea] ...رٍ فَق۪يرٌ❁...  =>  ِ
+  namazdan-sonra-dua #10 arabic [esre-06ea] ...ِ اِنّ۪ي لِمَ...  =>  ِ
   namazdan-sonra-dua #10 okunus [ek11] ...bî innî limā enzelte...  =>  limâ
   namazdan-sonra-dua #10 meal [ek13] ...Rabbim! doğrusu gerçekt...  =>  Rabbim! Doğrusu
+  namazdan-sonra-dua #11 arabic [esre-06ea] ...َحُزْن۪ٓي اِل...  =>  ِ
+  namazdan-sonra-dua #11 arabic [esre-06ea] ...ا بَثّ۪ي وَحُ...  =>  ِ
   namazdan-sonra-dua #11 arabic [lafza-allah] ...لَى اللّٰهِ ❁...  =>  لّٰ
   namazdan-sonra-dua #12 title [ek14] ...Peygamberimiz (s.a.v.) sıkıntı ve borç...  =>  Peygamberimiz’in (s.a.v.) sıkıntı
-  namazdan-sonra-dua #12 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  namazdan-sonra-dua #12 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  namazdan-sonra-dua #12 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   namazdan-sonra-dua #12 meal [ek-allah] ...Allah’ım! Kederden ve üzün...  =>  Allâh’ım! Kederden
   namazdan-sonra-dua #12 source [ek-buhari2] ...Sahîh-i Buhâri...  =>  Sahîh-i Buhârî
+  namazdan-sonra-dua #13 arabic [esre-06ea] ...َّاحِم۪ينَ...  =>  ِ
+  namazdan-sonra-dua #13 arabic [esre-06ea] ...ُسْلِم۪ينَ وَ...  =>  ِ
+  namazdan-sonra-dua #13 arabic [esre-06ea] ...ُؤْمِن۪ينَ وَ...  =>  ِ
+  namazdan-sonra-dua #13 arabic [esre-06ea] ...اتِذَت۪ي وَلِ...  =>  ِ
+  namazdan-sonra-dua #13 arabic [esre-06ea] ...شَايِخ۪ي وَلِ...  =>  ِ
+  namazdan-sonra-dua #13 arabic [esre-06ea] ...فِرْ ل۪ي وَلِ...  =>  ِ
   namazdan-sonra-dua #13 arabic [lafza-allah] ...اَللّٰهُمَّ ...  =>  لّٰ
   namazdan-sonra-dua #13 okunus [kesme-isareti] ... ve’l-mü'minât, v...  =>  ’
   namazdan-sonra-dua #13 meal [ek15] ...Allâh’ım! beni, anne ve baba...  =>  Allâh’ım! Beni, anne
@@ -152,20 +174,26 @@ Ayrıntı (rozet / kart / blok / kural / bağlam):
   namazdan-sonra-dua #13 arabic [lafza-allah] ...اَللّٰهُمَّ ...  =>  لّٰ
   namazdan-sonra-dua #13 okunus [kesme-isareti] ... ve’l-mü'minâti v...  =>  ’
   namazdan-sonra-dua #13 okunus [kesme-isareti] ...ine’l-mü'minîne v...  =>  ’
-  namazdan-sonra-dua #14 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  namazdan-sonra-dua #14 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  namazdan-sonra-dua #14 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   namazdan-sonra-dua #14 meal [ek29] ...n mümin kullarından eyle...  =>  kullarından eyle.
   namazdan-sonra-dua #14 arabic [lafza-allah] ...​اَللّٰهُمَّ ...  =>  لّٰ
   namazdan-sonra-dua #14 arabic [gorunmez-karakter] ...​اَللّٰ...  =>  
   namazdan-sonra-dua #14 meal [ek17] ...Allah’ım! Bizi hesapsı...  =>  Allâh’ım! Bizi
   namazdan-sonra-dua #14 info [ek18] ...bimizin üç haysesi daha kişi hesapsı...  =>  üç hasyesi kadar daha kişi
   namazdan-sonra-dua #14 info [ek19] ...imin üç haysesi (üç avu...  =>  hasyesi
-  namazdan-sonra-dua #15 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  namazdan-sonra-dua #15 arabic [lafza-allah] ...ْرِ،اللَّهُمَّ ...  =>  لّٰ
+  namazdan-sonra-dua #15 arabic [lafza-allah] ...ْتَ،اللَّهُمَّ ...  =>  لّٰ
+  namazdan-sonra-dua #15 arabic [lafza-allah] ...عِي،اللَّهُمَّ ...  =>  لّٰ
+  namazdan-sonra-dua #15 arabic [lafza-allah] ...ِي، اللَّهُمَّ ...  =>  لّٰ
+  namazdan-sonra-dua #15 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  namazdan-sonra-dua #15 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   namazdan-sonra-dua #15 arabic [ilahe-hancer] ...ِ،لَا إِلَهَ إِل...  =>  إِلَٰ
   namazdan-sonra-dua #15 arabic [ilahe-hancer] ...، لَا إِلَهَ إِل...  =>  إِلَٰ
   namazdan-sonra-dua #15 arabic [virgul-bosluk] ...قَبْرِ،لَا إِ...  =>  ، 
-  namazdan-sonra-dua #15 arabic [virgul-bosluk] ...فَقْرِ،اللَّه...  =>  ، 
-  namazdan-sonra-dua #15 arabic [virgul-bosluk] ...أَنْتَ،اللَّه...  =>  ، 
-  namazdan-sonra-dua #15 arabic [virgul-bosluk] ...َمْعِي،اللَّه...  =>  ، 
+  namazdan-sonra-dua #15 arabic [virgul-bosluk] ...فَقْرِ،اللّٰه...  =>  ، 
+  namazdan-sonra-dua #15 arabic [virgul-bosluk] ...أَنْتَ،اللّٰه...  =>  ، 
+  namazdan-sonra-dua #15 arabic [virgul-bosluk] ...َمْعِي،اللّٰه...  =>  ، 
   namazdan-sonra-dua #15 okunus [ek20] ...l-kufri ve’l-fakri ve azâbi’l-kabri, lâ ilâ...  =>  ve’l-fakri, Allâhümme innî e‘ûzü bike min azâbi’l-kabri
   namazdan-sonra-dua #16 arabic [lafza-allah] ...اَللّٰهُمَّ ...  =>  لّٰ
   namazdan-sonra-dua #16 arabic [inni-ye] ...هُمَّ إِنِّىٓ أَعُو...  =>  إِنِّي
@@ -205,10 +233,18 @@ Ayrıntı (rozet / kart / blok / kural / bağlam):
   gece-uyanma #1 meal [ilah] ...n başka ilah yoktur, O tektir, O’nun ...  =>  ilâh yoktur, O tektir
   gece-uyanma #1 info [sav-nokta] ...ûlullah (s.a.v): “her ki...  =>  (s.a.v.):
   gece-uyanma #1 info [hadis-tirnak] ... icabet edileceği,” Eğer abdest ...  =>  edileceği, eğer
+  ismi-azam #1 arabic [elif-lam-mim] ...ِيفُ، الم، اللَ...  =>  الٓمٓ
+  ismi-azam #1 arabic [lafza-allah] ...وسٌ
+اللَّهُ هُو...  =>  لّٰ
+  ismi-azam #1 arabic [lafza-allah] ...مٓ، اللَّهُ لَا...  =>  لّٰ
+  ismi-azam #1 arabic [lafza-allah] ...ُوَ اللَّهُ الَ...  =>  لّٰ
+  ismi-azam #1 arabic [lafza-allah] ...يَا اللَّهُ، هُ...  =>  لّٰ
+  ismi-azam #1 arabic [lafza-allah] ...ْمِ اللَّهِ الر...  =>  لّٰ
   ismi-azam #1 arabic [bas-elif-fetha] ...دُّوسٌ
-اللَّهُ...  =>  
+اللّٰهُ...  =>  
 اَ
-  ismi-azam #1 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  ismi-azam #1 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  ismi-azam #1 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   ismi-azam #2 arabic [lafza-allah] ...اَللّٰهُمَّ ...  =>  لّٰ
   ismi-azam #2 arabic [ilah-hancer] ...َ لَا إِلٰهَ إِل...  =>  إِلَٰ
   ismi-azam #2 meal [yeni1] ...sahibi, Yâ Hayy!, Yâ Kayyûm! (Ey eze...  =>  Yâ Hayy! Yâ Kayyûm!
@@ -241,9 +277,13 @@ Ayrıntı (rozet / kart / blok / kural / bağlam):
   ismi-azam #4 meal [yeni11] ...еmân vеrеnsin; ya...  =>  e
   ismi-azam #4 meal [yeni11] ...a еmân vеrеnsin; ...  =>  e
   ismi-azam #4 meal [yeni11] ...nlarına еmân vеrе...  =>  e
+  tovbe-istigfar #1 arabic [esre-06ea] ...خَاسِر۪ينَ...  =>  ِ
   tovbe-istigfar #1 okunus [yeni14] ...Rabbenâ zalemnā enfusen...  =>  zalemnâ
+  tovbe-istigfar #2 arabic [esre-06ea] ...َّالِم۪ينَۚ...  =>  ِ
+  tovbe-istigfar #2 arabic [esre-06ea] ...ۗ اِنّ۪ي كُنْ...  =>  ِ
   tovbe-istigfar #3 title [kesme-isareti] ...Seyyidü'l-İstiğf...  =>  ’
-  tovbe-istigfar #3 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  tovbe-istigfar #3 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  tovbe-istigfar #3 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   tovbe-istigfar #3 meal [gunah-ii] ...ederim. Günahlarıımı da ikrâ...  =>  Günahlarımı
   tovbe-istigfar #3 meal [kesme-isareti] ...Ey Allâh'ım! Sen ...  =>  ’
   tovbe-istigfar #3 info [yeni16] ... gündüz okur da ve akşam olmadan...  =>  okur da akşam
@@ -251,7 +291,10 @@ Ayrıntı (rozet / kart / blok / kural / bağlam):
   tovbe-istigfar #4 arabic [ilah-hancer] ...ي لَا إِلٰهَ إِل...  =>  إِلَٰ
   tovbe-istigfar #4 meal [kesme-isareti] ...an Allâh'tan bağı...  =>  ’
   tovbe-istigfar #4 meal [yeni17] ...e ebedî diri olan Hayy!, her şey...  =>  diri olan Hayy,
-  tovbe-istigfar #5 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  tovbe-istigfar #5 arabic [lafza-allah] ...ِي، اللَّهُمَّ ...  =>  لّٰ
+  tovbe-istigfar #5 arabic [lafza-allah] ...ّي، اللَّهُمَّ ...  =>  لّٰ
+  tovbe-istigfar #5 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  tovbe-istigfar #5 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   tovbe-istigfar #5 meal [yeni18] ...t eyle! Allâh’ım! hatalarımı, kasıtl...  =>  Allâh’ım! Hatalarımı
   tovbe-istigfar #5 arabic [lafza-allah] ...ِي، اللَّهُمَّ ...  =>  لّٰ
   tovbe-istigfar #5 arabic [lafza-allah] ...ِي، اللَّهُمَّ ...  =>  لّٰ
@@ -260,55 +303,98 @@ Ayrıntı (rozet / kart / blok / kural / bağlam):
   tovbe-istigfar #5 meal [yeni19] ...t eyle! Allâh’ım ciddiyetle yaptıkl...  =>  Allâh’ım! Ciddiyetle
   tovbe-istigfar #5 meal [yeni20] ...ndedir. Allâh’ım! önceden yaptıkl...  =>  Allâh’ım! Önceden
   tovbe-istigfar #5 meal [yeni21] ...Allâh’ım! günahlarımı, cehale...  =>  Allâh’ım! Günahlarımı
-  tovbe-istigfar #6 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
-  tovbe-istigfar #7 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  tovbe-istigfar #6 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  tovbe-istigfar #6 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
+  tovbe-istigfar #7 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  tovbe-istigfar #7 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   tovbe-istigfar #7 okunus [yeni22] ...Allâhümme eûzü bi-rıdâke min seh...  =>  Allâhümme innî eûzü bi-rıdâke
-  tovbe-istigfar #8 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  tovbe-istigfar #8 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  tovbe-istigfar #8 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   tovbe-istigfar #8 okunus [yeni23] ...ike min şerri ma amiltu ve min ...  =>  şerri mâ amiltu
   tovbe-istigfar #8 okunus [yeni24] ... ve min şerri ma lem amel...  =>  şerri mâ lem
   tovbe-istigfar #8 source [ek10] ...Sahîhi Müslim...  =>  Sahîh-i Müslim
-  tovbe-istigfar #9 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  tovbe-istigfar #9 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  tovbe-istigfar #9 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   tovbe-istigfar #9 okunus [yeni25] ...’l-afve fafü annî...  =>  fa‘fü annî
   tovbe-istigfar #9 meal [yeni26] ...Allâh’ım! şüphesiz Sen çok affedic...  =>  Allâh’ım! Şüphesiz Sen çok
   tovbe-istigfar #10 title [yeni27] ...Hz. Adem’in Tövbe D...  =>  Hz. Âdem’in
-  tovbe-istigfar #10 arabic [bas-elif-fetha] ...نُوبِي. اللَّهُ...  =>  . اَ
-  tovbe-istigfar #10 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  tovbe-istigfar #10 arabic [lafza-allah] ...ِي. اللَّهُمَّ ...  =>  لّٰ
+  tovbe-istigfar #10 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  tovbe-istigfar #10 arabic [bas-elif-fetha] ...نُوبِي. اللّٰهُ...  =>  . اَ
+  tovbe-istigfar #10 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   tovbe-istigfar #10 okunus [yeni28] ...me innî es-elüke îmânen ...  =>  es’elüke
-  tovbe-istigfar #11 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  tovbe-istigfar #11 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  tovbe-istigfar #11 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   tovbe-istigfar #11 meal [ek15] ...Allâh’ım! beni, anne-babamı,...  =>  Allâh’ım! Beni, anne
-  tovbe-istigfar #12 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  tovbe-istigfar #12 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  tovbe-istigfar #12 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   tovbe-istigfar #12 meal [kesme-isareti] ...Allâh'ım Senin...  =>  ’
+  zikir #1 arabic [lafza-allah] ...انَ اللَّهِ وَب...  =>  لّٰ
   zikir #1 meal [kesme-isareti] ...en Allâh'ı ulûhiy...  =>  ’
   zikir #1 title [z1] ...Bi başka deyişle...  =>  Bir başka
+  zikir #1 arabic [lafza-allah] ...انَ اللَّهِ مِد...  =>  لّٰ
+  zikir #1 arabic [lafza-allah] ...انَ اللَّهِ زِن...  =>  لّٰ
+  zikir #1 arabic [lafza-allah] ...انَ اللَّهِ رِض...  =>  لّٰ
+  zikir #1 arabic [lafza-allah] ...انَ اللَّهِ عَد...  =>  لّٰ
   zikir #1 info [kesme-isareti] ...en Allâh'ı uluhiy...  =>  ’
   zikir #1 info [kesme-isareti] ...en Allâh'ı O’nun ...  =>  ’
   zikir #1 info [kesme-isareti] ...en Allâh'ı arşını...  =>  ’
   zikir #1 info [kesme-isareti] ...en Allâh'ı O’nun ...  =>  ’
+  zikir #2 arabic [lafza-allah] ...َّا اللَّهُ وَح...  =>  لّٰ
   zikir #2 okunus [z4] ...ülkü ve lehü'l-hâmdü ve hüve...  =>  lehü'l-hamdü
   zikir #2 okunus [kesme-isareti] ... ve lehü'l-hamdü ...  =>  ’
   zikir #2 okunus [kesme-isareti] ...eh, lehü'l-mülkü ...  =>  ’
+  zikir #3 arabic [lafza-allah] ...ُ وَاللَّهُ أَك...  =>  لّٰ
+  zikir #3 arabic [lafza-allah] ...َّا اللَّهُ وَا...  =>  لّٰ
+  zikir #3 arabic [lafza-allah] ...ْدُ لِلَّهِ وَل...  =>  لّٰ
+  zikir #3 arabic [lafza-allah] ...انَ اللَّهِ وَا...  =>  لّٰ
+  zikir #4 arabic [lafza-allah] ...ا بِاللَّهِ الْ...  =>  لّٰ
+  zikir #5 arabic [lafza-allah] ...انَ اللَّهِ الْ...  =>  لّٰ
+  zikir #5 arabic [lafza-allah] ...انَ اللَّهِ وَب...  =>  لّٰ
   zikir #5 meal [kesme-isareti] ...an Allâh'ı her tü...  =>  ’
   zikir #5 meal [kesme-isareti] ...Allâh'ı hamd i...  =>  ’
   zikir #5 info [z3] ...ut eden iki cümle. Sahîh-i Buhâr...  =>  iki cümle.” Sahîh
   zikir #6 okunus [z2] ...ddûsün, Rabbül-melâiketihî ve’r-rû...  =>  Rabbü’l-melâiketi
+  zikir #7 arabic [lafza-allah] ...ا بِاللَّهِ...  =>  لّٰ
+  zikir #7 arabic [lafza-allah] ...َّا اللَّهُ وَل...  =>  لّٰ
+  zikir #7 arabic [lafza-allah] ...َّا اللَّهُ لَه...  =>  لّٰ
+  zikir #7 arabic [lafza-allah] ...َّا اللَّهُ لَا...  =>  لّٰ
+  zikir #7 arabic [lafza-allah] ...َّا اللَّهُ وَح...  =>  لّٰ
+  zikir #7 arabic [lafza-allah] ...ُ وَاللَّهُ أَك...  =>  لّٰ
+  zikir #7 arabic [lafza-allah] ...َّا اللَّهُ وَح...  =>  لّٰ
   sabah-aksam-okunacak-dualar #1 title [kesme-isareti] ...Seyyidü'l-İstiğf...  =>  ’
-  sabah-aksam-okunacak-dualar #1 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  sabah-aksam-okunacak-dualar #1 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  sabah-aksam-okunacak-dualar #1 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   sabah-aksam-okunacak-dualar #1 meal [gunah-ii] ...ederim. Günahlarıımı da ikrâ...  =>  Günahlarımı
   sabah-aksam-okunacak-dualar #1 meal [kesme-isareti] ...Ey Allâh'ım! Sen ...  =>  ’
   sabah-aksam-okunacak-dualar #1 info [yeni16] ... gündüz okur da ve akşam olmadan...  =>  okur da akşam
+  sabah-aksam-okunacak-dualar #2 arabic [lafza-allah] ...ْدُ اللَّهِ وَر...  =>  لّٰ
+  sabah-aksam-okunacak-dualar #2 arabic [lafza-allah] ...َّا اللَّهُ وَح...  =>  لّٰ
   sabah-aksam-okunacak-dualar #2 arabic [ilahe-hancer] ...ْ لَا إِلَهَ إِل...  =>  إِلَٰ
   sabah-aksam-okunacak-dualar #2 meal [ilah] ...n başka ilah yoktur, O tektir, O’nun ...  =>  ilâh yoktur, O tektir
+  sabah-aksam-okunacak-dualar #2 arabic [lafza-allah] ...ْدُ اللَّهِ وَر...  =>  لّٰ
+  sabah-aksam-okunacak-dualar #2 arabic [lafza-allah] ...َّا اللَّهُ وَح...  =>  لّٰ
   sabah-aksam-okunacak-dualar #2 arabic [ilahe-hancer] ...ْ لَا إِلَهَ إِل...  =>  إِلَٰ
   sabah-aksam-okunacak-dualar #2 meal [ilah] ...n başka ilah yoktur, O tektir, O’nun ...  =>  ilâh yoktur, O tektir
   sabah-aksam-okunacak-dualar #3 arabic [lafza-allah] ...ْمِ اللّٰهِ الَ...  =>  لّٰ
   sabah-aksam-okunacak-dualar #4 arabic [lafza-allah] ...ِيَ اللّٰهُؗ لَ...  =>  لّٰ
+  sabah-aksam-okunacak-dualar #5 arabic [lafza-allah] ...َّى اللَّهُ عَل...  =>  لّٰ
+  sabah-aksam-okunacak-dualar #5 arabic [lafza-allah] ...ُ بِاللَّهِ رَب...  =>  لّٰ
   sabah-aksam-okunacak-dualar #5 source [nesai-a] ...Müslim, Nesaî, Tirmiz...  =>  Nesâî
   sabah-aksam-okunacak-dualar #5 source [tirmizi] ... Nesâî, Tirmizi, Ebû Dâv...  =>  Tirmizî,
-  sabah-aksam-okunacak-dualar #6 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  sabah-aksam-okunacak-dualar #6 arabic [lafza-allah] ...تِي اللَّهُمَّ ...  =>  لّٰ
+  sabah-aksam-okunacak-dualar #6 arabic [lafza-allah] ...لِي اللَّهُمَّ ...  =>  لّٰ
+  sabah-aksam-okunacak-dualar #6 arabic [lafza-allah] ...ةِ، اللَّهُمَّ ...  =>  لّٰ
+  sabah-aksam-okunacak-dualar #6 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  sabah-aksam-okunacak-dualar #6 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   sabah-aksam-okunacak-dualar #6 meal [z9] ...ilerim. Allâh’ım! kusurlarımı/ayıplar...  =>  Allâh’ım! Kusurlarımı
-  sabah-aksam-okunacak-dualar #7 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
-  sabah-aksam-okunacak-dualar #7 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  sabah-aksam-okunacak-dualar #7 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  sabah-aksam-okunacak-dualar #7 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
+  sabah-aksam-okunacak-dualar #7 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  sabah-aksam-okunacak-dualar #7 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   sabah-aksam-okunacak-dualar #7 okunus [z6] ...lâhümme ecir’nî mine’n-...  =>  ecirnî
   sabah-aksam-okunacak-dualar #7 okunus [z7] ...e mea’l-eb’râr ve zevv...  =>  ebrâr
-  sabah-aksam-okunacak-dualar #9 arabic [bas-elif-fetha] ...اللَّهُ...  =>  اَ
+  sabah-aksam-okunacak-dualar #8 arabic [lafza-allah] ...ْمِ اللَّهِ عَل...  =>  لّٰ
+  sabah-aksam-okunacak-dualar #9 arabic [lafza-allah] ...اللَّهُمَّ ...  =>  لّٰ
+  sabah-aksam-okunacak-dualar #9 arabic [bas-elif-fetha] ...اللّٰهُ...  =>  اَ
   sabah-aksam-okunacak-dualar #9 info [z8] ...ü, gece okuyuncada, o gece...  =>  okuyunca da

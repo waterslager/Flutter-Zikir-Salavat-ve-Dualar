@@ -13,7 +13,9 @@ FATHA, DAMMA, KASRA, SHADDA, SUKUN, DAGGER = '\u064E', '\u064F', '\u0650', '\u06
 
 # (kimlik, desen, yerine, açıklama). Word'deki baskın sıra: önce şedde, sonra hareke.
 ARABIC_RULES = [
-    ('lafza-allah', r'\u0644\u0651[\u064E\u0670]?(?=\u0647)', '\u0644' + SHADDA + DAGGER,
+    ('elif-lam-mim', r'\u0627\u0644\u0645(?=\u060C)', '\u0627\u0644\u0653\u0645\u0653', 'Tecvid: الٓمٓ harflerine med işareti eklendi'),
+    ('esre-06ea', r'\u06EA', '\u0650', 'Mushaf tipi alt işaret (U+06EA) yazı tipinde esre görünmediği için normal esre yapıldı'),
+    ('lafza-allah', r'(?:(?<=\u0644)|(?<=\u0644\u0650))\u0644(?=[\u064E\u0670]*\u0651)[\u064E\u0651\u0670]+(?=\u0647)', '\u0644' + SHADDA + DAGGER,
      'الله lafzı: ikinci lam üzerinde şedde + hançer elif (اللّٰه)'),
     ('humma-fetha', r'(\u0647\u064F\u0645\u0651)(?![\u064E\u064F\u0650])', r'\1' + FATHA,
      'اللَّهُمَّ: mim üzerindeki şeddeye eksik fetha eklendi'),
